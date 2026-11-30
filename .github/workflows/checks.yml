@@ -1,0 +1,25 @@
+# The harness's own checks, on every pull request and on every change to the harness on main: the
+# scorer's, planner's and splitter's unit tests, and every script parsed. Nothing is run against a
+# program here, and nothing is filed.
+name: Checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+    paths: ["scripts/**", "tests/**", "templates/**", "suites.tsv", "known-differences.tsv", ".github/workflows/**"]
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Unit tests
+        run: python3 -m unittest discover -s tests -v
+      - name: Every script parses
+        run: for f in scripts/*.sh scripts/clients/suites/*.sh; do bash -n "$f" || exit 1; done
+      - name: ShellCheck, errors only
+        run: shellcheck -S error -x scripts/*.sh scripts/clients/suites/*.sh

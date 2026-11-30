@@ -1,0 +1,52 @@
+Feature: /forms/chromium/convert/html
+2026/11/29 03:58:38 github.com/testcontainers/testcontainers-go - Connected to docker:
+
+  Scenario: POST /forms/chromium/convert/html (Default)                         # features/chromium_convert_html.feature:8
+    Given I have a default Gotenberg container                                  # scenario.go:1813 -> *scenario
+    Then the response status code should be 200                                 # scenario.go:1823 -> *scenario
+
+Feature: /forms/pdfengines/split
+
+  Scenario Outline: POST /forms/pdfengines/split (Mode <mode>)                  # features/pdf_split.feature:12
+    Given I have a default Gotenberg container                                  # scenario.go:1813 -> *scenario
+
+    Examples:
+      | mode  |
+      | pages |
+      | pages |
+
+  Scenario: POST /forms/chromium/convert/html (Optimize Images)                 # features/chromium_convert_html.feature:20
+    Given I have a default Gotenberg container                                  # scenario.go:1813 -> *scenario
+
+  Scenario: POST /forms/chromium/convert/html (Flaky)                           # features/chromium_convert_html.feature:40
+    Given I have a default Gotenberg container                                  # scenario.go:1813 -> *scenario
+    Then the response status code should be 200                                 # scenario.go:1823 -> *scenario
+    expected response status code to be: 200, but actual is: 500 "Internal Server Error"
+
+  Scenario: POST /forms/pdfengines/split (Intervals)                            # features/pdf_split.feature:30
+    Given I have a default Gotenberg container                                  # scenario.go:1813 -> *scenario
+
+--- Failed steps:
+
+  Scenario: POST /forms/chromium/convert/html (Flaky) # features/chromium_convert_html.feature:40
+    Then the response status code should be 200 # features/chromium_convert_html.feature:45
+      Error: expected response status code to be: 200, but actual is: 500 "Internal Server Error"
+
+
+6 scenarios (5 passed, 1 failed)
+30 steps (29 passed, 1 failed)
+1m2.345s
+
+
+--- 1 scenario(s) failed, retrying (3 retries left) ---
+
+Feature: /forms/chromium/convert/html
+
+  Scenario: POST /forms/chromium/convert/html (Flaky)                           # features/chromium_convert_html.feature:40
+    Given I have a default Gotenberg container                                  # scenario.go:1813 -> *scenario
+    Then the response status code should be 200                                 # scenario.go:1823 -> *scenario
+
+1 scenarios (1 passed)
+5 steps (5 passed)
+2.1s
+ok  	github.com/gotenberg/gotenberg/v8/test/integration	64.000s

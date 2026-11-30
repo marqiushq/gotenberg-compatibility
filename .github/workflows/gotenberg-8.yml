@@ -1,0 +1,126 @@
+# Gotenberg 8.40.0's own integration tests, every feature file, against Gotenberg 8.40.0 and against
+# marqius-kern, on GitHub's own machines: each program on machines of its own, the feature files split
+# in four groups so that the suite runs four times faster (scripts/shards.py; each scenario runs once).
+#
+# The Scoreboard workflow runs this as one of its parts and files the results. Run alone (Actions >
+# Gotenberg 8 suite > Run workflow), the results show on the run's page and are not filed.
+#
+# What each machine does is in scripts/gotenberg-suite.sh, which runs as well on any Linux machine with
+# Docker: the suite's code is not changed, and the image under test is tagged on the machine under the
+# name the suite starts.
+name: Gotenberg 8 suite
+
+on:
+  workflow_call:
+    inputs:
+      kern:
+        description: "marqius-kern version (empty: the latest)"
+        type: string
+        default: ""
+      kern_image:
+        description: "marqius-kern's image, pinned by digest by the calling run"
+        type: string
+        default: ""
+      gotenberg:
+        description: "Gotenberg 8 version: its image and its own tests"
+        type: string
+        default: "8.40.0"
+      gotenberg_image:
+        description: "Gotenberg's image, pinned by digest by the calling run"
+        type: string
+        default: ""
+      tools_image:
+        description: "The suite's helper image, pinned by digest by the calling run"
+        type: string
+        default: ""
+  workflow_dispatch:
+    inputs:
+      kern:
+        description: "marqius-kern version (empty: the latest on Docker Hub)"
+        required: false
+        default: ""
+      gotenberg:
+        description: "Gotenberg 8 version: its image and its own tests"
+        required: false
+        default: "8.40.0"
+
+permissions:
+  contents: read
+
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    outputs:
+      kern: ${{ steps.plan.outputs.kern }}
+      kern_image: ${{ steps.plan.outputs.kern_image }}
+      gotenberg: ${{ steps.plan.outputs.gotenberg8 }}
+      gotenberg_image: ${{ steps.plan.outputs.gotenberg8_image }}
+      tools_image: ${{ steps.plan.outputs.tools_image }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - id: plan
+        name: Pin each image by its digest
+        env:
+          PART: gotenberg-8
+          INPUT_KERN: ${{ inputs.kern }}
+          INPUT_KERN_IMAGE: ${{ inputs.kern_image }}
+          INPUT_GOTENBERG8: ${{ inputs.gotenberg }}
+          INPUT_GOTENBERG8_IMAGE: ${{ inputs.gotenberg_image }}
+          INPUT_TOOLS_IMAGE: ${{ inputs.tools_image }}
+          KERN_REPOSITORY: ${{ vars.KERN_REPOSITORY }}
+        run: python3 scripts/plan.py images >> "$GITHUB_OUTPUT"
+
+  suite:
+    needs: plan
+    name: Gotenberg ${{ needs.plan.outputs.gotenberg }}'s suite · ${{ matrix.program == 'gotenberg' && 'Gotenberg' || 'marqius-kern' }} · ${{ matrix.shard }}/4
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        program: [gotenberg, kern]
+        shard: [1, 2, 3, 4]   # the groups of feature files: SHARD below divides by 4
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      SUITE: ${{ needs.plan.outputs.gotenberg }}
+      PROGRAM: ${{ matrix.program }}
+      IMAGE: ${{ matrix.program == 'gotenberg' && needs.plan.outputs.gotenberg_image || needs.plan.outputs.kern_image }}
+      SHARD: ${{ matrix.shard }}/4
+      TOOLS_IMAGE: ${{ needs.plan.outputs.tools_image }}
+      KERN_VERSION: ${{ needs.plan.outputs.kern }}
+      OUT: ${{ github.workspace }}/out
+      RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Go, the suite at its release, this machine's group of feature files
+        run: ONLY=setup bash scripts/gotenberg-suite.sh "$SUITE" "$PROGRAM" "$IMAGE" "$OUT" "$SHARD"
+      - name: The program, under the name the suite starts
+        run: ONLY=image bash scripts/gotenberg-suite.sh "$SUITE" "$PROGRAM" "$IMAGE" "$OUT" "$SHARD"
+      - name: Gotenberg's own tests
+        continue-on-error: true
+        timeout-minutes: 50
+        run: ONLY=run bash scripts/gotenberg-suite.sh "$SUITE" "$PROGRAM" "$IMAGE" "$OUT" "$SHARD"
+      - name: What the suite reported
+        if: always()
+        run: ONLY=report bash scripts/gotenberg-suite.sh "$SUITE" "$PROGRAM" "$IMAGE" "$OUT" "$SHARD"
+      - if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: run-suite-gotenberg-8-${{ matrix.program }}-${{ matrix.shard }}
+          path: out
+          retention-days: 90
+
+  summary:
+    needs: [plan, suite]
+    if: always() && needs.plan.result == 'success'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: run-suite-gotenberg-8-*
+          path: artifacts
+      - name: The suite's results
+        env:
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: python3 scripts/score.py artifacts --summary "$GITHUB_STEP_SUMMARY"

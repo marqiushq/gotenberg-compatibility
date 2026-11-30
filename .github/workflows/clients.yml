@@ -1,0 +1,117 @@
+# The client libraries' and applications' own test suites (suites.tsv), each run as its own CI runs it,
+# once against Gotenberg and once against marqius-kern, each on a fresh machine of GitHub's own: one job
+# per suite and program. Both programs get the same suite, commands and settings; only the image differs.
+#
+# The Scoreboard workflow runs this as one of its parts and files the results. Run alone (Actions >
+# Client suites > Run workflow), for some suites or all, the results show on the run's page and are not
+# filed. What each machine does is in scripts/clients.sh and scripts/clients/suites/<suite>.sh, which
+# run as well on any Linux machine with Docker.
+name: Client suites
+
+on:
+  workflow_call:
+    inputs:
+      kern:
+        description: "marqius-kern version (empty: the latest)"
+        type: string
+        default: ""
+      kern_image:
+        description: "marqius-kern's image, pinned by digest by the calling run"
+        type: string
+        default: ""
+      suites:
+        description: "Suites to run, separated by spaces (empty: all)"
+        type: string
+        default: ""
+  workflow_dispatch:
+    inputs:
+      kern:
+        description: "marqius-kern version (empty: the latest on Docker Hub)"
+        required: false
+        default: ""
+      suites:
+        description: "Suites to run, separated by spaces (empty: all of suites.tsv)"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    outputs:
+      kern: ${{ steps.plan.outputs.kern }}
+      matrix: ${{ steps.plan.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - id: plan
+        name: Pin each image by its digest, and list the jobs
+        env:
+          PART: clients
+          INPUT_KERN: ${{ inputs.kern }}
+          INPUT_KERN_IMAGE: ${{ inputs.kern_image }}
+          INPUT_SUITES: ${{ inputs.suites }}
+          KERN_REPOSITORY: ${{ vars.KERN_REPOSITORY }}
+        run: python3 scripts/plan.py clients >> "$GITHUB_OUTPUT"
+
+  suite:
+    needs: plan
+    name: ${{ matrix.title }}
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        include: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    env:
+      SUITE: ${{ matrix.suite }}
+      PROGRAM: ${{ matrix.program }}
+      IMAGE: ${{ matrix.image }}
+      KERN_VERSION: ${{ needs.plan.outputs.kern }}
+      OUT: ${{ github.workspace }}/out
+      RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+      JOB_TITLE: ${{ matrix.title }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      # GitHub's Ubuntu machines carry other publishers' apt sources as well as Ubuntu's (on 27 November
+      # 2026 Microsoft's answered 403 and failed `apt-get update`). A customer's Ubuntu has only Ubuntu's
+      # sources, so only those stay.
+      - name: Only Ubuntu's own apt sources, as on a customer's machine
+        if: runner.os == 'Linux' && runner.environment == 'github-hosted'
+        run: sudo find /etc/apt/sources.list.d -mindepth 1 -maxdepth 1 ! -type d ! -name ubuntu.sources -print -delete
+      - name: What every suite needs
+        run: ONLY=common bash scripts/clients.sh "$SUITE" "$PROGRAM" "$IMAGE" "$OUT"
+      - name: The suite at its pinned commit, its toolchain and its dependencies
+        run: ONLY=setup bash scripts/clients.sh "$SUITE" "$PROGRAM" "$IMAGE" "$OUT"
+      - name: The program, under every name the suite starts
+        run: ONLY=image bash scripts/clients.sh "$SUITE" "$PROGRAM" "$IMAGE" "$OUT"
+      - name: The suite's own tests
+        continue-on-error: true
+        timeout-minutes: 60
+        run: ONLY=run bash scripts/clients.sh "$SUITE" "$PROGRAM" "$IMAGE" "$OUT"
+      - name: What the suite reported
+        if: always()
+        run: ONLY=report bash scripts/clients.sh "$SUITE" "$PROGRAM" "$IMAGE" "$OUT"
+      - if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: run-client-${{ matrix.suite }}-${{ matrix.program }}
+          path: out
+          retention-days: 90
+
+  summary:
+    needs: [plan, suite]
+    if: always() && needs.plan.result == 'success'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: run-client-*
+          path: artifacts
+      - name: The suites' results
+        env:
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: python3 scripts/score.py artifacts --summary "$GITHUB_STEP_SUMMARY"

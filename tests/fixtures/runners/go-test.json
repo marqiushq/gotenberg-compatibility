@@ -1,0 +1,9 @@
+{"Action":"run","Package":"github.com/x/client","Test":"TestHTML"}
+{"Action":"output","Package":"github.com/x/client","Test":"TestHTML","Output":"=== RUN   TestHTML\n"}
+{"Action":"pass","Package":"github.com/x/client","Test":"TestHTML","Elapsed":0.5}
+{"Action":"run","Package":"github.com/x/client","Test":"TestMerge"}
+{"Action":"output","Package":"github.com/x/client","Test":"TestMerge","Output":"    merge_test.go:20: expected 2 pages, got 1\n"}
+{"Action":"output","Package":"github.com/x/client","Test":"TestMerge","Output":"--- FAIL: TestMerge (0.10s)\n"}
+{"Action":"fail","Package":"github.com/x/client","Test":"TestMerge","Elapsed":0.1}
+{"Action":"skip","Package":"github.com/x/client","Test":"TestSkipped","Elapsed":0}
+not json, as go test sometimes prints

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<testsuites>
+  <testsuite name="pytest" tests="3" failures="1" skipped="1">
+    <testcase classname="src.paperless.tests.parsers.test_tika_liva.TestTikaParserAgainstServer" name="test_basic_parse_docx" time="1.2"/>
+    <testcase classname="src.paperless.tests.parsers.test_mail_parser_live.TestParserLive" name="test_generate_pdf_gotenberg_merging" time="2.0">
+      <failure message="AssertionError: assert 'first PDF to be merged.' == 'first   PDF   to   be   merged.'">self = &lt;TestParserLive&gt;
+    assert text == expected</failure>
+    </testcase>
+    <testcase classname="src.paperless.tests.parsers.test_mail_parser_live.TestParserLive" name="test_skipped_one" time="0.0">
+      <skipped message="needs GreenMail"/>
+    </testcase>
+  </testsuite>
+</testsuites>

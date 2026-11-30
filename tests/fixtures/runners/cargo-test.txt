@@ -1,0 +1,20 @@
+running 3 tests
+test tests::test_web_options ... ok
+test tests::test_web_options_scale ... FAILED
+test tests::test_ignored ... ignored
+
+failures:
+
+---- tests::test_web_options_scale stdout ----
+thread 'tests::test_web_options_scale' panicked at src/lib.rs:10:5:
+called `Result::unwrap()` on an `Err` value: 400 Bad Request
+
+failures:
+    tests::test_web_options_scale
+
+test result: FAILED. 1 passed; 1 failed; 1 ignored
+
+   Doc-tests gotenberg_pdf
+
+running 1 test
+test src/lib.rs - Client (line 12) ... ok

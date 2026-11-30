@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TestRun xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Results>
+    <UnitTestResult testId="a1" testName="HtmlToPdf_Works" outcome="Passed" />
+    <UnitTestResult testId="a2" testName="MergeOfficeDocs_Works" outcome="Failed">
+      <Output><ErrorInfo><Message>Expected 200, got 500</Message></ErrorInfo></Output>
+    </UnitTestResult>
+    <UnitTestResult testId="a3" testName="Only9x" outcome="NotExecuted">
+      <Output><ErrorInfo><Message>Gotenberg 9 only</Message></ErrorInfo></Output>
+    </UnitTestResult>
+  </Results>
+  <TestDefinitions>
+    <UnitTest id="a1" name="HtmlToPdf_Works"><TestMethod className="Gotenberg.Sharp.Tests.ChromiumTests, Tests" name="HtmlToPdf_Works" /></UnitTest>
+    <UnitTest id="a2" name="MergeOfficeDocs_Works"><TestMethod className="Gotenberg.Sharp.Tests.LibreOfficeTests, Tests" name="MergeOfficeDocs_Works" /></UnitTest>
+    <UnitTest id="a3" name="Only9x"><TestMethod className="Gotenberg.Sharp.Tests.PdfTests, Tests" name="Only9x" /></UnitTest>
+  </TestDefinitions>
+</TestRun>

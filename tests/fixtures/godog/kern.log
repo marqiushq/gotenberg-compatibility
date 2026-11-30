@@ -1,0 +1,65 @@
+Feature: /forms/chromium/convert/html
+
+  Scenario: POST /forms/chromium/convert/html (Default)                         # features/chromium_convert_html.feature:8
+    Given I have a default Gotenberg container                                  # scenario.go:1813 -> *scenario
+
+--- Failed steps:
+
+  Scenario: POST /forms/chromium/convert/html (Optimize Images) # features/chromium_convert_html.feature:20
+    Then the "foo.pdf" file size should be greater than 300 KB # features/chromium_convert_html.feature:25
+      Error: expected foo.pdf (62290 bytes) to be larger than 300 KB
+
+  Scenario Outline: POST /forms/pdfengines/split (Mode pages) # features/pdf_split.feature:12
+    Then there should be 2 PDF(s) in the response # features/pdf_split.feature:16
+      Error: expected 2 PDF(s), but actual is 1
+
+  Scenario Outline: POST /forms/pdfengines/split (Mode pages) # features/pdf_split.feature:12
+    Then there should be 2 PDF(s) in the response # features/pdf_split.feature:16
+      Error: expected 2 PDF(s), but actual is 1
+
+
+6 scenarios (3 passed, 3 failed)
+30 steps (20 passed, 3 failed, 7 skipped)
+40.1s
+
+
+--- 3 scenario(s) failed, retrying (3 retries left) ---
+
+--- Failed steps:
+
+  Scenario: POST /forms/chromium/convert/html (Optimize Images) # features/chromium_convert_html.feature:20:20
+    Then the "foo.pdf" file size should be greater than 300 KB # features/chromium_convert_html.feature:20:25
+      Error: expected foo.pdf (62290 bytes) to be larger than 300 KB
+
+  Scenario Outline: POST /forms/pdfengines/split (Mode pages) # features/pdf_split.feature:12
+    Then there should be 2 PDF(s) in the response # features/pdf_split.feature:12:16
+      Error: expected 2 PDF(s), but actual is 1
+
+  Scenario Outline: POST /forms/pdfengines/split (Mode pages) # features/pdf_split.feature:12
+    Then there should be 2 PDF(s) in the response # features/pdf_split.feature:12:16
+      Error: expected 2 PDF(s), but actual is 1
+
+
+3 scenarios (3 failed)
+15 steps (6 passed, 3 failed, 6 skipped)
+1.2s
+
+
+--- 3 scenario(s) failed, retrying (2 retries left) ---
+
+--- Failed steps:
+
+  Scenario: POST /forms/chromium/convert/html (Optimize Images) # features/chromium_convert_html.feature:20
+    Then the "foo.pdf" file size should be greater than 300 KB # features/chromium_convert_html.feature:20:25
+      Error: expected foo.pdf (62290 bytes) to be larger than 300 KB
+
+  Scenario Outline: POST /forms/pdfengines/split (Mode pages) # features/pdf_split.feature:12
+    Then there should be 2 PDF(s) in the response # features/pdf_split.feature:12:16
+      Error: expected 2 PDF(s), but actual is 1
+
+
+3 scenarios (1 passed, 2 failed)
+15 steps (8 passed, 2 failed, 5 skipped)
+1.1s
+FAIL	github.com/gotenberg/gotenberg/v8/test/integration	45.000s
+FAIL
