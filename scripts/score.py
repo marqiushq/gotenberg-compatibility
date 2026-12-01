@@ -34,7 +34,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 START, END = "<!-- scoreboard:start -->", "<!-- scoreboard:end -->"
-LANES = {"gotenberg": "Gotenberg", "kern": "marqius-kern", "kern-9": "marqius-kern, Gotenberg 9's API only"}
+LANES = {"gotenberg": "Gotenberg", "kern": "Marqius Kern", "kern-9": "Marqius Kern, Gotenberg 9's API only"}
 KINDS = {"on purpose": "on purpose", "not yet": "not in this version", "differs": "a different answer"}
 SUITE_REPO = "https://github.com/gotenberg/gotenberg"
 
@@ -438,7 +438,7 @@ def score_client(key_, jobs, known, table):
     g_passed = k_passed = 0
     for t in ids:
         gs = g["tests"].get(t, ["missing", ""])
-        ks = k["tests"].get(t, ["missing", "not in marqius-kern's report"])
+        ks = k["tests"].get(t, ["missing", "not in Marqius Kern's report"])
         if gs[0] == "passed":
             g_passed += 1
             if ks[0] == "passed":
@@ -558,7 +558,7 @@ def mark(passed, of):
 
 
 def clients_table(results, folder):
-    rows = ["| Client library or application | Language | Tests | Pass with Gotenberg | Of those, pass with marqius-kern |",
+    rows = ["| Client library or application | Language | Tests | Pass with Gotenberg | Of those, pass with Marqius Kern |",
             "|---|---|--:|--:|--:|"]
     for s in results["suites"]:
         if s["kind"] != "client":
@@ -600,8 +600,8 @@ def difference_groups(results):
 def differences(results):
     groups = difference_groups(results)
     if not groups:
-        return "**What differs.** Every test that passes with Gotenberg passes with marqius-kern too."
-    out = ["**What differs, and why.** Each test that passes with Gotenberg and not with marqius-kern, grouped by its reason:", ""]
+        return "**What differs.** Every test that passes with Gotenberg passes with Marqius Kern too."
+    out = ["**What differs, and why.** Each test that passes with Gotenberg and not with Marqius Kern, grouped by its reason:", ""]
     lines = []
     for (_, title, kind, reason), by_lane in groups:
         n = max(len(x) for x in by_lane.values())
@@ -610,7 +610,7 @@ def differences(results):
         else:
             title = title[1:]
             names = {"kern": "answering both APIs", "kern-9": "answering Gotenberg 9's API only"}
-            who = " (marqius-kern " + "; ".join(f"{names.get(p, p)}: {len(by_lane[p])}" for p in ("kern", "kern-9") if p in by_lane) + ")"
+            who = " (Marqius Kern " + "; ".join(f"{names.get(p, p)}: {len(by_lane[p])}" for p in ("kern", "kern-9") if p in by_lane) + ")"
         items = [e for x in by_lane.values() for e in x]
         if kind:
             why = f"{KINDS[kind].capitalize()}. {reason}"
@@ -675,9 +675,9 @@ def block(results, folder):
 
 
 def lane_title(prog, lanes):
-    """A lane's name on a suite's page: marqius-kern's lanes are told apart where the suite has two."""
+    """A lane's name on a suite's page: Marqius Kern's lanes are told apart where the suite has two."""
     if prog == "kern" and "kern-9" in lanes:
-        return "marqius-kern, both APIs"
+        return "Marqius Kern, both APIs"
     return LANES.get(prog, prog)
 
 
@@ -685,7 +685,7 @@ def gotenberg_page(s, results):
     ver = s["suite"]
     tag = f"v{ver}"
     lanes = s["lanes"]
-    out = [f"# Gotenberg {ver}'s own integration tests: Gotenberg {ver} and marqius-kern {results['kern_version']}", "",
+    out = [f"# Gotenberg {ver}'s own integration tests: Gotenberg {ver} and Marqius Kern {results['kern_version']}", "",
            f"Run of {results['date']} on GitHub's Ubuntu 24.04 machines: {results['run_url'] or '(no run address)'}", "",
            f"The suite is Gotenberg's own ([test/integration at {tag}]({SUITE_REPO}/tree/{tag}/test/integration)), run unchanged. "
            "Each program is tagged on its machine under the name the suite starts, `gotenberg/<repository>:<version>`. "
@@ -734,12 +734,12 @@ def gotenberg_page(s, results):
         elif not c["lost_unnamed"]:
             out.append("None.")
         if c["lost_unnamed"]:
-            out += ["", f"{c['lost_unnamed']} more scenarios were undefined or pending with marqius-kern only (Godog does not list them by name)."]
+            out += ["", f"{c['lost_unnamed']} more scenarios were undefined or pending with Marqius Kern only (Godog does not list them by name)."]
         if c["both_failed"]:
             out += ["", f"Failed with both programs, not counted ({len(c['both_failed'])}): "
                     + "; ".join(f"{e['id']}" for e in c["both_failed"]) + "."]
         if c["gained"]:
-            out += ["", f"Passed with marqius-kern, not with Gotenberg ({len(c['gained'])}): "
+            out += ["", f"Passed with Marqius Kern, not with Gotenberg ({len(c['gained'])}): "
                     + "; ".join(f"{e['id']}" for e in c["gained"]) + "."]
     retried = [(p, e) for p, lane in lanes.items() for e in lane["retried"]]
     if retried:
@@ -758,7 +758,7 @@ def cell(text):
 
 def client_page(s, results):
     t, c = s["suite"], s["compare"]
-    out = [f"# {t.get('name', s['key'])}: its own tests against Gotenberg and marqius-kern {results['kern_version']}", "",
+    out = [f"# {t.get('name', s['key'])}: its own tests against Gotenberg and Marqius Kern {results['kern_version']}", "",
            f"Run of {results['date']} on GitHub's Ubuntu 24.04 machines: {results['run_url'] or '(no run address)'}", ""]
     if t.get("repo"):
         out += [f"The suite: [{t['repo']} at {t['ref']}](https://github.com/{t['repo']}/tree/{t['commit']}) (commit `{t['commit'][:12]}`), "
@@ -775,10 +775,10 @@ def client_page(s, results):
     if not c:
         out += ["", "Not compared: one of the programs has no results from its machine."]
         return "\n".join(out) + "\n"
-    out += ["", f"Of the {c['gotenberg_passed']} tests that pass with Gotenberg, {c['kern_passed']} pass with marqius-kern.", "",
-            f"## Passed with Gotenberg, not with marqius-kern ({len(c['lost'])})", ""]
+    out += ["", f"Of the {c['gotenberg_passed']} tests that pass with Gotenberg, {c['kern_passed']} pass with Marqius Kern.", "",
+            f"## Passed with Gotenberg, not with Marqius Kern ({len(c['lost'])})", ""]
     if c["lost"]:
-        out += ["| Test | marqius-kern | What the test runner says | Why |", "|---|---|---|---|"]
+        out += ["| Test | Marqius Kern | What the test runner says | Why |", "|---|---|---|---|"]
         for e in c["lost"]:
             kn = e.get("known")
             why = f"{KINDS[kn['kind']].capitalize()}: {kn['reason']}" if kn else "Not recorded yet."
@@ -789,7 +789,7 @@ def client_page(s, results):
         out += ["", f"## Failed with both programs, not counted ({len(c['both_failed'])})", ""]
         out += [f"- `{cell(e['id'])}`: {cell(short(e['message'], 200))}" for e in c["both_failed"]]
     if c["gained"]:
-        out += ["", f"## Passed with marqius-kern, not with Gotenberg ({len(c['gained'])})", ""]
+        out += ["", f"## Passed with Marqius Kern, not with Gotenberg ({len(c['gained'])})", ""]
         out += [f"- `{cell(e['id'])}` (Gotenberg: {e['gotenberg']})" for e in c["gained"]]
     return "\n".join(out) + "\n"
 
@@ -825,7 +825,7 @@ def file_run(results, message=None, subjects=None):
     """Files RESULTS under results/, rewrites the README's table, and lists what it wrote."""
     v = results["kern_version"]
     if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]{0,63}", v):
-        raise SystemExit(f"cannot file: the marqius-kern version is '{v}'")
+        raise SystemExit(f"cannot file: the Marqius Kern version is '{v}'")
     dest = ROOT / "results" / f"marqius-kern-{v}"
     dest.mkdir(parents=True, exist_ok=True)
     written = []
@@ -845,7 +845,7 @@ def file_run(results, message=None, subjects=None):
     written.append(hist)
     rewrite_readme()
     if message:
-        Path(message).write_text(f"Results for marqius-kern {v} [skip ci]\n\nFrom {results['run_url']}\n", encoding="utf-8")
+        Path(message).write_text(f"Results for Marqius Kern {v} [skip ci]\n\nFrom {results['run_url']}\n", encoding="utf-8")
     if subjects:
         Path(subjects).write_text("".join(f"{hashlib.sha256(p.read_bytes()).hexdigest()}  {p.relative_to(ROOT).as_posix()}\n"
                                           for p in written), encoding="utf-8")

@@ -127,7 +127,7 @@ def split_ref(ref):
 
 
 def pin_kern(given, pinned, repo, reg):
-    """(version, image pinned by digest) for marqius-kern."""
+    """(version, image pinned by digest) for Marqius Kern."""
     given = (given or "").strip()
     pinned = (pinned or "").strip()
     if pinned:
@@ -196,7 +196,7 @@ def clients_matrix(rows, wanted, kern_version, kern_image, gotenberg_images):
         out.append({"suite": r["suite"], "program": "gotenberg", "image": gotenberg_images[r["gotenberg"]],
                     "title": f"{r['name']} {r['ref'].lstrip('vV')} · Gotenberg {r['gotenberg']}"})
         out.append({"suite": r["suite"], "program": "kern", "image": kern_image,
-                    "title": f"{r['name']} {r['ref'].lstrip('vV')} · marqius-kern {kern_version}"})
+                    "title": f"{r['name']} {r['ref'].lstrip('vV')} · Marqius Kern {kern_version}"})
     return out
 
 
