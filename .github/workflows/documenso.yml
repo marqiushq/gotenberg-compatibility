@@ -2,7 +2,7 @@
 # compatible service" (NEXT_PRIVATE_DOCUMENT_CONVERSION_URL). This runs Documenso's own code for it, as each
 # release ships it, against Gotenberg 8 with LibreOffice and against Marqius Kern, both started with every
 # flag Documenso's self-hosting page recommends and with HTTP Basic auth:
-#   - /health without credentials (401) and with them (200), as the page's health check asks;
+#   - /health without credentials (200: the page's health check sends none), a conversion without them (401);
 #   - its convertDocxToPdf on Word files made here, one with the content controls Office templates use,
 #     then its normalizePdf, the step every upload goes through; the text pdftotext reads back;
 #   - the same without credentials, which Documenso must report as a failed conversion.
@@ -51,13 +51,15 @@ jobs:
           docker logs conversion 2>&1 | tail -15
           echo "IMAGE=$image" >> "$GITHUB_ENV"
           echo "IMAGE_ID=$(docker inspect --format '{{index .RepoDigests 0}}' "$image")" >> "$GITHUB_ENV"
-      - name: /health without credentials and with them
+      - name: /health with no credentials (the page's health check) and a conversion with none
         run: |
-          without=$(curl -s -o /dev/null -w '%{http_code}' http://localhost:3000/health)
-          with=$(curl -s -o /dev/null -w '%{http_code}' -u documenso:password http://localhost:3000/health)
-          echo "/health without credentials: $without, with them: $with"
-          echo "HEALTH=$without / $with" >> "$GITHUB_ENV"
-          [ "$without" = 401 ] && [ "$with" = 200 ] || { echo "::error::expected 401 without credentials and 200 with them"; exit 1; }
+          printf 'PK' > /tmp/empty.docx
+          health=$(curl -s -o /dev/null -w '%{http_code}' http://localhost:3000/health)
+          convert=$(curl -s -o /dev/null -w '%{http_code}' -F files=@/tmp/empty.docx http://localhost:3000/forms/libreoffice/convert)
+          echo "/health without credentials: $health; a conversion without credentials: $convert"
+          echo "HEALTH=/health without credentials $health, a conversion without them $convert" >> "$GITHUB_ENV"
+          [ "$health" = 200 ] || { echo "::error::/health must answer 200 without credentials: the page's healthcheck sends none"; exit 1; }
+          [ "$convert" = 401 ] || { echo "::error::a conversion without credentials must be refused with 401"; exit 1; }
       - name: Documenso ${{ matrix.documenso }}, as released
         run: |
           git clone -q --depth 1 --branch "${{ matrix.documenso }}" https://github.com/documenso/documenso.git documenso
@@ -159,7 +161,7 @@ jobs:
           {
             echo "### Documenso ${{ matrix.documenso }} with ${{ matrix.server }}"
             echo "- image: \`${IMAGE_ID:-$IMAGE}\`"
-            echo "- /health without credentials / with them: ${HEALTH:-not reached}"
+            echo "- ${HEALTH:-health not reached}"
             echo "- conversion and normalizePdf:"; sed 's/^/  - /' out/conversion.txt 2>/dev/null
             echo "- text: ${TEXT:-not checked}"
             echo "- without credentials: $(head -1 out/no-credentials.txt 2>/dev/null)"
