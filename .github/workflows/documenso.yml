@@ -1,0 +1,171 @@
+# Documenso (github.com/documenso/documenso) turns an uploaded .docx into a PDF through "a Gotenberg-
+# compatible service" (NEXT_PRIVATE_DOCUMENT_CONVERSION_URL). This runs Documenso's own code for it, as each
+# release ships it, against Gotenberg 8 with LibreOffice and against Marqius Kern, both started with every
+# flag Documenso's self-hosting page recommends and with HTTP Basic auth:
+#   - /health without credentials (401) and with them (200), as the page's health check asks;
+#   - its convertDocxToPdf on Word files made here, one with the content controls Office templates use,
+#     then its normalizePdf, the step every upload goes through; the text pdftotext reads back;
+#   - the same without credentials, which Documenso must report as a failed conversion.
+# Started by hand; the results are on the run's page and its PDFs in the run's files.
+name: Documenso
+
+on:
+  workflow_dispatch:
+    inputs:
+      kern:
+        description: "marqius/kern tag (empty: latest)"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  documenso:
+    name: Documenso ${{ matrix.documenso }} with ${{ matrix.server }}
+    strategy:
+      fail-fast: false
+      matrix:
+        documenso: [v2.22.0, v2.21.1, v2.20.0]
+        server: [Gotenberg 8, Marqius Kern]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      FLAGS: --api-enable-basic-auth --libreoffice-deny-private-ips --api-timeout=500s --libreoffice-auto-start --libreoffice-start-timeout=300s --pdfengines-disable-routes --webhook-disable
+    steps:
+      - name: Only Ubuntu's own apt sources, as on a customer's machine
+        run: sudo find /etc/apt/sources.list.d -mindepth 1 -maxdepth 1 ! -type d ! -name ubuntu.sources -print -delete
+      - name: The conversion service, with the flags Documenso's page recommends and Basic auth
+        env:
+          KERN: ${{ inputs.kern }}
+        run: |
+          if [ "${{ matrix.server }}" = "Gotenberg 8" ]; then image=gotenberg/gotenberg:8-libreoffice; else image="marqius/kern:${KERN:-latest}"; fi
+          docker pull -q "$image"
+          docker run -d --name conversion -p 3000:3000 \
+            -e GOTENBERG_API_BASIC_AUTH_USERNAME=documenso -e GOTENBERG_API_BASIC_AUTH_PASSWORD=password \
+            "$image" gotenberg $FLAGS
+          for i in $(seq 1 120); do
+            [ "$(curl -s -o /dev/null -w '%{http_code}' -u documenso:password http://localhost:3000/health)" = 200 ] && break
+            sleep 2
+          done
+          docker logs conversion 2>&1 | tail -15
+          echo "IMAGE=$image" >> "$GITHUB_ENV"
+          echo "IMAGE_ID=$(docker inspect --format '{{index .RepoDigests 0}}' "$image")" >> "$GITHUB_ENV"
+      - name: /health without credentials and with them
+        run: |
+          without=$(curl -s -o /dev/null -w '%{http_code}' http://localhost:3000/health)
+          with=$(curl -s -o /dev/null -w '%{http_code}' -u documenso:password http://localhost:3000/health)
+          echo "/health without credentials: $without, with them: $with"
+          echo "HEALTH=$without / $with" >> "$GITHUB_ENV"
+          [ "$without" = 401 ] && [ "$with" = 200 ] || { echo "::error::expected 401 without credentials and 200 with them"; exit 1; }
+      - name: Documenso ${{ matrix.documenso }}, as released
+        run: |
+          git clone -q --depth 1 --branch "${{ matrix.documenso }}" https://github.com/documenso/documenso.git documenso
+          git -C documenso log -1 --format='Documenso %h %s'
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+      - name: Its dependencies, as its lockfile names them
+        working-directory: documenso
+        run: npm ci --ignore-scripts --no-audit --no-fund > /tmp/npm.log 2>&1 || { tail -30 /tmp/npm.log; exit 1; }
+      - name: Word files, one with the content controls Office templates use
+        run: |
+          sudo apt-get update -q > /dev/null && sudo apt-get install -y -q --no-install-recommends poppler-utils > /dev/null
+          python3 -m pip install -q python-docx
+          mkdir -p docx out
+          python3 - <<'EOF'
+          from docx import Document
+          from docx.oxml import parse_xml
+          from docx.oxml.ns import nsdecls
+          d = Document()
+          d.add_heading("Service Agreement", 0)
+          d.add_paragraph("This agreement is made between Example Ltd and the Client.")
+          t = d.add_table(rows=3, cols=3)
+          t.style = "Table Grid"
+          for r, row in enumerate([["Item", "Quantity", "Price"], ["Consulting", "10", "1,000.00"], ["Support", "12", "600.00"]]):
+              for c, v in enumerate(row):
+                  t.cell(r, c).text = v
+          d.sections[0].header.paragraphs[0].text = "Example Ltd letterhead"
+          d.sections[0].footer.paragraphs[0].text = "Confidential"
+          d.add_page_break()
+          d.add_paragraph("Page two: signatures follow.")
+          d.save("docx/agreement.docx")
+          r = Document()
+          r.add_heading("Curriculum Vitae", 1)
+          r.element.body.insert(1, parse_xml(f'<w:sdt {nsdecls("w")}><w:sdtPr><w:alias w:val="Name"/><w:tag w:val="name"/></w:sdtPr>'
+                                              '<w:sdtContent><w:p><w:r><w:t>Jane Example, Senior Engineer</w:t></w:r></w:p></w:sdtContent></w:sdt>'))
+          p = r.add_paragraph("Contact: ")
+          p._p.append(parse_xml(f'<w:sdt {nsdecls("w")}><w:sdtPr><w:alias w:val="Email"/><w:text/></w:sdtPr>'
+                                '<w:sdtContent><w:r><w:t>jane@example.com</w:t></w:r></w:sdtContent></w:sdt>'))
+          r.save("docx/resume.docx")
+          EOF
+          ls -la docx
+      - name: Documenso's convertDocxToPdf, then its normalizePdf, with credentials
+        working-directory: documenso
+        env:
+          NEXT_PRIVATE_DOCUMENT_CONVERSION_URL: http://localhost:3000
+          NEXT_PRIVATE_DOCUMENT_CONVERSION_USERNAME: documenso
+          NEXT_PRIVATE_DOCUMENT_CONVERSION_PASSWORD: password
+        run: |
+          cat > check-conversion.ts <<'EOF'
+          import { readFileSync, writeFileSync } from 'node:fs';
+          import { basename } from 'node:path';
+
+          import { convertDocxToPdf } from './packages/lib/server-only/document-conversion/docx-to-pdf';
+          import { normalizePdf } from './packages/lib/server-only/pdf/normalize-pdf';
+
+          const main = async () => {
+            let failed = 0;
+            for (const file of process.argv.slice(2)) {
+              const name = basename(file);
+              try {
+                const pdf = await convertDocxToPdf({ buffer: readFileSync(file), filename: name });
+                const { pdf: normalized, pageCount } = await normalizePdf(pdf);
+                writeFileSync(`../out/${name}.pdf`, normalized);
+                console.log(`ok ${name}: ${pdf.byteLength} bytes from the service; normalizePdf: ${pageCount} page(s), ${normalized.byteLength} bytes`);
+              } catch (e) {
+                failed++;
+                const err = e as { code?: string; message?: string };
+                console.log(`FAIL ${name}: ${err.code ?? ''} ${err.message ?? String(e)}`);
+              }
+            }
+            process.exit(failed ? 1 : 0);
+          };
+          void main();
+          EOF
+          npx --yes tsx check-conversion.ts ../docx/agreement.docx ../docx/resume.docx | tee ../out/conversion.txt
+      - name: The text in the PDFs Documenso keeps
+        run: |
+          pdftotext -layout out/agreement.docx.pdf - > out/agreement.txt
+          pdftotext -layout out/resume.docx.pdf - > out/resume.txt
+          missing=""
+          for w in "Service Agreement" "Consulting" "1,000.00" "Example Ltd letterhead" "Confidential" "Page two"; do grep -q "$w" out/agreement.txt || missing="$missing [agreement: $w]"; done
+          for w in "Curriculum Vitae" "Jane Example, Senior Engineer" "jane@example.com"; do grep -q "$w" out/resume.txt || missing="$missing [resume: $w]"; done
+          echo "TEXT=${missing:-all expected text found}" >> "$GITHUB_ENV"
+          [ -z "$missing" ] || { echo "::error::missing:$missing"; cat out/agreement.txt out/resume.txt; exit 1; }
+      - name: Without credentials, Documenso reports a failed conversion
+        working-directory: documenso
+        env:
+          NEXT_PRIVATE_DOCUMENT_CONVERSION_URL: http://localhost:3000
+        run: |
+          if npx --yes tsx check-conversion.ts ../docx/agreement.docx > ../out/no-credentials.txt 2>&1; then
+            echo "::error::converted without credentials"; exit 1
+          fi
+          cat ../out/no-credentials.txt
+          grep -q 'CONVERSION_FAILED' ../out/no-credentials.txt || { echo "::error::not reported as CONVERSION_FAILED"; exit 1; }
+      - name: Summary
+        if: always()
+        run: |
+          {
+            echo "### Documenso ${{ matrix.documenso }} with ${{ matrix.server }}"
+            echo "- image: \`${IMAGE_ID:-$IMAGE}\`"
+            echo "- /health without credentials / with them: ${HEALTH:-not reached}"
+            echo "- conversion and normalizePdf:"; sed 's/^/  - /' out/conversion.txt 2>/dev/null
+            echo "- text: ${TEXT:-not checked}"
+            echo "- without credentials: $(head -1 out/no-credentials.txt 2>/dev/null)"
+          } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: documenso-${{ matrix.documenso }}-${{ matrix.server == 'Gotenberg 8' && 'gotenberg' || 'kern' }}
+          path: out
