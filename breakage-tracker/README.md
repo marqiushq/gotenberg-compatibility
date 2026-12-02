@@ -1,6 +1,6 @@
 # Gotenberg 9 breakage tracker: the data
 
-Which self-hosted apps work on Gotenberg 9, which setting to keep if one does not, and the evidence for each. The page is [marqius.com/gotenberg/breakage-tracker](https://marqius.com/gotenberg/breakage-tracker/). This folder holds the same facts as data, together with every answer the servers gave.
+Which self-hosted apps work on Gotenberg 9, which setting to keep if one does not, and the evidence for each. The page is [marqius.com/gotenberg/gotenberg-9-status](https://marqius.com/gotenberg/gotenberg-9-status/). This folder holds the same facts as data, together with every answer the servers gave.
 
 ## What is here
 

@@ -109,7 +109,7 @@ Gotenberg 9.10.3's suite runs here against both of the last two settings.
 
 ## Which apps break on Gotenberg 9?
 
-The [breakage tracker](breakage-tracker/) answers that app by app. Each self-hosted app's own Gotenberg request is sent to Gotenberg 8, Gotenberg 9 and Marqius Kern, and every answer is kept. The facts are in [`breakage-tracker/data.json`](breakage-tracker/data.json), and the page is [marqius.com/gotenberg/breakage-tracker](https://marqius.com/gotenberg/breakage-tracker/).
+The [breakage tracker](breakage-tracker/) answers that app by app. Each self-hosted app's own Gotenberg request is sent to Gotenberg 8, Gotenberg 9 and Marqius Kern, and every answer is kept. The facts are in [`breakage-tracker/data.json`](breakage-tracker/data.json), and the page is [marqius.com/gotenberg/gotenberg-9-status](https://marqius.com/gotenberg/gotenberg-9-status/).
 
 ## Will my Gotenberg client library still work?
 

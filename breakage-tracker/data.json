@@ -1,7 +1,7 @@
 {
  "name": "Gotenberg 9 breakage tracker",
  "about": "For each self-hosted app that converts documents with Gotenberg: does it work on Gotenberg 9, what to set if it does not, and the evidence. Each app’s own request, copied from its source code, is sent to Gotenberg 8, Gotenberg 9 and Marqius Kern, and every answer is kept. Text fields use Markdown for code; file paths are relative to this file.",
- "page": "https://marqius.com/gotenberg/breakage-tracker/",
+ "page": "https://marqius.com/gotenberg/gotenberg-9-status/",
  "checked": "2026-12-02",
  "statuses": {
   "works": "Every request we found in the app’s code was answered with a PDF.",
