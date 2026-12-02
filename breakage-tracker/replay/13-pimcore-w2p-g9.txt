@@ -1,0 +1,1 @@
+Invalid form data: form field 'metadata' is unknown to this route; Gotenberg 9 moved it to a stage: add {"op":"set-metadata","title":"My title"} to 'stages'

@@ -6,7 +6,7 @@ Start the three servers, then run:  python3 replay.py OUTDIR
     docker run -d --name kern -p 3010:3000 marqius/kern:latest
 It waits up to two minutes for all three to answer /health. Needs Python 3 and curl.
 Each entry in REQUESTS names the file in the app's own source that the request was copied from."""
-import json, os, subprocess, sys, time, zipfile
+import json, os, subprocess, sys, time, zipfile, zlib
 
 OUT = sys.argv[1]
 SERVERS = {"g8": "http://127.0.0.1:3008", "g9": "http://127.0.0.1:3009", "kern": "http://127.0.0.1:3010"}
@@ -30,6 +30,13 @@ open(f"{F}/index.html", "w").write("<!doctype html><meta charset=utf-8><h1>Invoi
 open(f"{F}/footer.html", "w").write("<!doctype html><html><body style='font-size:8px'><span class='pageNumber'></span></body></html>")
 open(f"{F}/ready.html", "w").write("<!doctype html><meta charset=utf-8><h1>Report</h1><script>window.status='ready'</script>")
 open(f"{F}/outfit.ttf", "wb").write(b"")  # stands in for the app's font asset; the pages do not reference it
+import struct
+def png(path, w=120, h=40):
+    raw = b"".join(b"\x00" + b"\x12\x3f\x2f" * w for _ in range(h))
+    chunk = lambda t, d: struct.pack(">I", len(d)) + t + d + struct.pack(">I", zlib.crc32(t + d) & 0xffffffff)
+    open(path, "wb").write(b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">IIBBBBB", w, h, 8, 2, 0, 0, 0)) + chunk(b"IDAT", zlib.compress(raw)) + chunk(b"IEND", b""))
+png(f"{F}/lago-logo-invoice.png")
+open(f"{F}/lago.html", "w").write("<!doctype html><meta charset=utf-8><img src='lago-logo-invoice.png' alt='logo'><h1>Invoice LAG-0001</h1><p>A one-off invoice, printed as Lago prints it.</p>")
 
 def wait_for_servers(seconds=120):
     deadline = time.time() + seconds
@@ -51,7 +58,7 @@ A4 = [("paperWidth", "8.27"), ("paperHeight", "11.7")]
 MARGINS = [("marginTop", "0.39"), ("marginBottom", "0.78"), ("marginLeft", "0.39"), ("marginRight", "0.39")]
 
 REQUESTS = [
-    # app, case, source, route, files, fields
+    # app, case, source, route, files, fields[, headers]
     ("paperless-ngx", "Office file, PDF/A on (Paperless's default output type)",
      "src/paperless/parsers/tika.py (gotenberg-client ~=1.0): libre_office.to_pdf, update_indexes(False), pdf_format(A2b)",
      "/forms/libreoffice/convert", [("files", "document.docx")], [("updateIndexes", "false"), ("pdfa", "PDF/A-2b")]),
@@ -79,28 +86,57 @@ REQUESTS = [
     ("invoiceninja", "E-invoice (PDF/A-3b, when an e-invoice type is set)",
      "app/Services/Pdf/PdfService.php + GotenbergPdf.php: options['pdfa'] = PDF/A-3b",
      "/forms/chromium/convert/html", [("files", "index.html")], [("pdfa", "PDF/A-3b")]),
+    ("lago", "Invoice PDF",
+     "app/services/utils/pdf_generator.rb (getlago/lago-api): file1 index.html, file2 the logo, file3 footer.html, scale 1.28, margins",
+     "/forms/chromium/convert/html", [("file1", "lago.html:index.html"), ("file2", "lago-logo-invoice.png"), ("file3", "footer.html")],
+     [("scale", "1.28"), ("marginTop", "0.42"), ("marginBottom", "0.6"), ("marginLeft", "0.42"), ("marginRight", "0.42")]),
+    ("pimcore", "Asset preview: an Office file to PDF",
+     "lib/Document/Adapter/Gotenberg.php (pimcore/pimcore v2026.3.8): libreOffice()->convert(the file)",
+     "/forms/libreoffice/convert", [("files", "document.docx")], []),
+    ("pimcore", "Page preview: a screenshot of a page",
+     "lib/Image/HtmlToImage.php (pimcore/pimcore v2026.3.8): chromium()->screenshot()->width(1280)->height(1024)->png()->url(...)",
+     "/forms/chromium/screenshot/url", [], [("url", "https://example.com/"), ("width", "1280"), ("height", "1024"), ("format", "png")]),
+    ("pimcore-w2p", "Web-to-Print with the default settings (Pimcore 11's bundle)",
+     "src/Processor/Gotenberg.php (pimcore/web-to-print-bundle v1.4.0, gotenberg-php 2): chromium()->pdf(), margins 0.39, outputFilename, html",
+     "/forms/chromium/convert/html", [("files", "index.html")],
+     [("marginTop", "0.39"), ("marginBottom", "0.39"), ("marginLeft", "0.39"), ("marginRight", "0.39")],
+     [("Gotenberg-Output-Filename", "web2print_check")]),
+    ("pimcore-w2p", "Web-to-Print with metadata set",
+     "src/Processor/Gotenberg.php (pimcore/web-to-print-bundle v1.4.0, gotenberg-php 2): ->metadata([...]) when the settings carry metadata",
+     "/forms/chromium/convert/html", [("files", "index.html")],
+     [("marginTop", "0.39"), ("marginBottom", "0.39"), ("marginLeft", "0.39"), ("marginRight", "0.39"), ("metadata", '{"Title":"Catalogue","Author":"Pimcore"}')],
+     [("Gotenberg-Output-Filename", "web2print_check")]),
+    ("pimcore-w2p", "Web-to-Print with page ranges set",
+     "src/Processor/Gotenberg.php (pimcore/web-to-print-bundle v1.4.0, gotenberg-php 2): ->nativePageRanges('1') when the settings carry nativePageRanges",
+     "/forms/chromium/convert/html", [("files", "index.html")],
+     [("marginTop", "0.39"), ("marginBottom", "0.39"), ("marginLeft", "0.39"), ("marginRight", "0.39"), ("nativePageRanges", "1")],
+     [("Gotenberg-Output-Filename", "web2print_check")]),
 ]
 
 results = []
-for i, (app, case, source, route, files, fields) in enumerate(REQUESTS):
-    row = {"app": app, "case": case, "source": source, "route": route, "fields": fields, "servers": {}}
+for i, (app, case, source, route, files, fields, *rest) in enumerate(REQUESTS):
+    headers = rest[0] if rest else []
+    row = {"app": app, "case": case, "source": source, "route": route, "fields": fields, "headers": headers, "servers": {}}
     for sname, base in SERVERS.items():
-        out = f"{OUT}/{i:02d}-{app}-{sname}.pdf"
+        kind = "png" if "/screenshot/" in route else "pdf"
+        out = f"{OUT}/{i:02d}-{app}-{sname}.{kind}"
         cmd = ["curl", "-sS", "-o", out, "-w", "%{http_code}", "--max-time", "120"]
         for k, f in files:
             src, _, as_name = f.partition(":")
             cmd += ["-F", f"{k}=@{F}/{src}" + (f";filename={as_name}" if as_name else "")]
         for k, v in fields:
             cmd += ["--form-string", f"{k}={v}"]
+        for k, v in headers:
+            cmd += ["-H", f"{k}: {v}"]
         cmd.append(base + route)
         r = subprocess.run(cmd, capture_output=True, text=True)
         code = r.stdout.strip()
         body = open(out, "rb").read() if os.path.exists(out) else b""
-        ok = code == "200" and body[:5] == b"%PDF-"
+        ok = code == "200" and body[:5] == (b"\x89PNG\r" if kind == "png" else b"%PDF-")
         msg = "" if ok else body[:400].decode("utf-8", "replace")
         if not ok and os.path.exists(out):
-            os.rename(out, out[:-4] + ".txt")
-        row["servers"][sname] = {"status": code, "pdf": ok, "bytes": len(body), "answer": msg}
+            os.rename(out, out.rsplit(".", 1)[0] + ".txt")
+        row["servers"][sname] = {"status": code, "made": ok, "kind": kind, "bytes": len(body), "answer": msg}
     results.append(row)
     print(app, "|", case, "|", {s: v["status"] for s, v in row["servers"].items()}, flush=True)
 

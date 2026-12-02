@@ -1,0 +1,1 @@
+Invalid form data: form field 'nativePageRanges' is unknown to this route; Gotenberg 9 renamed it 'nativePages'

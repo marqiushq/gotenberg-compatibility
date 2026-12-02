@@ -14,22 +14,26 @@
     "PDF/A-2b"
    ]
   ],
+  "headers": [],
   "servers": {
    "g8": {
     "status": "200",
-    "pdf": true,
+    "made": true,
+    "kind": "pdf",
     "bytes": 21349,
     "answer": ""
    },
    "g9": {
     "status": "400",
-    "pdf": false,
+    "made": false,
+    "kind": "pdf",
     "bytes": 158,
     "answer": "Invalid form data: form field 'pdfa' is unknown to this route; Gotenberg 9 renamed it 'nativePdfa', or add {\"op\":\"remediate\",\"profile\":\"PDF/A-2b\"} to 'stages'"
    },
    "kern": {
     "status": "200",
-    "pdf": true,
+    "made": true,
+    "kind": "pdf",
     "bytes": 8898,
     "answer": ""
    }
@@ -70,22 +74,26 @@
     "PDF/A-2b"
    ]
   ],
+  "headers": [],
   "servers": {
    "g8": {
     "status": "200",
-    "pdf": true,
+    "made": true,
+    "kind": "pdf",
     "bytes": 28478,
     "answer": ""
    },
    "g9": {
     "status": "400",
-    "pdf": false,
+    "made": false,
+    "kind": "pdf",
     "bytes": 151,
     "answer": "Invalid form data: form field 'pdfa' is unknown to this route; Gotenberg 9 moved it to a stage: add {\"op\":\"remediate\",\"profile\":\"PDF/A-2b\"} to 'stages'"
    },
    "kern": {
     "status": "200",
-    "pdf": true,
+    "made": true,
+    "kind": "pdf",
     "bytes": 10814,
     "answer": ""
    }
@@ -102,22 +110,26 @@
     "PDF/A-2b"
    ]
   ],
+  "headers": [],
   "servers": {
    "g8": {
     "status": "200",
-    "pdf": true,
+    "made": true,
+    "kind": "pdf",
     "bytes": 29554,
     "answer": ""
    },
    "g9": {
     "status": "404",
-    "pdf": false,
+    "made": false,
+    "kind": "pdf",
     "bytes": 66,
     "answer": "Gotenberg 9 replaced /forms/pdfengines/merge with /forms/pdf/merge"
    },
    "kern": {
     "status": "200",
-    "pdf": true,
+    "made": true,
+    "kind": "pdf",
     "bytes": 33624,
     "answer": ""
    }
@@ -134,22 +146,26 @@
     "false"
    ]
   ],
+  "headers": [],
   "servers": {
    "g8": {
     "status": "200",
-    "pdf": true,
+    "made": true,
+    "kind": "pdf",
     "bytes": 11911,
     "answer": ""
    },
    "g9": {
     "status": "200",
-    "pdf": true,
+    "made": true,
+    "kind": "pdf",
     "bytes": 11911,
     "answer": ""
    },
    "kern": {
     "status": "200",
-    "pdf": true,
+    "made": true,
+    "kind": "pdf",
     "bytes": 6283,
     "answer": ""
    }
@@ -161,22 +177,26 @@
   "source": "services/print/pod-print/src/preview.ts: files=document.docx",
   "route": "/forms/libreoffice/convert",
   "fields": [],
+  "headers": [],
   "servers": {
    "g8": {
     "status": "200",
-    "pdf": true,
+    "made": true,
+    "kind": "pdf",
     "bytes": 11911,
     "answer": ""
    },
    "g9": {
     "status": "200",
-    "pdf": true,
+    "made": true,
+    "kind": "pdf",
     "bytes": 11911,
     "answer": ""
    },
    "kern": {
     "status": "200",
-    "pdf": true,
+    "made": true,
+    "kind": "pdf",
     "bytes": 6283,
     "answer": ""
    }
@@ -213,22 +233,26 @@
     "11.7"
    ]
   ],
+  "headers": [],
   "servers": {
    "g8": {
     "status": "200",
-    "pdf": true,
+    "made": true,
+    "kind": "pdf",
     "bytes": 19268,
     "answer": ""
    },
    "g9": {
     "status": "200",
-    "pdf": true,
+    "made": true,
+    "kind": "pdf",
     "bytes": 19268,
     "answer": ""
    },
    "kern": {
     "status": "200",
-    "pdf": true,
+    "made": true,
+    "kind": "pdf",
     "bytes": 9697,
     "answer": ""
    }
@@ -269,22 +293,26 @@
     "11.7"
    ]
   ],
+  "headers": [],
   "servers": {
    "g8": {
     "status": "200",
-    "pdf": true,
+    "made": true,
+    "kind": "pdf",
     "bytes": 10750,
     "answer": ""
    },
    "g9": {
     "status": "200",
-    "pdf": true,
+    "made": true,
+    "kind": "pdf",
     "bytes": 10750,
     "answer": ""
    },
    "kern": {
     "status": "200",
-    "pdf": true,
+    "made": true,
+    "kind": "pdf",
     "bytes": 6104,
     "answer": ""
    }
@@ -296,22 +324,26 @@
   "source": "app/Utils/Gotenberg/GotenbergPdf.php: chromium html",
   "route": "/forms/chromium/convert/html",
   "fields": [],
+  "headers": [],
   "servers": {
    "g8": {
     "status": "200",
-    "pdf": true,
+    "made": true,
+    "kind": "pdf",
     "bytes": 14842,
     "answer": ""
    },
    "g9": {
     "status": "200",
-    "pdf": true,
+    "made": true,
+    "kind": "pdf",
     "bytes": 14842,
     "answer": ""
    },
    "kern": {
     "status": "200",
-    "pdf": true,
+    "made": true,
+    "kind": "pdf",
     "bytes": 8176,
     "answer": ""
    }
@@ -328,23 +360,325 @@
     "PDF/A-3b"
    ]
   ],
+  "headers": [],
   "servers": {
    "g8": {
     "status": "200",
-    "pdf": true,
+    "made": true,
+    "kind": "pdf",
     "bytes": 28442,
     "answer": ""
    },
    "g9": {
     "status": "400",
-    "pdf": false,
+    "made": false,
+    "kind": "pdf",
     "bytes": 151,
     "answer": "Invalid form data: form field 'pdfa' is unknown to this route; Gotenberg 9 moved it to a stage: add {\"op\":\"remediate\",\"profile\":\"PDF/A-3b\"} to 'stages'"
    },
    "kern": {
     "status": "200",
-    "pdf": true,
+    "made": true,
+    "kind": "pdf",
     "bytes": 10792,
+    "answer": ""
+   }
+  }
+ },
+ {
+  "app": "lago",
+  "case": "Invoice PDF",
+  "source": "app/services/utils/pdf_generator.rb (getlago/lago-api): file1 index.html, file2 the logo, file3 footer.html, scale 1.28, margins",
+  "route": "/forms/chromium/convert/html",
+  "fields": [
+   [
+    "scale",
+    "1.28"
+   ],
+   [
+    "marginTop",
+    "0.42"
+   ],
+   [
+    "marginBottom",
+    "0.6"
+   ],
+   [
+    "marginLeft",
+    "0.42"
+   ],
+   [
+    "marginRight",
+    "0.42"
+   ]
+  ],
+  "headers": [],
+  "servers": {
+   "g8": {
+    "status": "200",
+    "made": true,
+    "kind": "pdf",
+    "bytes": 20235,
+    "answer": ""
+   },
+   "g9": {
+    "status": "200",
+    "made": true,
+    "kind": "pdf",
+    "bytes": 20235,
+    "answer": ""
+   },
+   "kern": {
+    "status": "200",
+    "made": true,
+    "kind": "pdf",
+    "bytes": 10319,
+    "answer": ""
+   }
+  }
+ },
+ {
+  "app": "pimcore",
+  "case": "Asset preview: an Office file to PDF",
+  "source": "lib/Document/Adapter/Gotenberg.php (pimcore/pimcore v2026.3.8): libreOffice()->convert(the file)",
+  "route": "/forms/libreoffice/convert",
+  "fields": [],
+  "headers": [],
+  "servers": {
+   "g8": {
+    "status": "200",
+    "made": true,
+    "kind": "pdf",
+    "bytes": 11911,
+    "answer": ""
+   },
+   "g9": {
+    "status": "200",
+    "made": true,
+    "kind": "pdf",
+    "bytes": 11911,
+    "answer": ""
+   },
+   "kern": {
+    "status": "200",
+    "made": true,
+    "kind": "pdf",
+    "bytes": 6283,
+    "answer": ""
+   }
+  }
+ },
+ {
+  "app": "pimcore",
+  "case": "Page preview: a screenshot of a page",
+  "source": "lib/Image/HtmlToImage.php (pimcore/pimcore v2026.3.8): chromium()->screenshot()->width(1280)->height(1024)->png()->url(...)",
+  "route": "/forms/chromium/screenshot/url",
+  "fields": [
+   [
+    "url",
+    "https://example.com/"
+   ],
+   [
+    "width",
+    "1280"
+   ],
+   [
+    "height",
+    "1024"
+   ],
+   [
+    "format",
+    "png"
+   ]
+  ],
+  "headers": [],
+  "servers": {
+   "g8": {
+    "status": "200",
+    "made": true,
+    "kind": "png",
+    "bytes": 87075,
+    "answer": ""
+   },
+   "g9": {
+    "status": "200",
+    "made": true,
+    "kind": "png",
+    "bytes": 87075,
+    "answer": ""
+   },
+   "kern": {
+    "status": "200",
+    "made": true,
+    "kind": "png",
+    "bytes": 64253,
+    "answer": ""
+   }
+  }
+ },
+ {
+  "app": "pimcore-w2p",
+  "case": "Web-to-Print with the default settings (Pimcore 11's bundle)",
+  "source": "src/Processor/Gotenberg.php (pimcore/web-to-print-bundle v1.4.0, gotenberg-php 2): chromium()->pdf(), margins 0.39, outputFilename, html",
+  "route": "/forms/chromium/convert/html",
+  "fields": [
+   [
+    "marginTop",
+    "0.39"
+   ],
+   [
+    "marginBottom",
+    "0.39"
+   ],
+   [
+    "marginLeft",
+    "0.39"
+   ],
+   [
+    "marginRight",
+    "0.39"
+   ]
+  ],
+  "headers": [
+   [
+    "Gotenberg-Output-Filename",
+    "web2print_check"
+   ]
+  ],
+  "servers": {
+   "g8": {
+    "status": "200",
+    "made": true,
+    "kind": "pdf",
+    "bytes": 14842,
+    "answer": ""
+   },
+   "g9": {
+    "status": "200",
+    "made": true,
+    "kind": "pdf",
+    "bytes": 14842,
+    "answer": ""
+   },
+   "kern": {
+    "status": "200",
+    "made": true,
+    "kind": "pdf",
+    "bytes": 8176,
+    "answer": ""
+   }
+  }
+ },
+ {
+  "app": "pimcore-w2p",
+  "case": "Web-to-Print with metadata set",
+  "source": "src/Processor/Gotenberg.php (pimcore/web-to-print-bundle v1.4.0, gotenberg-php 2): ->metadata([...]) when the settings carry metadata",
+  "route": "/forms/chromium/convert/html",
+  "fields": [
+   [
+    "marginTop",
+    "0.39"
+   ],
+   [
+    "marginBottom",
+    "0.39"
+   ],
+   [
+    "marginLeft",
+    "0.39"
+   ],
+   [
+    "marginRight",
+    "0.39"
+   ],
+   [
+    "metadata",
+    "{\"Title\":\"Catalogue\",\"Author\":\"Pimcore\"}"
+   ]
+  ],
+  "headers": [
+   [
+    "Gotenberg-Output-Filename",
+    "web2print_check"
+   ]
+  ],
+  "servers": {
+   "g8": {
+    "status": "200",
+    "made": true,
+    "kind": "pdf",
+    "bytes": 18565,
+    "answer": ""
+   },
+   "g9": {
+    "status": "400",
+    "made": false,
+    "kind": "pdf",
+    "bytes": 156,
+    "answer": "Invalid form data: form field 'metadata' is unknown to this route; Gotenberg 9 moved it to a stage: add {\"op\":\"set-metadata\",\"title\":\"My title\"} to 'stages'"
+   },
+   "kern": {
+    "status": "200",
+    "made": true,
+    "kind": "pdf",
+    "bytes": 8245,
+    "answer": ""
+   }
+  }
+ },
+ {
+  "app": "pimcore-w2p",
+  "case": "Web-to-Print with page ranges set",
+  "source": "src/Processor/Gotenberg.php (pimcore/web-to-print-bundle v1.4.0, gotenberg-php 2): ->nativePageRanges('1') when the settings carry nativePageRanges",
+  "route": "/forms/chromium/convert/html",
+  "fields": [
+   [
+    "marginTop",
+    "0.39"
+   ],
+   [
+    "marginBottom",
+    "0.39"
+   ],
+   [
+    "marginLeft",
+    "0.39"
+   ],
+   [
+    "marginRight",
+    "0.39"
+   ],
+   [
+    "nativePageRanges",
+    "1"
+   ]
+  ],
+  "headers": [
+   [
+    "Gotenberg-Output-Filename",
+    "web2print_check"
+   ]
+  ],
+  "servers": {
+   "g8": {
+    "status": "200",
+    "made": true,
+    "kind": "pdf",
+    "bytes": 14842,
+    "answer": ""
+   },
+   "g9": {
+    "status": "400",
+    "made": false,
+    "kind": "pdf",
+    "bytes": 111,
+    "answer": "Invalid form data: form field 'nativePageRanges' is unknown to this route; Gotenberg 9 renamed it 'nativePages'"
+   },
+   "kern": {
+    "status": "200",
+    "made": true,
+    "kind": "pdf",
+    "bytes": 8176,
     "answer": ""
    }
   }

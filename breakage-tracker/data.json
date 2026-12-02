@@ -1,12 +1,11 @@
 {
  "name": "Gotenberg 9 breakage tracker",
- "about": "For each self-hosted app that converts documents with Gotenberg: does it work on Gotenberg 9, what to set if it does not, and the evidence. Each app’s own request, copied from its source code, is sent to Gotenberg 8, Gotenberg 9 and Marqius Kern, and every answer is kept. Text fields use Markdown for code; file paths are relative to this file.",
+ "about": "For each self-hosted app that converts documents with Gotenberg: does it work on Gotenberg 9, what to set if it does not, and the evidence. Each app’s own request, copied from its source code, is sent to Gotenberg 8, Gotenberg 9 and Marqius Kern, and every answer is kept: a PDF or a picture where the server made one, its own words where it refused. Text fields use Markdown for code; file paths are relative to this file.",
  "page": "https://marqius.com/gotenberg/gotenberg-9-status/",
  "checked": "2026-12-02",
  "statuses": {
-  "works": "Every request we found in the app’s code was answered with a PDF.",
-  "partial": "Some features work; the summary says which do not.",
-  "broken": "A request the app sends by default is refused.",
+  "works": "Every request we found in the app’s code was answered with the file it asks for.",
+  "broken": "At least one request the app sends is refused, by default or with a setting its users can choose.",
   "unverified": "Not shown either way yet. Never filled in by guessing."
  },
  "servers": [
@@ -74,21 +73,22 @@
      "answers": {
       "gotenberg8": {
        "status": 200,
-       "pdf": true,
+       "made": true,
        "file": "replay/00-paperless-ngx-g8.pdf"
       },
       "gotenberg9": {
        "status": 400,
-       "pdf": false,
+       "made": false,
        "file": "replay/00-paperless-ngx-g9.txt",
        "said": "Invalid form data: form field 'pdfa' is unknown to this route; Gotenberg 9 renamed it 'nativePdfa', or add {\"op\":\"remediate\",\"profile\":\"PDF/A-2b\"} to 'stages'"
       },
       "marqiusKern": {
        "status": 200,
-       "pdf": true,
+       "made": true,
        "file": "replay/00-paperless-ngx-kern.pdf"
       }
-     }
+     },
+     "output": "pdf"
     },
     {
      "what": "E-mail text to PDF/A",
@@ -99,21 +99,22 @@
      "answers": {
       "gotenberg8": {
        "status": 200,
-       "pdf": true,
+       "made": true,
        "file": "replay/01-paperless-ngx-g8.pdf"
       },
       "gotenberg9": {
        "status": 400,
-       "pdf": false,
+       "made": false,
        "file": "replay/01-paperless-ngx-g9.txt",
        "said": "Invalid form data: form field 'pdfa' is unknown to this route; Gotenberg 9 moved it to a stage: add {\"op\":\"remediate\",\"profile\":\"PDF/A-2b\"} to 'stages'"
       },
       "marqiusKern": {
        "status": 200,
-       "pdf": true,
+       "made": true,
        "file": "replay/01-paperless-ngx-kern.pdf"
       }
-     }
+     },
+     "output": "pdf"
     },
     {
      "what": "E-mail PDFs merged",
@@ -124,21 +125,22 @@
      "answers": {
       "gotenberg8": {
        "status": 200,
-       "pdf": true,
+       "made": true,
        "file": "replay/02-paperless-ngx-g8.pdf"
       },
       "gotenberg9": {
        "status": 404,
-       "pdf": false,
+       "made": false,
        "file": "replay/02-paperless-ngx-g9.txt",
        "said": "Gotenberg 9 replaced /forms/pdfengines/merge with /forms/pdf/merge"
       },
       "marqiusKern": {
        "status": 200,
-       "pdf": true,
+       "made": true,
        "file": "replay/02-paperless-ngx-kern.pdf"
       }
-     }
+     },
+     "output": "pdf"
     }
    ],
    "page": {
@@ -154,7 +156,7 @@
    "released": "2026-11-27",
    "gotenbergSetting": "Gotenberg is one of its PDF generators, chosen with `PDF_GENERATOR=gotenberg`.",
    "gotenberg9": {
-    "status": "partial",
+    "status": "broken",
     "summary": "Invoice PDFs work. E-invoices are refused: with e-invoicing on and a ZUGFeRD e-invoice merged into the PDF, it asks for PDF/A-3b in a way Gotenberg 9 no longer accepts."
    },
    "safeSetting": "If you merge ZUGFeRD e-invoices into your PDFs, keep `gotenberg/gotenberg:8`.",
@@ -190,20 +192,21 @@
      "answers": {
       "gotenberg8": {
        "status": 200,
-       "pdf": true,
+       "made": true,
        "file": "replay/07-invoiceninja-g8.pdf"
       },
       "gotenberg9": {
        "status": 200,
-       "pdf": true,
+       "made": true,
        "file": "replay/07-invoiceninja-g9.pdf"
       },
       "marqiusKern": {
        "status": 200,
-       "pdf": true,
+       "made": true,
        "file": "replay/07-invoiceninja-kern.pdf"
       }
-     }
+     },
+     "output": "pdf"
     },
     {
      "what": "E-invoice (ZUGFeRD)",
@@ -214,19 +217,130 @@
      "answers": {
       "gotenberg8": {
        "status": 200,
-       "pdf": true,
+       "made": true,
        "file": "replay/08-invoiceninja-g8.pdf"
       },
       "gotenberg9": {
        "status": 400,
-       "pdf": false,
+       "made": false,
        "file": "replay/08-invoiceninja-g9.txt",
        "said": "Invalid form data: form field 'pdfa' is unknown to this route; Gotenberg 9 moved it to a stage: add {\"op\":\"remediate\",\"profile\":\"PDF/A-3b\"} to 'stages'"
       },
       "marqiusKern": {
        "status": 200,
-       "pdf": true,
+       "made": true,
        "file": "replay/08-invoiceninja-kern.pdf"
+      }
+     },
+     "output": "pdf"
+    }
+   ]
+  },
+  {
+   "id": "pimcore-w2p",
+   "name": "Pimcore 11 Web-to-Print",
+   "repository": "https://github.com/pimcore/web-to-print-bundle",
+   "version": "v1.4.0",
+   "released": "2024-12-10",
+   "gotenbergSetting": "Pimcore 11’s Web-to-Print bundle (it requires `pimcore/pimcore ^11.2`) prints documents through Chromium, with the settings an admin enters.",
+   "gotenberg9": {
+    "status": "broken",
+    "summary": "Its default settings work. When the settings carry document metadata or page ranges, Gotenberg 9 refuses the print: it moved `metadata` to a stage and renamed `nativePageRanges` to `nativePages`."
+   },
+   "safeSetting": "If your Web-to-Print settings set metadata or page ranges, keep `gotenberg/gotenberg:8`.",
+   "marqiusKern": {
+    "status": "works",
+    "summary": "All three answered with PDFs; with metadata set, the title and author are written as Gotenberg 8 writes them."
+   },
+   "evidence": [
+    {
+     "text": "The request: `Processor/Gotenberg.php`, which adds `metadata` and `nativePageRanges` when the settings carry them",
+     "url": "https://github.com/pimcore/web-to-print-bundle/blob/1.4/src/Processor/Gotenberg.php"
+    },
+    {
+     "text": "Its requirement, `pimcore/pimcore ^11.2`, in `composer.json`",
+     "url": "https://github.com/pimcore/web-to-print-bundle/blob/1.4/composer.json"
+    },
+    {
+     "text": "No Gotenberg 9 issue found in Pimcore’s tracker (searched 2 Dec 2026)",
+     "url": "https://github.com/pimcore/pimcore/issues?q=gotenberg"
+    }
+   ],
+   "requests": [
+    {
+     "what": "Default settings",
+     "replayCase": "Web-to-Print with the default settings (Pimcore 11's bundle)",
+     "route": "/forms/chromium/convert/html",
+     "fields": "margins 0.39; the output-filename header",
+     "source": "https://github.com/pimcore/web-to-print-bundle/blob/1.4/src/Processor/Gotenberg.php",
+     "output": "pdf",
+     "answers": {
+      "gotenberg8": {
+       "status": 200,
+       "made": true,
+       "file": "replay/12-pimcore-w2p-g8.pdf"
+      },
+      "gotenberg9": {
+       "status": 200,
+       "made": true,
+       "file": "replay/12-pimcore-w2p-g9.pdf"
+      },
+      "marqiusKern": {
+       "status": 200,
+       "made": true,
+       "file": "replay/12-pimcore-w2p-kern.pdf"
+      }
+     }
+    },
+    {
+     "what": "Metadata set",
+     "replayCase": "Web-to-Print with metadata set",
+     "route": "/forms/chromium/convert/html",
+     "fields": "`metadata` (title and author)",
+     "source": "https://github.com/pimcore/web-to-print-bundle/blob/1.4/src/Processor/Gotenberg.php",
+     "output": "pdf",
+     "answers": {
+      "gotenberg8": {
+       "status": 200,
+       "made": true,
+       "file": "replay/13-pimcore-w2p-g8.pdf"
+      },
+      "gotenberg9": {
+       "status": 400,
+       "made": false,
+       "file": "replay/13-pimcore-w2p-g9.txt",
+       "said": "Invalid form data: form field 'metadata' is unknown to this route; Gotenberg 9 moved it to a stage: add {\"op\":\"set-metadata\",\"title\":\"My title\"} to 'stages'"
+      },
+      "marqiusKern": {
+       "status": 200,
+       "made": true,
+       "file": "replay/13-pimcore-w2p-kern.pdf"
+      }
+     }
+    },
+    {
+     "what": "Page ranges set",
+     "replayCase": "Web-to-Print with page ranges set",
+     "route": "/forms/chromium/convert/html",
+     "fields": "`nativePageRanges=1`",
+     "source": "https://github.com/pimcore/web-to-print-bundle/blob/1.4/src/Processor/Gotenberg.php",
+     "output": "pdf",
+     "answers": {
+      "gotenberg8": {
+       "status": 200,
+       "made": true,
+       "file": "replay/14-pimcore-w2p-g8.pdf"
+      },
+      "gotenberg9": {
+       "status": 400,
+       "made": false,
+       "file": "replay/14-pimcore-w2p-g9.txt",
+       "said": "Invalid form data: form field 'nativePageRanges' is unknown to this route; Gotenberg 9 renamed it 'nativePages'"
+      },
+      "marqiusKern": {
+       "status": 200,
+       "made": true,
+       "file": "replay/14-pimcore-w2p-kern.pdf"
       }
      }
     }
@@ -272,20 +386,21 @@
      "answers": {
       "gotenberg8": {
        "status": 200,
-       "pdf": true,
+       "made": true,
        "file": "replay/03-documenso-g8.pdf"
       },
       "gotenberg9": {
        "status": 200,
-       "pdf": true,
+       "made": true,
        "file": "replay/03-documenso-g9.pdf"
       },
       "marqiusKern": {
        "status": 200,
-       "pdf": true,
+       "made": true,
        "file": "replay/03-documenso-kern.pdf"
       }
-     }
+     },
+     "output": "pdf"
     }
    ]
   },
@@ -325,20 +440,21 @@
      "answers": {
       "gotenberg8": {
        "status": 200,
-       "pdf": true,
+       "made": true,
        "file": "replay/04-huly-g8.pdf"
       },
       "gotenberg9": {
        "status": 200,
-       "pdf": true,
+       "made": true,
        "file": "replay/04-huly-g9.pdf"
       },
       "marqiusKern": {
        "status": 200,
-       "pdf": true,
+       "made": true,
        "file": "replay/04-huly-kern.pdf"
       }
-     }
+     },
+     "output": "pdf"
     }
    ]
   },
@@ -382,20 +498,21 @@
      "answers": {
       "gotenberg8": {
        "status": 200,
-       "pdf": true,
+       "made": true,
        "file": "replay/05-solidtime-g8.pdf"
       },
       "gotenberg9": {
        "status": 200,
-       "pdf": true,
+       "made": true,
        "file": "replay/05-solidtime-g9.pdf"
       },
       "marqiusKern": {
        "status": 200,
-       "pdf": true,
+       "made": true,
        "file": "replay/05-solidtime-kern.pdf"
       }
-     }
+     },
+     "output": "pdf"
     },
     {
      "what": "Chart report",
@@ -406,26 +523,180 @@
      "answers": {
       "gotenberg8": {
        "status": 200,
-       "pdf": true,
+       "made": true,
        "file": "replay/06-solidtime-g8.pdf"
       },
       "gotenberg9": {
        "status": 200,
-       "pdf": true,
+       "made": true,
        "file": "replay/06-solidtime-g9.pdf"
       },
       "marqiusKern": {
        "status": 200,
-       "pdf": true,
+       "made": true,
        "file": "replay/06-solidtime-kern.pdf"
       }
-     }
+     },
+     "output": "pdf"
     }
    ],
    "page": {
     "text": "solidtime with Marqius Kern",
     "url": "https://marqius.com/gotenberg/solidtime/"
    }
+  },
+  {
+   "id": "lago",
+   "name": "Lago",
+   "repository": "https://github.com/getlago/lago",
+   "version": "v1.57.0",
+   "released": "2026-11-05",
+   "gotenbergSetting": "Self-hosters run Lago’s own build of Gotenberg, `ghcr.io/getlago/lago-gotenberg:8.39`, which its Compose file pins. That build moved to Gotenberg 9.10.3 on 1 December 2026.",
+   "gotenberg9": {
+    "status": "works",
+    "summary": "Its invoice request, with its logo, footer, scale and margins, was answered with a PDF."
+   },
+   "safeSetting": "Any of the three; its Compose file keeps `lago-gotenberg:8.39`.",
+   "marqiusKern": {
+    "status": "works",
+    "summary": "Answered with a PDF, its logo included."
+   },
+   "evidence": [
+    {
+     "text": "The request: `pdf_generator.rb` in Lago’s API",
+     "url": "https://github.com/getlago/lago-api/blob/main/app/services/utils/pdf_generator.rb"
+    },
+    {
+     "text": "The `lago-gotenberg:8.39` pin in its Compose file",
+     "url": "https://github.com/getlago/lago/blob/main/docker-compose.yml"
+    },
+    {
+     "text": "Pull request #38: Lago’s Gotenberg build moved to Gotenberg 9.10.3, merged 1 Dec 2026",
+     "url": "https://github.com/getlago/lago-gotenberg/pull/38"
+    },
+    {
+     "text": "No Gotenberg 9 issue found in its tracker (searched 2 Dec 2026)",
+     "url": "https://github.com/getlago/lago/issues?q=gotenberg"
+    }
+   ],
+   "requests": [
+    {
+     "what": "Invoice",
+     "replayCase": "Invoice PDF",
+     "route": "/forms/chromium/convert/html",
+     "fields": "the page, its logo and footer; `scale=1.28`, margins",
+     "source": "https://github.com/getlago/lago-api/blob/main/app/services/utils/pdf_generator.rb",
+     "output": "pdf",
+     "answers": {
+      "gotenberg8": {
+       "status": 200,
+       "made": true,
+       "file": "replay/09-lago-g8.pdf"
+      },
+      "gotenberg9": {
+       "status": 200,
+       "made": true,
+       "file": "replay/09-lago-g9.pdf"
+      },
+      "marqiusKern": {
+       "status": 200,
+       "made": true,
+       "file": "replay/09-lago-kern.pdf"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "pimcore",
+   "name": "Pimcore",
+   "repository": "https://github.com/pimcore/pimcore",
+   "version": "v2026.3.8",
+   "released": "2026-12-01",
+   "gotenbergSetting": "It calls Gotenberg through `gotenberg/gotenberg-php` 2, the client written for Gotenberg 8; its demo’s Compose file uses `gotenberg/gotenberg:8`.",
+   "gotenberg9": {
+    "status": "works",
+    "summary": "Both of its requests, the Office-file preview and the page-preview screenshot, were answered: a PDF and a 1280×1024 PNG."
+   },
+   "safeSetting": "Any of the three.",
+   "marqiusKern": {
+    "status": "works",
+    "summary": "Both answered: a PDF and a 1280×1024 PNG."
+   },
+   "evidence": [
+    {
+     "text": "The Office-file preview: `Document/Adapter/Gotenberg.php`",
+     "url": "https://github.com/pimcore/pimcore/blob/2026.x/lib/Document/Adapter/Gotenberg.php"
+    },
+    {
+     "text": "The page-preview screenshot: `Image/HtmlToImage.php`",
+     "url": "https://github.com/pimcore/pimcore/blob/2026.x/lib/Image/HtmlToImage.php"
+    },
+    {
+     "text": "Its client, `gotenberg/gotenberg-php ^2.4`, in `composer.json`",
+     "url": "https://github.com/pimcore/pimcore/blob/2026.x/composer.json"
+    },
+    {
+     "text": "The `gotenberg/gotenberg:8` image in its demo’s Compose file",
+     "url": "https://github.com/pimcore/demo/blob/2025.x/docker-compose.yaml"
+    },
+    {
+     "text": "No Gotenberg 9 issue found in its tracker (searched 2 Dec 2026)",
+     "url": "https://github.com/pimcore/pimcore/issues?q=gotenberg"
+    }
+   ],
+   "requests": [
+    {
+     "what": "Asset preview",
+     "replayCase": "Asset preview: an Office file to PDF",
+     "route": "/forms/libreoffice/convert",
+     "fields": "the file only",
+     "source": "https://github.com/pimcore/pimcore/blob/2026.x/lib/Document/Adapter/Gotenberg.php",
+     "output": "pdf",
+     "answers": {
+      "gotenberg8": {
+       "status": 200,
+       "made": true,
+       "file": "replay/10-pimcore-g8.pdf"
+      },
+      "gotenberg9": {
+       "status": 200,
+       "made": true,
+       "file": "replay/10-pimcore-g9.pdf"
+      },
+      "marqiusKern": {
+       "status": 200,
+       "made": true,
+       "file": "replay/10-pimcore-kern.pdf"
+      }
+     }
+    },
+    {
+     "what": "Page preview",
+     "replayCase": "Page preview: a screenshot of a page",
+     "route": "/forms/chromium/screenshot/url",
+     "fields": "`url`, 1280×1024, PNG",
+     "source": "https://github.com/pimcore/pimcore/blob/2026.x/lib/Image/HtmlToImage.php",
+     "output": "png",
+     "answers": {
+      "gotenberg8": {
+       "status": 200,
+       "made": true,
+       "file": "replay/11-pimcore-g8.png"
+      },
+      "gotenberg9": {
+       "status": 200,
+       "made": true,
+       "file": "replay/11-pimcore-g9.png"
+      },
+      "marqiusKern": {
+       "status": 200,
+       "made": true,
+       "file": "replay/11-pimcore-kern.png"
+      }
+     }
+    }
+   ]
   },
   {
    "id": "docmost",
@@ -461,11 +732,23 @@
  "changes": [
   {
    "date": "2026-12-02",
+   "text": "One rule for “Broken”: an app is broken when any request it sends is refused. Invoice Ninja and Pimcore 11’s Web-to-Print, shown as “Partly” before, are now Broken."
+  },
+  {
+   "date": "2026-12-02",
+   "text": "Lago, Pimcore and Pimcore 11’s Web-to-Print added. Their requests were replayed with the others against Gotenberg 8.40.0, Gotenberg 9.11.1 and Marqius Kern 0.12.20."
+  },
+  {
+   "date": "2026-12-02",
    "text": "The tracker starts with six apps. Each app’s requests were replayed against Gotenberg 8.40.0, Gotenberg 9.11.1 and Marqius Kern 0.12.20."
   },
   {
    "date": "2026-12-02",
    "text": "Documenso: issue #3650 opened, asking its guide to say any Gotenberg 8-compatible service works."
+  },
+  {
+   "date": "2026-12-01",
+   "text": "Lago: its own build of Gotenberg moved to Gotenberg 9.10.3 (pull request #38); self-hosters still run 8.39."
   },
   {
    "date": "2026-12-01",
