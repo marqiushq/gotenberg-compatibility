@@ -10,30 +10,30 @@
 
 <!-- scoreboard:start -->
 
-**Marqius Kern 0.12.18**, tested on 30 November 2026 on GitHub's own Ubuntu 24.04 machines ([the run and its logs](https://github.com/marqiushq/gotenberg-compatibility/actions/runs/46484186568)). It passes 551 of the 552 scenarios of Gotenberg 8.40.0's own tests that pass with Gotenberg; 495 of the 540 scenarios of Gotenberg 9.10.3's own tests that pass with Gotenberg (502 when it answers Gotenberg 9's API only); 1005 of the 1007 client library and application tests that pass with Gotenberg.
+**Marqius Kern 0.12.20**, tested on 2 December 2026 on GitHub's own Ubuntu 24.04 machines ([the run and its logs](https://github.com/marqiushq/gotenberg-compatibility/actions/runs/46939199196)). It passes 551 of the 552 scenarios of Gotenberg 8.40.0's own tests that pass with Gotenberg; 495 of the 540 scenarios of Gotenberg 9.10.3's own tests that pass with Gotenberg (502 when it answers Gotenberg 9's API only); 1002 of the 1004 client library and application tests that pass with Gotenberg.
 
 | Test suite, run unchanged against both programs | Tests | Pass with Gotenberg | Of those, pass with Marqius Kern | Do not |
 |---|--:|--:|--:|--:|
-| [Gotenberg 8.40.0's own integration tests](results/marqius-kern-0.12.18/gotenberg-8.md) | 552 | 552 | 551 | 1 |
-| [Gotenberg 9.10.3's own integration tests](results/marqius-kern-0.12.18/gotenberg-9.md), Marqius Kern answering both APIs | 540 | 540 | 495 | 45 |
+| [Gotenberg 8.40.0's own integration tests](results/marqius-kern-0.12.20/gotenberg-8.md) | 552 | 552 | 551 | 1 |
+| [Gotenberg 9.10.3's own integration tests](results/marqius-kern-0.12.20/gotenberg-9.md), Marqius Kern answering both APIs | 540 | 540 | 495 | 45 |
 | The same tests, Marqius Kern answering Gotenberg 9's API only (`KERN_API=9`) | 540 | 540 | 502 | 38 |
-| The 12 client libraries' and applications' own tests below | 1037 | 1007 | 1005 | 2 |
+| The 12 client libraries' and applications' own tests below | 1037 | 1004 | 1002 | 2 |
 
 | Client library or application | Language | Tests | Pass with Gotenberg | Of those, pass with Marqius Kern |
 |---|---|--:|--:|--:|
-| [Gotenberg.Sharp.API.Client](results/marqius-kern-0.12.18/sharp.md) 4.0.0 | .NET | 65 | 43 | ✓ 43 |
-| [Gotenberg.Sharp.API.Client, Gotenberg 9's API](results/marqius-kern-0.12.18/sharp9.md) 4.0.0 | .NET | 65 | 59 | ✓ 59 |
-| [spatie/laravel-pdf](results/marqius-kern-0.12.18/lpdf.md) 2.14.0 | PHP | 14 | 14 | ✓ 14 |
-| [Paperless-ngx](results/marqius-kern-0.12.18/paper.md) 3.5.1 | Python | 8 | 8 | ✗ 6 |
-| [gotenberg-client](results/marqius-kern-0.12.18/pyc.md) 1.2.0 | Python | 481 | 481 | ✓ 481 |
-| [gotenberg-go-client](results/marqius-kern-0.12.18/goc.md) 8.12.0 | Go | 45 | 45 | ✓ 45 |
-| [kotenberg](results/marqius-kern-0.12.18/kot.md) 1.3.5 | Kotlin | 56 | 56 | ✓ 56 |
-| [gotenberg-spring](results/marqius-kern-0.12.18/spring.md) 0.4.0 | Java | 9 | 9 | ✓ 9 |
-| [gotenberg_pdf](results/marqius-kern-0.12.18/rust.md) 0.6.0 | Rust | 225 | 225 | ✓ 225 |
-| [gotenberg-kit](results/marqius-kern-0.12.18/swift.md) 0.6.3-beta.1 | Swift | 47 | 45 | ✓ 45 |
-| [solidtime](results/marqius-kern-0.12.18/solid.md) 0.23.0 | PHP | 15 | 15 | ✓ 15 |
-| [InvoiceShelf](results/marqius-kern-0.12.18/ishelf.md) 3.0.0-alpha.17 | PHP | 3 | 3 | ✓ 3 |
-| [Haystack's Gotenberg converter](results/marqius-kern-0.12.18/hay.md) main | Python | 4 | 4 | ✓ 4 |
+| [Gotenberg.Sharp.API.Client](results/marqius-kern-0.12.20/sharp.md) 4.0.0 | .NET | 65 | 43 | ✓ 43 |
+| [Gotenberg.Sharp.API.Client, Gotenberg 9's API](results/marqius-kern-0.12.20/sharp9.md) 4.0.0 | .NET | 65 | 59 | ✓ 59 |
+| [spatie/laravel-pdf](results/marqius-kern-0.12.20/lpdf.md) 2.14.0 | PHP | 14 | 14 | ✓ 14 |
+| [Paperless-ngx](results/marqius-kern-0.12.20/paper.md) 3.5.1 | Python | 8 | 8 | ✗ 6 |
+| [gotenberg-client](results/marqius-kern-0.12.20/pyc.md) 1.2.0 | Python | 481 | 481 | ✓ 481 |
+| [gotenberg-go-client](results/marqius-kern-0.12.20/goc.md) 8.12.0 | Go | 45 | 45 | ✓ 45 |
+| [kotenberg](results/marqius-kern-0.12.20/kot.md) 1.3.5 | Kotlin | 56 | 56 | ✓ 56 |
+| [gotenberg-spring](results/marqius-kern-0.12.20/spring.md) 0.4.0 | Java | 9 | 9 | ✓ 9 |
+| [gotenberg_pdf](results/marqius-kern-0.12.20/rust.md) 0.6.0 | Rust | 225 | 225 | ✓ 225 |
+| [gotenberg-kit](results/marqius-kern-0.12.20/swift.md) 0.6.3-beta.1 | Swift | 47 | 42 | ✓ 42 |
+| [solidtime](results/marqius-kern-0.12.20/solid.md) 0.23.0 | PHP | 15 | 15 | ✓ 15 |
+| [InvoiceShelf](results/marqius-kern-0.12.20/ishelf.md) 3.0.0-alpha.17 | PHP | 3 | 3 | ✓ 3 |
+| [Haystack's Gotenberg converter](results/marqius-kern-0.12.20/hay.md) main | Python | 4 | 4 | ✓ 4 |
 
 ✓ every test that passes with Gotenberg passes with Marqius Kern too; ✗ some do not. The figures are what each test runner reported. A test that fails with Gotenberg as well is shown on the suite's page and not held against either program.
 
@@ -44,27 +44,27 @@
 
 - **Gotenberg 8.40.0's own tests**, 1 test. On purpose. Marqius Kern stores each picture with its own compression. The scenario first checks that the PDF made without optimizeImages is larger than 300 KB; Marqius Kern's is already smaller than that, so the scenario stops at that first check.
 - **Gotenberg 9.10.3's own tests**, 7 tests (Marqius Kern answering both APIs: 7). On purpose. When Marqius Kern answers both APIs, a request that carries a field Gotenberg 8 has is answered as Gotenberg 8 answers it, so that code written for Gotenberg 8 keeps working. The scenario sends such a field and expects Gotenberg 9's refusal. With KERN_API=9 (Gotenberg 9's API only) it passes.
-- **Gotenberg 9.10.3's own tests**, 1 test (Marqius Kern answering both APIs: 1). On purpose. When Marqius Kern answers both APIs, Gotenberg 8's /forms/pdfengines/ routes keep working. The scenario expects them to be gone, as they are in Gotenberg 9. With KERN_API=9 it passes.
 - **Gotenberg 9.10.3's own tests**, 1 test (Marqius Kern answering both APIs: 1; answering Gotenberg 9's API only: 1). On purpose. Marqius Kern stores each picture with its own compression. The scenario first checks that the PDF made without optimizeImages is larger than 300 KB; Marqius Kern's is already smaller than that, so the scenario stops at that first check.
+- **Gotenberg 9.10.3's own tests**, 1 test (Marqius Kern answering both APIs: 1). On purpose. When Marqius Kern answers both APIs, Gotenberg 8's /forms/pdfengines/ routes keep working. The scenario expects them to be gone, as they are in Gotenberg 9. With KERN_API=9 it passes.
 - **Gotenberg 9.10.3's own tests**, 2 tests (Marqius Kern answering both APIs: 2; answering Gotenberg 9's API only: 2). A different answer. In Marqius Kern the Chromium allow and deny lists do not cover the files sent with the request, so the refusal the scenario expects for one of them is not logged.
 - **Gotenberg 9.10.3's own tests**, 2 tests (Marqius Kern answering both APIs: 2; answering Gotenberg 9's API only: 2). A different answer. The scenario reads the page's text and expects the watermark's words in it; in Marqius Kern's PDF the watermark is not read back as page text.
 - **Gotenberg 9.10.3's own tests**, 2 tests (Marqius Kern answering both APIs: 2; answering Gotenberg 9's API only: 2). A different answer. The scenario sets a memory limit and expects the conversion to be refused once it is crossed. Marqius Kern runs neither Chromium nor LibreOffice, so there is no such process to limit, and it converts the document.
 - **Gotenberg 9.10.3's own tests**, 1 test (Marqius Kern answering both APIs: 1; answering Gotenberg 9's API only: 1). A different answer. A header template's style sheet that the filters refuse should fail the print; Marqius Kern leaves that style sheet out and prints the page.
 - **Gotenberg 9.10.3's own tests**, 1 test (Marqius Kern answering Gotenberg 9's API only: 1). A different answer. Answering Gotenberg 9's API only, Marqius Kern answers a /forms/pdfengines/ path that Gotenberg 8 never had (the scenario's /forms/pdfengines/foo) with its own 404 message, not with Gotenberg 9's message that those routes were replaced.
 - **Gotenberg 9.10.3's own tests**, 1 test (Marqius Kern answering both APIs: 1; answering Gotenberg 9's API only: 1). A different answer. For a cookie that Chromium refuses, Marqius Kern's 400 puts Gotenberg 9's message inside a longer one of its own; the scenario expects Gotenberg 9's message alone.
-- **Gotenberg 9.10.3's own tests**, 1 test (Marqius Kern answering both APIs: 1; answering Gotenberg 9's API only: 1). A different answer. The scenario looks for Chromium's DevTools messages in the log. Marqius Kern does not run Chromium, so there are none.
-- **Gotenberg 9.10.3's own tests**, 1 test (Marqius Kern answering both APIs: 1; answering Gotenberg 9's API only: 1). A different answer. The scenario looks for Chromium's start-up flags in the log. Marqius Kern does not run Chromium, so there are none.
-- **Gotenberg 9.10.3's own tests**, 1 test (Marqius Kern answering both APIs: 1; answering Gotenberg 9's API only: 1). A different answer. The scenario optimizes an encrypted PDF and expects it back optimized. Marqius Kern refuses it (400), because optimizing would write the file without its encryption, and says to add a decrypt stage before the optimize, or an encrypt stage to keep one.
 - **Gotenberg 9.10.3's own tests**, 1 test (Marqius Kern answering both APIs: 1; answering Gotenberg 9's API only: 1). A different answer. Marqius Kern does not send back the request's Gotenberg-Trace header on GET /version.
 - **Gotenberg 9.10.3's own tests**, 1 test (Marqius Kern answering both APIs: 1; answering Gotenberg 9's API only: 1). A different answer. Marqius Kern does not send back the request's Gotenberg-Trace header on its root page (GET /).
 - **Gotenberg 9.10.3's own tests**, 1 test (Marqius Kern answering both APIs: 1; answering Gotenberg 9's API only: 1). A different answer. Marqius Kern refuses a POST to /health (405) as Gotenberg does, but does not send back the request's Gotenberg-Trace header with that answer.
 - **Gotenberg 9.10.3's own tests**, 1 test (Marqius Kern answering both APIs: 1; answering Gotenberg 9's API only: 1). A different answer. Marqius Kern's 404 answer does not carry the Gotenberg-Version header.
+- **Gotenberg 9.10.3's own tests**, 1 test (Marqius Kern answering both APIs: 1; answering Gotenberg 9's API only: 1). A different answer. The scenario looks for Chromium's DevTools messages in the log. Marqius Kern does not run Chromium, so there are none.
+- **Gotenberg 9.10.3's own tests**, 1 test (Marqius Kern answering both APIs: 1; answering Gotenberg 9's API only: 1). A different answer. The scenario looks for Chromium's start-up flags in the log. Marqius Kern does not run Chromium, so there are none.
+- **Gotenberg 9.10.3's own tests**, 1 test (Marqius Kern answering both APIs: 1; answering Gotenberg 9's API only: 1). A different answer. The scenario optimizes an encrypted PDF and expects it back optimized. Marqius Kern refuses it (400), because optimizing would write the file without its encryption, and says to add a decrypt stage before the optimize, or an encrypt stage to keep one.
 - **Gotenberg 9.10.3's own tests**, 8 tests (Marqius Kern answering both APIs: 8; answering Gotenberg 9's API only: 8). Not in this version. The scenario sends an HTML file to the LibreOffice route; this version of Marqius Kern converts HTML on the Chromium routes only.
 - **Gotenberg 9.10.3's own tests**, 5 tests (Marqius Kern answering both APIs: 5; answering Gotenberg 9's API only: 5). Not in this version. The scenario watches the requests a page's own scripts make (fetch, XMLHttpRequest, beacons, EventSource, WebSockets, Web Workers) and the lines Gotenberg's filters log for them. This version of Marqius Kern does not make all of these requests, so a request or a log line the scenario expects is missing.
 - **Gotenberg 9.10.3's own tests**, 3 tests (Marqius Kern answering both APIs: 3; answering Gotenberg 9's API only: 3). Not in this version. The /debug route, as this release of Gotenberg answers it, is not in this version of Marqius Kern.
+- **Gotenberg 9.10.3's own tests**, 1 test (Marqius Kern answering both APIs: 1; answering Gotenberg 9's API only: 1). Not in this version. Marqius Kern does not run macros in Office documents, and does not start with the setting that turns them on.
 - **Gotenberg 9.10.3's own tests**, 1 test (Marqius Kern answering both APIs: 1; answering Gotenberg 9's API only: 1). Not in this version. The scenario starts the server with a proxy server setting for Chromium's requests; this version of Marqius Kern does not start with that setting.
 - **Gotenberg 9.10.3's own tests**, 1 test (Marqius Kern answering both APIs: 1; answering Gotenberg 9's API only: 1). Not in this version. locale is not applied to Office documents by this version of Marqius Kern, which answers 501.
-- **Gotenberg 9.10.3's own tests**, 1 test (Marqius Kern answering both APIs: 1; answering Gotenberg 9's API only: 1). Not in this version. Marqius Kern does not run macros in Office documents, and does not start with the setting that turns them on.
 - **Gotenberg 9.10.3's own tests**, 1 test (Marqius Kern answering both APIs: 1; answering Gotenberg 9's API only: 1). Not in this version. paperSize, paperWidth and paperHeight are not applied to Office documents by this version of Marqius Kern, which answers 501.
 - **Gotenberg 9.10.3's own tests**, 1 test (Marqius Kern answering both APIs: 1; answering Gotenberg 9's API only: 1). Not in this version. showTrackedChanges is not applied by this version of Marqius Kern, which answers 501.
 - **Paperless-ngx**, 1 test. On purpose. Paperless-ngx asks for two PDFs merged into one PDF/A file and compares its text with a copy it keeps. Gotenberg makes the PDF/A file by passing the merged PDF through LibreOffice, which lays the words out again, and the kept copy records that layout (“first   PDF   to   be   merged.”). Marqius Kern keeps the pages as they were sent, and their text reads “first PDF to be merged.”.
@@ -77,7 +77,7 @@
 ```bash
 git clone https://github.com/marqiushq/gotenberg-compatibility.git
 cd gotenberg-compatibility
-gh attestation verify results/marqius-kern-0.12.18/results.json -R marqiushq/gotenberg-compatibility
+gh attestation verify results/marqius-kern-0.12.20/results.json -R marqiushq/gotenberg-compatibility
 ```
 
 It shows the workflow, the commit and the run that made the file.
