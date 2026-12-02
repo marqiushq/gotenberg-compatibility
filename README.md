@@ -176,15 +176,15 @@ At each Marqius Kern release, the same day; every Sunday, with the latest Marqiu
 
 ## How do I switch to Marqius Kern?
 
-Change the image's name where you start Gotenberg, and keep everything else: the port, the routes, the flags and the environment variables. With Docker:
+Your PDFs keep working as they are, from a container about fifteen times smaller, with no browser or office suite to keep patched. The switch is one name: change the image where you start Gotenberg and keep everything else, the port, the routes, the flags and the environment variables. With Docker:
 
 ```bash
 docker run --rm -p 3000:3000 marqius/kern:latest
 ```
 
-Your code keeps calling `http://localhost:3000` as before. If it was written for Gotenberg 9, add `-e KERN_GOTENBERG_VERSION=9.10.3`, so that Marqius Kern reports 9.10.3 and answers a request that says nothing of its version as Gotenberg 9 does.
+Your code keeps calling `http://localhost:3000` as before, and no key is needed to start. If it was written for Gotenberg 9, add `-e KERN_GOTENBERG_VERSION=9.10.3`, so that Marqius Kern reports 9.10.3 and answers a request that says nothing of its version as Gotenberg 9 does.
 
-On Railway, deploy it in one click. The template gives it a public HTTPS address and a generated password:
+On Railway, the same in one click. The template gives it a public HTTPS address and a generated password:
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/new/template/marqius-kern?utm_medium=integration&utm_source=button&utm_campaign=marqius-kern)
 
