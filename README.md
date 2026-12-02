@@ -10,37 +10,34 @@
 
 <!-- scoreboard:start -->
 
-**Marqius Kern 0.12.20**, tested on 2 December 2026 on GitHub's own Ubuntu 24.04 machines ([the run and its logs](https://github.com/marqiushq/gotenberg-compatibility/actions/runs/46942462855)). It passes 551 of the 552 scenarios of Gotenberg 8.40.0's own tests that pass with Gotenberg; 495 of the 540 scenarios of Gotenberg 9.10.3's own tests that pass with Gotenberg (502 when it answers Gotenberg 9's API only); 1005 of the 1007 client library and application tests that pass with Gotenberg.
+**Marqius Kern 0.12.20**, tested on 2 December 2026 on GitHub's own Ubuntu 24.04 machines ([the run and its logs](https://github.com/marqiushq/gotenberg-compatibility/actions/runs/46954480958)). It passes 551 of the 552 scenarios of Gotenberg 8.40.0's own tests that pass with Gotenberg; 495 of the 540 scenarios of Gotenberg 9.10.3's own tests that pass with Gotenberg (502 when it answers Gotenberg 9's API only); 651 of the 651 client library and application tests that pass with Gotenberg.
 
 | Test suite, run unchanged against both programs | Tests | Pass with Gotenberg | Of those, pass with Marqius Kern | Do not |
 |---|--:|--:|--:|--:|
 | [Gotenberg 8.40.0's own integration tests](results/marqius-kern-0.12.20/gotenberg-8.md) | 552 | 552 | 551 | 1 |
 | [Gotenberg 9.10.3's own integration tests](results/marqius-kern-0.12.20/gotenberg-9.md), Marqius Kern answering both APIs | 540 | 540 | 495 | 45 |
 | The same tests, Marqius Kern answering Gotenberg 9's API only (`KERN_API=9`) | 540 | 540 | 502 | 38 |
-| The 12 client libraries' and applications' own tests below | 1037 | 1007 | 1005 | 2 |
+| The 9 client libraries' and applications' own tests below | 679 | 651 | 651 | 0 |
 
 | Client library or application | Language | Tests | Pass with Gotenberg | Of those, pass with Marqius Kern |
 |---|---|--:|--:|--:|
 | [Gotenberg.Sharp.API.Client](results/marqius-kern-0.12.20/sharp.md) 4.0.0 | .NET | 65 | 43 | ✓ 43 |
 | [Gotenberg.Sharp.API.Client, Gotenberg 9's API](results/marqius-kern-0.12.20/sharp9.md) 4.0.0 | .NET | 65 | 59 | ✓ 59 |
 | [spatie/laravel-pdf](results/marqius-kern-0.12.20/lpdf.md) 2.14.0 | PHP | 14 | 14 | ✓ 14 |
-| [Paperless-ngx](results/marqius-kern-0.12.20/paper.md) 3.5.1 | Python | 8 | 8 | ✗ 6 |
+| [Paperless-ngx](results/marqius-kern-0.12.20/paper.md) 3.5.1 | Python | – | – | Gotenberg: did not run (no results); Marqius Kern: did not run (no results) |
 | [gotenberg-client](results/marqius-kern-0.12.20/pyc.md) 1.2.0 | Python | 481 | 481 | ✓ 481 |
 | [gotenberg-go-client](results/marqius-kern-0.12.20/goc.md) 8.12.0 | Go | 45 | 45 | ✓ 45 |
-| [kotenberg](results/marqius-kern-0.12.20/kot.md) 1.3.5 | Kotlin | 56 | 56 | ✓ 56 |
+| [kotenberg](results/marqius-kern-0.12.20/kot.md) 1.3.5 | Kotlin | – | – | Gotenberg: did not run (its setup 1) |
 | [gotenberg-spring](results/marqius-kern-0.12.20/spring.md) 0.4.0 | Java | 9 | 9 | ✓ 9 |
-| [gotenberg_pdf](results/marqius-kern-0.12.20/rust.md) 0.6.0 | Rust | 225 | 225 | ✓ 225 |
-| [gotenberg-kit](results/marqius-kern-0.12.20/swift.md) 0.6.3-beta.1 | Swift | 47 | 45 | ✓ 45 |
-| [solidtime](results/marqius-kern-0.12.20/solid.md) 0.23.0 | PHP | 15 | 15 | ✓ 15 |
-| [InvoiceShelf](results/marqius-kern-0.12.20/ishelf.md) 3.0.0-alpha.17 | PHP | 3 | 3 | ✓ 3 |
-| [Haystack's Gotenberg converter](results/marqius-kern-0.12.20/hay.md) main | Python | 4 | 4 | ✓ 4 |
+| [gotenberg_pdf](results/marqius-kern-0.12.20/rust.md) 0.6.0 | Rust | – | – | Gotenberg: did not run (no results); Marqius Kern: did not run (no results) |
+| [gotenberg-kit](results/marqius-kern-0.12.20/swift.md) 0.6.3-beta.1 | Swift | – | – | Gotenberg: did not run (no results); Marqius Kern: did not run (no results) |
 
 ✓ every test that passes with Gotenberg passes with Marqius Kern too; ✗ some do not. The figures are what each test runner reported. A test that fails with Gotenberg as well is shown on the suite's page and not held against either program.
 
 **What differs, and why.** Each test that passes with Gotenberg and not with Marqius Kern, grouped by its reason:
 
 <details>
-<summary>27 reasons, 49 tests</summary>
+<summary>25 reasons, 47 tests</summary>
 
 - **Gotenberg 8.40.0's own tests**, 1 test. On purpose. Marqius Kern stores each picture with its own compression. The scenario first checks that the PDF made without optimizeImages is larger than 300 KB; Marqius Kern's is already smaller than that, so the scenario stops at that first check.
 - **Gotenberg 9.10.3's own tests**, 7 tests (Marqius Kern answering both APIs: 7). On purpose. When Marqius Kern answers both APIs, a request that carries a field Gotenberg 8 has is answered as Gotenberg 8 answers it, so that code written for Gotenberg 8 keeps working. The scenario sends such a field and expects Gotenberg 9's refusal. With KERN_API=9 (Gotenberg 9's API only) it passes.
@@ -67,8 +64,6 @@
 - **Gotenberg 9.10.3's own tests**, 1 test (Marqius Kern answering both APIs: 1; answering Gotenberg 9's API only: 1). Not in this version. locale is not applied to Office documents by this version of Marqius Kern, which answers 501.
 - **Gotenberg 9.10.3's own tests**, 1 test (Marqius Kern answering both APIs: 1; answering Gotenberg 9's API only: 1). Not in this version. paperSize, paperWidth and paperHeight are not applied to Office documents by this version of Marqius Kern, which answers 501.
 - **Gotenberg 9.10.3's own tests**, 1 test (Marqius Kern answering both APIs: 1; answering Gotenberg 9's API only: 1). Not in this version. showTrackedChanges is not applied by this version of Marqius Kern, which answers 501.
-- **Paperless-ngx**, 1 test. On purpose. Paperless-ngx asks for two PDFs merged into one PDF/A file and compares its text with a copy it keeps. Gotenberg makes the PDF/A file by passing the merged PDF through LibreOffice, which lays the words out again, and the kept copy records that layout (“first   PDF   to   be   merged.”). Marqius Kern keeps the pages as they were sent, and their text reads “first PDF to be merged.”.
-- **Paperless-ngx**, 1 test. On purpose. Paperless-ngx prints an email to a PDF/A file and compares its text with a copy it keeps. That copy was made by Gotenberg, whose PDF/A step passes the pages through LibreOffice, which lays the text out again. Marqius Kern keeps the pages as they were printed, so their text is laid out differently from the kept copy.
 
 </details>
 
