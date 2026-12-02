@@ -184,6 +184,10 @@ docker run --rm -p 3000:3000 marqius/kern:latest
 
 Your code keeps calling `http://localhost:3000` as before. If it was written for Gotenberg 9, add `-e KERN_GOTENBERG_VERSION=9.10.3`, so that Marqius Kern reports 9.10.3 and answers a request that says nothing of its version as Gotenberg 9 does.
 
+On Railway, deploy it in one click. The template gives it a public HTTPS address and a generated password:
+
+[![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/new/template/marqius-kern?utm_medium=integration&utm_source=button&utm_campaign=marqius-kern)
+
 ## Licence
 
 The harness in this repository (its scripts, workflows and lists) is under the [MIT licence](LICENSE). The test suites it runs belong to their authors and keep their own licences: Gotenberg's integration tests are fetched from Gotenberg's repository at the release tested, and each client library's or application's tests from its own repository, when a run starts; none of them is copied here. Gotenberg is published by its authors under the MIT licence.
