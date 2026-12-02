@@ -1,0 +1,1 @@
+Gotenberg 9 replaced /forms/pdfengines/merge with /forms/pdf/merge

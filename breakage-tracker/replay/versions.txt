@@ -1,0 +1,4 @@
+g8 8.40.0 sha256:53073e798c8ef39ea2187e44cb67bab77894ea2509100b94c4fe3b461f7b2996
+g9 9.11.1 sha256:a27a92b9413b850e9facffb9f3b919dde1a5ca58ee595a0986055b2c8fb80867
+kern 8.40.0 sha256:2aec4b451c8dfb17477e18b5cd8165308334d92c0afd879e6b2a515d874c328f
+# kern answers /version as the Gotenberg version it stands in for (8.40.0 by default); its own release, from its start-up log: marqius-kern 0.12.20

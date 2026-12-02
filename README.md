@@ -107,6 +107,10 @@ Both, on one server, so that code written for either can call it unchanged; the 
 
 Gotenberg 9.10.3's suite runs here against both of the last two settings.
 
+## Which apps break on Gotenberg 9?
+
+The [breakage tracker](breakage-tracker/) answers that app by app. Each self-hosted app's own Gotenberg request is sent to Gotenberg 8, Gotenberg 9 and Marqius Kern, and every answer is kept. The facts are in [`breakage-tracker/data.json`](breakage-tracker/data.json), and the page is [marqius.com/gotenberg/breakage-tracker](https://marqius.com/gotenberg/breakage-tracker/).
+
 ## Will my Gotenberg client library still work?
 
 If it is in the table above, its own tests answer that: the last column says how many of the tests that pass with Gotenberg pass with Marqius Kern too, and each suite's page lists every one that does not, with the reason. The suites, and the commit each is pinned to, are in [`suites.tsv`](suites.tsv).

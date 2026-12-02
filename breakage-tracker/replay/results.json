@@ -1,0 +1,352 @@
+[
+ {
+  "app": "paperless-ngx",
+  "case": "Office file, PDF/A on (Paperless's default output type)",
+  "source": "src/paperless/parsers/tika.py (gotenberg-client ~=1.0): libre_office.to_pdf, update_indexes(False), pdf_format(A2b)",
+  "route": "/forms/libreoffice/convert",
+  "fields": [
+   [
+    "updateIndexes",
+    "false"
+   ],
+   [
+    "pdfa",
+    "PDF/A-2b"
+   ]
+  ],
+  "servers": {
+   "g8": {
+    "status": "200",
+    "pdf": true,
+    "bytes": 21349,
+    "answer": ""
+   },
+   "g9": {
+    "status": "400",
+    "pdf": false,
+    "bytes": 158,
+    "answer": "Invalid form data: form field 'pdfa' is unknown to this route; Gotenberg 9 renamed it 'nativePdfa', or add {\"op\":\"remediate\",\"profile\":\"PDF/A-2b\"} to 'stages'"
+   },
+   "kern": {
+    "status": "200",
+    "pdf": true,
+    "bytes": 8898,
+    "answer": ""
+   }
+  }
+ },
+ {
+  "app": "paperless-ngx",
+  "case": "E-mail, the text part to PDF/A",
+  "source": "src/paperless/parsers/mail.py: chromium HTML, A4, margins, pdf_format(A2b)",
+  "route": "/forms/chromium/convert/html",
+  "fields": [
+   [
+    "paperWidth",
+    "8.27"
+   ],
+   [
+    "paperHeight",
+    "11.7"
+   ],
+   [
+    "marginTop",
+    "0.39"
+   ],
+   [
+    "marginBottom",
+    "0.78"
+   ],
+   [
+    "marginLeft",
+    "0.39"
+   ],
+   [
+    "marginRight",
+    "0.39"
+   ],
+   [
+    "pdfa",
+    "PDF/A-2b"
+   ]
+  ],
+  "servers": {
+   "g8": {
+    "status": "200",
+    "pdf": true,
+    "bytes": 28478,
+    "answer": ""
+   },
+   "g9": {
+    "status": "400",
+    "pdf": false,
+    "bytes": 151,
+    "answer": "Invalid form data: form field 'pdfa' is unknown to this route; Gotenberg 9 moved it to a stage: add {\"op\":\"remediate\",\"profile\":\"PDF/A-2b\"} to 'stages'"
+   },
+   "kern": {
+    "status": "200",
+    "pdf": true,
+    "bytes": 10814,
+    "answer": ""
+   }
+  }
+ },
+ {
+  "app": "paperless-ngx",
+  "case": "E-mail with HTML: the two PDFs merged",
+  "source": "src/paperless/parsers/mail.py: client.merge.merge(), pdf_format; gotenberg-client posts to /forms/pdfengines/merge",
+  "route": "/forms/pdfengines/merge",
+  "fields": [
+   [
+    "pdfa",
+    "PDF/A-2b"
+   ]
+  ],
+  "servers": {
+   "g8": {
+    "status": "200",
+    "pdf": true,
+    "bytes": 29554,
+    "answer": ""
+   },
+   "g9": {
+    "status": "404",
+    "pdf": false,
+    "bytes": 66,
+    "answer": "Gotenberg 9 replaced /forms/pdfengines/merge with /forms/pdf/merge"
+   },
+   "kern": {
+    "status": "200",
+    "pdf": true,
+    "bytes": 33624,
+    "answer": ""
+   }
+  }
+ },
+ {
+  "app": "documenso",
+  "case": "Word upload to PDF",
+  "source": "packages/lib/server-only/document-conversion/gotenberg.ts: files, exportFormFields=false",
+  "route": "/forms/libreoffice/convert",
+  "fields": [
+   [
+    "exportFormFields",
+    "false"
+   ]
+  ],
+  "servers": {
+   "g8": {
+    "status": "200",
+    "pdf": true,
+    "bytes": 11911,
+    "answer": ""
+   },
+   "g9": {
+    "status": "200",
+    "pdf": true,
+    "bytes": 11911,
+    "answer": ""
+   },
+   "kern": {
+    "status": "200",
+    "pdf": true,
+    "bytes": 6283,
+    "answer": ""
+   }
+  }
+ },
+ {
+  "app": "huly",
+  "case": "DOCX preview",
+  "source": "services/print/pod-print/src/preview.ts: files=document.docx",
+  "route": "/forms/libreoffice/convert",
+  "fields": [],
+  "servers": {
+   "g8": {
+    "status": "200",
+    "pdf": true,
+    "bytes": 11911,
+    "answer": ""
+   },
+   "g9": {
+    "status": "200",
+    "pdf": true,
+    "bytes": 11911,
+    "answer": ""
+   },
+   "kern": {
+    "status": "200",
+    "pdf": true,
+    "bytes": 6283,
+    "answer": ""
+   }
+  }
+ },
+ {
+  "app": "solidtime",
+  "case": "Time-entry report",
+  "source": "app/Http/Controllers/Api/V1/TimeEntryController.php (gotenberg-php ^2.8): chromium html, asset, margins, A4, footer",
+  "route": "/forms/chromium/convert/html",
+  "fields": [
+   [
+    "marginTop",
+    "0.39"
+   ],
+   [
+    "marginBottom",
+    "0.78"
+   ],
+   [
+    "marginLeft",
+    "0.39"
+   ],
+   [
+    "marginRight",
+    "0.39"
+   ],
+   [
+    "paperWidth",
+    "8.27"
+   ],
+   [
+    "paperHeight",
+    "11.7"
+   ]
+  ],
+  "servers": {
+   "g8": {
+    "status": "200",
+    "pdf": true,
+    "bytes": 19268,
+    "answer": ""
+   },
+   "g9": {
+    "status": "200",
+    "pdf": true,
+    "bytes": 19268,
+    "answer": ""
+   },
+   "kern": {
+    "status": "200",
+    "pdf": true,
+    "bytes": 9697,
+    "answer": ""
+   }
+  }
+ },
+ {
+  "app": "solidtime",
+  "case": "Chart report, waits for the page",
+  "source": "TimeEntryController.php: waitForExpression(\"window.status === 'ready'\"), margins, A4, footer",
+  "route": "/forms/chromium/convert/html",
+  "fields": [
+   [
+    "waitForExpression",
+    "window.status === 'ready'"
+   ],
+   [
+    "marginTop",
+    "0.39"
+   ],
+   [
+    "marginBottom",
+    "0.78"
+   ],
+   [
+    "marginLeft",
+    "0.39"
+   ],
+   [
+    "marginRight",
+    "0.39"
+   ],
+   [
+    "paperWidth",
+    "8.27"
+   ],
+   [
+    "paperHeight",
+    "11.7"
+   ]
+  ],
+  "servers": {
+   "g8": {
+    "status": "200",
+    "pdf": true,
+    "bytes": 10750,
+    "answer": ""
+   },
+   "g9": {
+    "status": "200",
+    "pdf": true,
+    "bytes": 10750,
+    "answer": ""
+   },
+   "kern": {
+    "status": "200",
+    "pdf": true,
+    "bytes": 6104,
+    "answer": ""
+   }
+  }
+ },
+ {
+  "app": "invoiceninja",
+  "case": "Invoice PDF",
+  "source": "app/Utils/Gotenberg/GotenbergPdf.php: chromium html",
+  "route": "/forms/chromium/convert/html",
+  "fields": [],
+  "servers": {
+   "g8": {
+    "status": "200",
+    "pdf": true,
+    "bytes": 14842,
+    "answer": ""
+   },
+   "g9": {
+    "status": "200",
+    "pdf": true,
+    "bytes": 14842,
+    "answer": ""
+   },
+   "kern": {
+    "status": "200",
+    "pdf": true,
+    "bytes": 8176,
+    "answer": ""
+   }
+  }
+ },
+ {
+  "app": "invoiceninja",
+  "case": "E-invoice (PDF/A-3b, when an e-invoice type is set)",
+  "source": "app/Services/Pdf/PdfService.php + GotenbergPdf.php: options['pdfa'] = PDF/A-3b",
+  "route": "/forms/chromium/convert/html",
+  "fields": [
+   [
+    "pdfa",
+    "PDF/A-3b"
+   ]
+  ],
+  "servers": {
+   "g8": {
+    "status": "200",
+    "pdf": true,
+    "bytes": 28442,
+    "answer": ""
+   },
+   "g9": {
+    "status": "400",
+    "pdf": false,
+    "bytes": 151,
+    "answer": "Invalid form data: form field 'pdfa' is unknown to this route; Gotenberg 9 moved it to a stage: add {\"op\":\"remediate\",\"profile\":\"PDF/A-3b\"} to 'stages'"
+   },
+   "kern": {
+    "status": "200",
+    "pdf": true,
+    "bytes": 10792,
+    "answer": ""
+   }
+  }
+ }
+]

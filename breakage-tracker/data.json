@@ -1,0 +1,500 @@
+{
+ "name": "Gotenberg 9 breakage tracker",
+ "about": "For each self-hosted app that converts documents with Gotenberg: does it work on Gotenberg 9, what to set if it does not, and the evidence. Each app’s own request, copied from its source code, is sent to Gotenberg 8, Gotenberg 9 and Marqius Kern, and every answer is kept. Text fields use Markdown for code; file paths are relative to this file.",
+ "page": "https://marqius.com/gotenberg/breakage-tracker/",
+ "checked": "2026-12-02",
+ "statuses": {
+  "works": "Every request we found in the app’s code was answered with a PDF.",
+  "partial": "Some features work; the summary says which do not.",
+  "broken": "A request the app sends by default is refused.",
+  "unverified": "Not shown either way yet. Never filled in by guessing."
+ },
+ "servers": [
+  {
+   "key": "gotenberg8",
+   "name": "Gotenberg 8",
+   "version": "8.40.0",
+   "image": "gotenberg/gotenberg:8.40.0"
+  },
+  {
+   "key": "gotenberg9",
+   "name": "Gotenberg 9",
+   "version": "9.11.1",
+   "image": "gotenberg/gotenberg:9.11.1"
+  },
+  {
+   "key": "marqiusKern",
+   "name": "Marqius Kern",
+   "version": "0.12.20",
+   "image": "marqius/kern:latest"
+  }
+ ],
+ "apps": [
+  {
+   "id": "paperless-ngx",
+   "name": "Paperless-ngx",
+   "repository": "https://github.com/paperless-ngx/paperless-ngx",
+   "version": "v3.5.1",
+   "released": "2026-11-18",
+   "gotenbergSetting": "Its Docker Compose files pin `gotenberg/gotenberg:8.38`.",
+   "gotenberg9": {
+    "status": "broken",
+    "summary": "All three of its requests are refused: Office files and e-mails converted to PDF/A (its default output), and merging an e-mail’s PDFs."
+   },
+   "safeSetting": "Keep `gotenberg/gotenberg:8.38`, as its Compose files ship, or `gotenberg/gotenberg:8`.",
+   "marqiusKern": {
+    "status": "works",
+    "summary": "All three requests answered with PDFs."
+   },
+   "evidence": [
+    {
+     "text": "Issue #14839, “[BUG] Gotenberg 9 breaks Paperless-ngx”, closed by a maintainer on 21 Nov 2026: “This is not a bug, we dont support v9 yet”",
+     "url": "https://github.com/paperless-ngx/paperless-ngx/issues/14839"
+    },
+    {
+     "text": "Discussion #14914, “[Feature Request] Support Gotenberg 9”, open since 29 Nov 2026",
+     "url": "https://github.com/paperless-ngx/paperless-ngx/discussions/14914"
+    },
+    {
+     "text": "Pull request #14926, an automatic update to Gotenberg 9.9: 6 tests failed, all of them e-mail or Office-file conversions; closed unmerged on 1 Dec 2026",
+     "url": "https://github.com/paperless-ngx/paperless-ngx/pull/14926"
+    },
+    {
+     "text": "The Gotenberg 8.38 pin in its Compose files",
+     "url": "https://github.com/paperless-ngx/paperless-ngx/blob/dev/docker/compose/docker-compose.postgres-tika.yml"
+    }
+   ],
+   "requests": [
+    {
+     "what": "Office file to PDF/A",
+     "replayCase": "Office file, PDF/A on (Paperless's default output type)",
+     "route": "/forms/libreoffice/convert",
+     "fields": "`updateIndexes=false`, `pdfa=PDF/A-2b`",
+     "source": "https://github.com/paperless-ngx/paperless-ngx/blob/dev/src/paperless/parsers/tika.py",
+     "answers": {
+      "gotenberg8": {
+       "status": 200,
+       "pdf": true,
+       "file": "replay/00-paperless-ngx-g8.pdf"
+      },
+      "gotenberg9": {
+       "status": 400,
+       "pdf": false,
+       "file": "replay/00-paperless-ngx-g9.txt",
+       "said": "Invalid form data: form field 'pdfa' is unknown to this route; Gotenberg 9 renamed it 'nativePdfa', or add {\"op\":\"remediate\",\"profile\":\"PDF/A-2b\"} to 'stages'"
+      },
+      "marqiusKern": {
+       "status": 200,
+       "pdf": true,
+       "file": "replay/00-paperless-ngx-kern.pdf"
+      }
+     }
+    },
+    {
+     "what": "E-mail text to PDF/A",
+     "replayCase": "E-mail, the text part to PDF/A",
+     "route": "/forms/chromium/convert/html",
+     "fields": "A4, margins, `pdfa=PDF/A-2b`",
+     "source": "https://github.com/paperless-ngx/paperless-ngx/blob/dev/src/paperless/parsers/mail.py",
+     "answers": {
+      "gotenberg8": {
+       "status": 200,
+       "pdf": true,
+       "file": "replay/01-paperless-ngx-g8.pdf"
+      },
+      "gotenberg9": {
+       "status": 400,
+       "pdf": false,
+       "file": "replay/01-paperless-ngx-g9.txt",
+       "said": "Invalid form data: form field 'pdfa' is unknown to this route; Gotenberg 9 moved it to a stage: add {\"op\":\"remediate\",\"profile\":\"PDF/A-2b\"} to 'stages'"
+      },
+      "marqiusKern": {
+       "status": 200,
+       "pdf": true,
+       "file": "replay/01-paperless-ngx-kern.pdf"
+      }
+     }
+    },
+    {
+     "what": "E-mail PDFs merged",
+     "replayCase": "E-mail with HTML: the two PDFs merged",
+     "route": "/forms/pdfengines/merge",
+     "fields": "two PDFs, `pdfa=PDF/A-2b`",
+     "source": "https://github.com/paperless-ngx/paperless-ngx/blob/dev/src/paperless/parsers/mail.py",
+     "answers": {
+      "gotenberg8": {
+       "status": 200,
+       "pdf": true,
+       "file": "replay/02-paperless-ngx-g8.pdf"
+      },
+      "gotenberg9": {
+       "status": 404,
+       "pdf": false,
+       "file": "replay/02-paperless-ngx-g9.txt",
+       "said": "Gotenberg 9 replaced /forms/pdfengines/merge with /forms/pdf/merge"
+      },
+      "marqiusKern": {
+       "status": 200,
+       "pdf": true,
+       "file": "replay/02-paperless-ngx-kern.pdf"
+      }
+     }
+    }
+   ],
+   "page": {
+    "text": "Paperless-ngx with Marqius Kern",
+    "url": "https://marqius.com/gotenberg/paperless-ngx/"
+   }
+  },
+  {
+   "id": "invoiceninja",
+   "name": "Invoice Ninja",
+   "repository": "https://github.com/invoiceninja/invoiceninja",
+   "version": "v5.14.1",
+   "released": "2026-11-27",
+   "gotenbergSetting": "Gotenberg is one of its PDF generators, chosen with `PDF_GENERATOR=gotenberg`.",
+   "gotenberg9": {
+    "status": "partial",
+    "summary": "Invoice PDFs work. E-invoices are refused: with e-invoicing on and a ZUGFeRD e-invoice merged into the PDF, it asks for PDF/A-3b in a way Gotenberg 9 no longer accepts."
+   },
+   "safeSetting": "If you merge ZUGFeRD e-invoices into your PDFs, keep `gotenberg/gotenberg:8`.",
+   "marqiusKern": {
+    "status": "works",
+    "summary": "Both requests answered with PDFs, the e-invoice included."
+   },
+   "evidence": [
+    {
+     "text": "The request: `GotenbergPdf.php`, which adds `pdfa` when asked",
+     "url": "https://github.com/invoiceninja/invoiceninja/blob/v5-stable/app/Utils/Gotenberg/GotenbergPdf.php"
+    },
+    {
+     "text": "When it asks: `PdfService.php`, PDF/A-3b for a merged e-invoice",
+     "url": "https://github.com/invoiceninja/invoiceninja/blob/v5-stable/app/Services/Pdf/PdfService.php"
+    },
+    {
+     "text": "Which e-invoices: `ZugferdPdfMerger.php`, e-invoicing on, merging on, a ZUGFeRD profile",
+     "url": "https://github.com/invoiceninja/invoiceninja/blob/v5-stable/app/Services/EDocument/ZugferdPdfMerger.php"
+    },
+    {
+     "text": "No Gotenberg 9 issue found in its tracker (searched 2 Dec 2026)",
+     "url": "https://github.com/invoiceninja/invoiceninja/issues?q=gotenberg"
+    }
+   ],
+   "requests": [
+    {
+     "what": "Invoice",
+     "replayCase": "Invoice PDF",
+     "route": "/forms/chromium/convert/html",
+     "fields": "the page only",
+     "source": "https://github.com/invoiceninja/invoiceninja/blob/v5-stable/app/Utils/Gotenberg/GotenbergPdf.php",
+     "answers": {
+      "gotenberg8": {
+       "status": 200,
+       "pdf": true,
+       "file": "replay/07-invoiceninja-g8.pdf"
+      },
+      "gotenberg9": {
+       "status": 200,
+       "pdf": true,
+       "file": "replay/07-invoiceninja-g9.pdf"
+      },
+      "marqiusKern": {
+       "status": 200,
+       "pdf": true,
+       "file": "replay/07-invoiceninja-kern.pdf"
+      }
+     }
+    },
+    {
+     "what": "E-invoice (ZUGFeRD)",
+     "replayCase": "E-invoice (PDF/A-3b, when an e-invoice type is set)",
+     "route": "/forms/chromium/convert/html",
+     "fields": "`pdfa=PDF/A-3b`",
+     "source": "https://github.com/invoiceninja/invoiceninja/blob/v5-stable/app/Services/Pdf/PdfService.php",
+     "answers": {
+      "gotenberg8": {
+       "status": 200,
+       "pdf": true,
+       "file": "replay/08-invoiceninja-g8.pdf"
+      },
+      "gotenberg9": {
+       "status": 400,
+       "pdf": false,
+       "file": "replay/08-invoiceninja-g9.txt",
+       "said": "Invalid form data: form field 'pdfa' is unknown to this route; Gotenberg 9 moved it to a stage: add {\"op\":\"remediate\",\"profile\":\"PDF/A-3b\"} to 'stages'"
+      },
+      "marqiusKern": {
+       "status": 200,
+       "pdf": true,
+       "file": "replay/08-invoiceninja-kern.pdf"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "documenso",
+   "name": "Documenso",
+   "repository": "https://github.com/documenso/documenso",
+   "version": "v2.22.0",
+   "released": "2026-11-13",
+   "gotenbergSetting": "Its documentation asks for Gotenberg 8 with LibreOffice, `gotenberg/gotenberg:8-libreoffice` or newer, for Word uploads.",
+   "gotenberg9": {
+    "status": "works",
+    "summary": "Its Word-upload request was answered with a PDF."
+   },
+   "safeSetting": "Any of the three.",
+   "marqiusKern": {
+    "status": "works",
+    "summary": "Answered with a PDF."
+   },
+   "evidence": [
+    {
+     "text": "Its document-conversion guide",
+     "url": "https://github.com/documenso/documenso/blob/main/apps/docs/content/docs/self-hosting/configuration/advanced/document-conversion.mdx"
+    },
+    {
+     "text": "The request: `gotenberg.ts`",
+     "url": "https://github.com/documenso/documenso/blob/main/packages/lib/server-only/document-conversion/gotenberg.ts"
+    },
+    {
+     "text": "Issue #3650 (opened by us): say any Gotenberg 8-compatible service works",
+     "url": "https://github.com/documenso/documenso/issues/3650"
+    }
+   ],
+   "requests": [
+    {
+     "what": "Word upload",
+     "replayCase": "Word upload to PDF",
+     "route": "/forms/libreoffice/convert",
+     "fields": "`exportFormFields=false`",
+     "source": "https://github.com/documenso/documenso/blob/main/packages/lib/server-only/document-conversion/gotenberg.ts",
+     "answers": {
+      "gotenberg8": {
+       "status": 200,
+       "pdf": true,
+       "file": "replay/03-documenso-g8.pdf"
+      },
+      "gotenberg9": {
+       "status": 200,
+       "pdf": true,
+       "file": "replay/03-documenso-g9.pdf"
+      },
+      "marqiusKern": {
+       "status": 200,
+       "pdf": true,
+       "file": "replay/03-documenso-kern.pdf"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "huly",
+   "name": "Huly",
+   "repository": "https://github.com/hcengineering/platform",
+   "version": "develop branch",
+   "read": "2026-12-02",
+   "gotenbergSetting": "Its DOCX-preview Compose file pins Gotenberg 8.37.0 by digest, “so conversion behavior does not change on restart”.",
+   "gotenberg9": {
+    "status": "works",
+    "summary": "Its DOCX-preview request was answered with a PDF."
+   },
+   "safeSetting": "Any of the three; its pin keeps 8.37.0.",
+   "marqiusKern": {
+    "status": "works",
+    "summary": "Answered with a PDF."
+   },
+   "evidence": [
+    {
+     "text": "The pinned Compose file",
+     "url": "https://github.com/hcengineering/platform/blob/develop/services/print/compose.docx-preview.yml"
+    },
+    {
+     "text": "The request: `preview.ts`",
+     "url": "https://github.com/hcengineering/platform/blob/develop/services/print/pod-print/src/preview.ts"
+    }
+   ],
+   "requests": [
+    {
+     "what": "DOCX preview",
+     "replayCase": "DOCX preview",
+     "route": "/forms/libreoffice/convert",
+     "fields": "the file only",
+     "source": "https://github.com/hcengineering/platform/blob/develop/services/print/pod-print/src/preview.ts",
+     "answers": {
+      "gotenberg8": {
+       "status": 200,
+       "pdf": true,
+       "file": "replay/04-huly-g8.pdf"
+      },
+      "gotenberg9": {
+       "status": 200,
+       "pdf": true,
+       "file": "replay/04-huly-g9.pdf"
+      },
+      "marqiusKern": {
+       "status": 200,
+       "pdf": true,
+       "file": "replay/04-huly-kern.pdf"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "solidtime",
+   "name": "solidtime",
+   "repository": "https://github.com/solidtime-io/solidtime",
+   "version": "v0.23.0",
+   "released": "2026-11-19",
+   "gotenbergSetting": "Its Compose file and its tests use `gotenberg/gotenberg:8`.",
+   "gotenberg9": {
+    "status": "works",
+    "summary": "Both report requests, the plain report and the chart report that waits for the page, were answered with PDFs."
+   },
+   "safeSetting": "Any of the three.",
+   "marqiusKern": {
+    "status": "works",
+    "summary": "Both answered with PDFs; its own PDF tests passed on Marqius Kern 0.12.18 (15 of 15)."
+   },
+   "evidence": [
+    {
+     "text": "Discussion #1384, “Gotenberg 9 support?”: a user reports solidtime v0.23.0’s PDF exports and its PDF tests pass on Gotenberg 9.9.3 (23 Nov 2026); no answer from the maintainers yet",
+     "url": "https://github.com/solidtime-io/solidtime/discussions/1384"
+    },
+    {
+     "text": "The requests: `TimeEntryController.php`",
+     "url": "https://github.com/solidtime-io/solidtime/blob/main/app/Http/Controllers/Api/V1/TimeEntryController.php"
+    },
+    {
+     "text": "Its Compose file",
+     "url": "https://github.com/solidtime-io/solidtime/blob/main/docker-compose.yml"
+    }
+   ],
+   "requests": [
+    {
+     "what": "Report",
+     "replayCase": "Time-entry report",
+     "route": "/forms/chromium/convert/html",
+     "fields": "A4, margins, a footer and a font file",
+     "source": "https://github.com/solidtime-io/solidtime/blob/main/app/Http/Controllers/Api/V1/TimeEntryController.php",
+     "answers": {
+      "gotenberg8": {
+       "status": 200,
+       "pdf": true,
+       "file": "replay/05-solidtime-g8.pdf"
+      },
+      "gotenberg9": {
+       "status": 200,
+       "pdf": true,
+       "file": "replay/05-solidtime-g9.pdf"
+      },
+      "marqiusKern": {
+       "status": 200,
+       "pdf": true,
+       "file": "replay/05-solidtime-kern.pdf"
+      }
+     }
+    },
+    {
+     "what": "Chart report",
+     "replayCase": "Chart report, waits for the page",
+     "route": "/forms/chromium/convert/html",
+     "fields": "waits for `window.status === 'ready'`; A4, margins, a footer",
+     "source": "https://github.com/solidtime-io/solidtime/blob/main/app/Http/Controllers/Api/V1/TimeEntryController.php",
+     "answers": {
+      "gotenberg8": {
+       "status": 200,
+       "pdf": true,
+       "file": "replay/06-solidtime-g8.pdf"
+      },
+      "gotenberg9": {
+       "status": 200,
+       "pdf": true,
+       "file": "replay/06-solidtime-g9.pdf"
+      },
+      "marqiusKern": {
+       "status": 200,
+       "pdf": true,
+       "file": "replay/06-solidtime-kern.pdf"
+      }
+     }
+    }
+   ],
+   "page": {
+    "text": "solidtime with Marqius Kern",
+    "url": "https://marqius.com/gotenberg/solidtime/"
+   }
+  },
+  {
+   "id": "docmost",
+   "name": "Docmost",
+   "repository": "https://github.com/docmost/docmost",
+   "version": "v0.98.0",
+   "released": "2026-11-20",
+   "gotenbergSetting": "It has a `GOTENBERG_URL` setting, “for server-side PDF export”.",
+   "gotenberg9": {
+    "status": "unverified",
+    "summary": "We could not find the code that sends its requests in its public repository, so there is nothing to replay yet."
+   },
+   "safeSetting": "Not known.",
+   "marqiusKern": {
+    "status": "unverified",
+    "summary": "Not verified, for the same reason."
+   },
+   "evidence": [
+    {
+     "text": "The setting in `.env.example`",
+     "url": "https://github.com/docmost/docmost/blob/main/.env.example"
+    }
+   ],
+   "requests": []
+  }
+ ],
+ "notOnBoard": [
+  {
+   "name": "Bigcapital",
+   "reason": "its Compose files use Gotenberg 7, an older API than either Gotenberg 8 or 9."
+  }
+ ],
+ "changes": [
+  {
+   "date": "2026-12-02",
+   "text": "The tracker starts with six apps. Each app’s requests were replayed against Gotenberg 8.40.0, Gotenberg 9.11.1 and Marqius Kern 0.12.20."
+  },
+  {
+   "date": "2026-12-02",
+   "text": "Documenso: issue #3650 opened, asking its guide to say any Gotenberg 8-compatible service works."
+  },
+  {
+   "date": "2026-12-01",
+   "text": "Gotenberg 9.11.1 released; `gotenberg/gotenberg:latest` now points to it."
+  },
+  {
+   "date": "2026-12-01",
+   "text": "Paperless-ngx: an automatic update to Gotenberg 9.9 (pull request #14926) failed 6 tests and was closed unmerged."
+  },
+  {
+   "date": "2026-11-29",
+   "text": "Paperless-ngx: discussion #14914, “[Feature Request] Support Gotenberg 9”, opened."
+  },
+  {
+   "date": "2026-11-23",
+   "text": "solidtime: a user reports its PDF exports work on Gotenberg 9.9.3 (discussion #1384)."
+  },
+  {
+   "date": "2026-11-21",
+   "text": "Paperless-ngx: issue #14839 closed by a maintainer: Gotenberg 9 is not supported yet."
+  },
+  {
+   "date": "2026-11-05",
+   "text": "Gotenberg 9.0.0 and Gotenberg 8.40.0 released."
+  }
+ ],
+ "replay": {
+  "script": "replay/replay.py",
+  "results": "replay/results.json",
+  "versions": "replay/versions.txt"
+ }
+}
