@@ -10,14 +10,14 @@
 
 <!-- scoreboard:start -->
 
-**Marqius Kern 0.12.20**, tested on 2 December 2026 on GitHub's own Ubuntu 24.04 machines ([the run and its logs](https://github.com/marqiushq/gotenberg-compatibility/actions/runs/46939199196)). It passes 551 of the 552 scenarios of Gotenberg 8.40.0's own tests that pass with Gotenberg; 495 of the 540 scenarios of Gotenberg 9.10.3's own tests that pass with Gotenberg (502 when it answers Gotenberg 9's API only); 1002 of the 1004 client library and application tests that pass with Gotenberg.
+**Marqius Kern 0.12.20**, tested on 2 December 2026 on GitHub's own Ubuntu 24.04 machines ([the run and its logs](https://github.com/marqiushq/gotenberg-compatibility/actions/runs/46942462855)). It passes 551 of the 552 scenarios of Gotenberg 8.40.0's own tests that pass with Gotenberg; 495 of the 540 scenarios of Gotenberg 9.10.3's own tests that pass with Gotenberg (502 when it answers Gotenberg 9's API only); 1005 of the 1007 client library and application tests that pass with Gotenberg.
 
 | Test suite, run unchanged against both programs | Tests | Pass with Gotenberg | Of those, pass with Marqius Kern | Do not |
 |---|--:|--:|--:|--:|
 | [Gotenberg 8.40.0's own integration tests](results/marqius-kern-0.12.20/gotenberg-8.md) | 552 | 552 | 551 | 1 |
 | [Gotenberg 9.10.3's own integration tests](results/marqius-kern-0.12.20/gotenberg-9.md), Marqius Kern answering both APIs | 540 | 540 | 495 | 45 |
 | The same tests, Marqius Kern answering Gotenberg 9's API only (`KERN_API=9`) | 540 | 540 | 502 | 38 |
-| The 12 client libraries' and applications' own tests below | 1037 | 1004 | 1002 | 2 |
+| The 12 client libraries' and applications' own tests below | 1037 | 1007 | 1005 | 2 |
 
 | Client library or application | Language | Tests | Pass with Gotenberg | Of those, pass with Marqius Kern |
 |---|---|--:|--:|--:|
@@ -30,7 +30,7 @@
 | [kotenberg](results/marqius-kern-0.12.20/kot.md) 1.3.5 | Kotlin | 56 | 56 | ✓ 56 |
 | [gotenberg-spring](results/marqius-kern-0.12.20/spring.md) 0.4.0 | Java | 9 | 9 | ✓ 9 |
 | [gotenberg_pdf](results/marqius-kern-0.12.20/rust.md) 0.6.0 | Rust | 225 | 225 | ✓ 225 |
-| [gotenberg-kit](results/marqius-kern-0.12.20/swift.md) 0.6.3-beta.1 | Swift | 47 | 42 | ✓ 42 |
+| [gotenberg-kit](results/marqius-kern-0.12.20/swift.md) 0.6.3-beta.1 | Swift | 47 | 45 | ✓ 45 |
 | [solidtime](results/marqius-kern-0.12.20/solid.md) 0.23.0 | PHP | 15 | 15 | ✓ 15 |
 | [InvoiceShelf](results/marqius-kern-0.12.20/ishelf.md) 3.0.0-alpha.17 | PHP | 3 | 3 | ✓ 3 |
 | [Haystack's Gotenberg converter](results/marqius-kern-0.12.20/hay.md) main | Python | 4 | 4 | ✓ 4 |
