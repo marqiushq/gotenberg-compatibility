@@ -1,0 +1,24 @@
+== marqius/kern:0.12.19
+exiftool: not in the image
+qpdf: not in the image
+soffice: not in the image
+libreoffice: not in the image
+chromium: not in the image
+chromium-browser: not in the image
+google-chrome: not in the image
+pdftk: not in the image
+java: not in the image
+gs: not in the image
+marqius-kern 0.12.19
+== marqius/kern:0.12.20
+exiftool: not in the image
+qpdf: not in the image
+soffice: not in the image
+libreoffice: not in the image
+chromium: not in the image
+chromium-browser: not in the image
+google-chrome: not in the image
+pdftk: not in the image
+java: not in the image
+gs: not in the image
+marqius-kern 0.12.20

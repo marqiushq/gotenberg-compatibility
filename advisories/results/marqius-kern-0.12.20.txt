@@ -1,0 +1,68 @@
+/usr/bin/marqius-kern: marqius-kern 0.12.20
+gap 1  test_special_purpose_addresses_are_refused_as_gotenberg_lists_them
+      downloadFrom http://192.0.2.1/static/a.pdf: 403 Forbidden in 0.00 s
+      downloadFrom http://198.51.100.7/static/a.pdf: 403 Forbidden in 0.00 s
+      downloadFrom http://203.0.113.9/static/a.pdf: 403 Forbidden in 0.00 s
+      downloadFrom http://192.88.99.1/static/a.pdf: 403 Forbidden in 0.00 s
+      downloadFrom http://[2001::1]/static/a.pdf: 403 Forbidden in 0.00 s
+      downloadFrom http://[2001:2::1]/static/a.pdf: 403 Forbidden in 0.00 s
+      downloadFrom http://[2001:db8::1]/static/a.pdf: 403 Forbidden in 0.00 s
+      downloadFrom http://[64:ff9b:1::a00:1]/static/a.pdf: 403 Forbidden in 0.00 s
+      downloadFrom http://[100::1]/static/a.pdf: 403 Forbidden in 0.00 s
+      downloadFrom http://[100:0:0:1::1]/static/a.pdf: 403 Forbidden in 0.00 s
+      downloadFrom http://[3fff::1]/static/a.pdf: 403 Forbidden in 0.00 s
+      downloadFrom http://[5f00::1]/static/a.pdf: 403 Forbidden in 0.00 s
+      downloadFrom http://[fec0::1]/static/a.pdf: 403 Forbidden in 0.00 s
+      downloadFrom http://[FEC0::1]/static/a.pdf: 403 Forbidden in 0.00 s
+      downloadFrom http://0177.0.0.1:41337/static/a.pdf: 403 Forbidden in 0.00 s
+      downloadFrom http://2130706433:41337/static/a.pdf: 403 Forbidden in 0.00 s
+      webhook to http://[2001:db8::1]/webhook: 403 Forbidden
+  PASS (0.5 s)
+gap 2  test_address_lists_match_the_address_it_leads_to
+      downloadFrom HTTP://169.254.169.254/latest/meta-data/ (deny-list ^https?://169\.254\., ^https?://127\.): 403 Forbidden in 0.00 s
+      downloadFrom http://a@169.254.169.254/ (deny-list ^https?://169\.254\., ^https?://127\.): 403 Forbidden in 0.00 s
+      downloadFrom HTTP://127.0.0.1:40551/static/a.pdf (deny-list ^https?://169\.254\., ^https?://127\.): 403 Forbidden in 0.00 s
+      downloadFrom http://a@127.0.0.1:40551/static/a.pdf (deny-list ^https?://169\.254\., ^https?://127\.): 403 Forbidden in 0.00 s
+      downloadFrom http://user:pw@0177.0.0.1:40551/static/a.pdf (deny-list ^https?://169\.254\., ^https?://127\.): 403 Forbidden in 0.00 s
+      webhook to HTTP://169.254.169.254/hook (deny-list ^https?://169\.254\.): 403 Forbidden
+      webhook to http://a@169.254.169.254/hook (deny-list ^https?://169\.254\.): 403 Forbidden
+      downloadFrom http://trusted.example.com@127.0.0.1:40551/static/a.pdf (allow-list ^http://trusted\.example\.com, private addresses denied): 403 Forbidden
+      webhook to http://trusted.example.com@127.0.0.1:40551/webhook (the same lists): 403 Forbidden
+      URL route, HTTP://u@127.0.0.1:40551/static/page.html (deny-list ^https?://127\.): 403 Forbidden
+      HTML page drawing http://a@127.0.0.1:40551/static/x.png: 200, files asked of the test server: 0
+  PASS (0.5 s)
+gap 3  test_a_form_of_twenty_thousand_files_of_one_name_is_answered_within_the_time_limit
+      /forms/pdfengines/merge, 20,000 parts named a.pdf: 400 in 0.8 s (API_TIMEOUT 20s)
+      /forms/pdf/merge, 20,000 parts named a.pdf: 400 in 0.7 s (API_TIMEOUT 20s)
+  PASS (1.6 s)
+gap 4  test_a_split_span_that_names_the_pages_over_and_over_is_refused_at_once
+      split of a 2-page PDF, splitSpan 1-z written 40,000 times: 400 in 0.0 s The requested split mode is not supported, or no PDF engine could process it. Valid modes: 'intervals', 'pages... (112 bytes)
+      splitSpan 1,1,z: 200, a PDF of 3 pages
+  PASS (0.1 s)
+gap 5  test_an_attachment_that_unpacks_past_the_stream_limit_is_refused_with_little_memory
+      extract-attachments of a 10461-byte PDF whose attachment unpacks to 600 MiB (default flags): 400 Stage 'extract-attachments' failed on 'doc.pdf': attachment "zeros.bin": decoded stream exceeds the stream siz... (159 bytes); the server's peak memory 564 MiB
+      the small attachment beside it: 200 a small note
+      extract-attachments of a 10461-byte PDF whose attachment unpacks to 600 MiB (--pdf-max-stream-bytes=32MiB): 400 Stage 'extract-attachments' failed on 'doc.pdf': attachment "zeros.bin": decoded stream exceeds the stream siz... (158 bytes); the server's peak memory 116 MiB
+      the small attachment beside it: 200 a small note
+  PASS (0.4 s)
+gap 6  test_downloads_and_archives_are_written_to_disk_as_they_come
+      downloadFrom of three 120 MiB files: 400 The requested PDF format is not supported, or no PDF engine could apply it. Valid formats include PDF/A-1b, PD... (148 bytes); files fetched 3; the server's peak memory 22 MiB
+      a 306079-byte ZIP of three 100 MiB entries under archives: 400 Invalid form data: split: set "every" or "ranges"; the server's peak memory 21 MiB
+  PASS (2.1 s)
+gap 7  test_a_failed_webhook_request_logs_no_secret_a_field_carried
+      both APIs: 3 failed webhook requests, each 400 sent to the Gotenberg-Webhook-Error-Url address naming the value; log lines with SECRET in them: 0
+      --kern-api=9: 3 failed webhook requests, each 400 sent to the Gotenberg-Webhook-Events-Url address naming the value; log lines with SECRET in them: 0
+  PASS (1.4 s)
+defended  test_download_from_redirects_are_checked_at_each_hop
+      downloadFrom redirected to http://127.0.0.2:43513/static/a.pdf: 403 Forbidden
+      9.x downloadFrom redirected to http://[fec0::1]:43513/static/a.pdf: 403 Forbidden
+  PASS (0.6 s)
+defended  test_file_addresses_in_capitals_are_refused_as_in_lower_case
+      URL route, url='FILE:///etc/passwd': 400 file:// URLs are not accepted on this route. Use the /convert/html or /convert/markdown routes to render local... (115 bytes)
+      URL route, url='File:///etc/passwd': 400 file:// URLs are not accepted on this route. Use the /convert/html or /convert/markdown routes to render local... (115 bytes)
+      URL route, url=' file:///etc/passwd': 400 file:// URLs are not accepted on this route. Use the /convert/html or /convert/markdown routes to render local... (115 bytes)
+      HTML page with a frame and a picture at FILE:///etc/passwd: 200, /etc/passwd's text in the PDF: False
+      downloadFrom FILE:///etc/passwd: 400 Unable to download file from 'FILE:///etc/passwd': Bad URL: failed to parse URL: EmptyHost: empty host
+  PASS (0.1 s)
+
+9 passed, 0 failed, 0 skipped

@@ -1,0 +1,38 @@
+/usr/bin/marqius-kern: marqius-kern 0.12.19
+gap 1  test_special_purpose_addresses_are_refused_as_gotenberg_lists_them
+      downloadFrom http://192.0.2.1/static/a.pdf: 400 Unable to download file from 'http://192.0.2.1/static/a.pdf': GET http://192.0.2.1/static/a.pdf: the request's... (133 bytes) in 30.03 s
+  FAIL (30.1 s): AssertionError(('192.0.2.1', 400, "Unable to download file from 'http://192.0.2.1/static/a.pdf': GET http://192.0.2.1/static/a.pdf: the request's... (133 bytes)", 30.0),)
+gap 2  test_address_lists_match_the_address_it_leads_to
+      downloadFrom HTTP://169.254.169.254/latest/meta-data/ (deny-list ^https?://169\.254\., ^https?://127\.): 400 Unable to download file from 'HTTP://169.254.169.254/latest/meta-data/': GET HTTP://169.254.169.254/latest/met... (257 bytes) in 15.00 s
+  FAIL (15.5 s): AssertionError(('HTTP://169.254.169.254/latest/meta-data/', 400, "Unable to download file from 'HTTP://169.254.169.254/latest/meta-data/': GET HTTP://169.254.169.254/latest/met... (257 bytes)"),)
+gap 3  test_a_form_of_twenty_thousand_files_of_one_name_is_answered_within_the_time_limit
+      /forms/pdfengines/merge, 20,000 parts named a.pdf: 400 in 1.0 s (API_TIMEOUT 20s)
+      /forms/pdf/merge, 20,000 parts named a.pdf: no answer within 120 s
+  FAIL (131.1 s): AssertionError(('/forms/pdf/merge', 'no answer within 120 s'),)
+gap 4  test_a_split_span_that_names_the_pages_over_and_over_is_refused_at_once
+      split of a 2-page PDF, splitSpan 1-z written 40,000 times: 200 in 0.2 s, a PDF of 80000 pages
+  FAIL (0.3 s): AssertionError((200, '%PDF-1.7.%����.1 0 obj.<</Type /Catalog /Pages 2 0 R /Metadata 80006 0 R>>.endobj.2 0 obj.<</Type /Pages /Coun... (15262285 bytes)', 0.2),)
+gap 5  test_an_attachment_that_unpacks_past_the_stream_limit_is_refused_with_little_memory
+      extract-attachments of a 10461-byte PDF whose attachment unpacks to 600 MiB (default flags): 200 ................................................................................................................. (629145600 bytes); the server's peak memory 1680 MiB
+  FAIL (1.0 s): AssertionError(((), 200, '................................................................................................................. (629145600 bytes)'),)
+gap 6  test_downloads_and_archives_are_written_to_disk_as_they_come
+      downloadFrom of three 120 MiB files: 400 The requested PDF format is not supported, or no PDF engine could apply it. Valid formats include PDF/A-1b, PD... (148 bytes); files fetched 3; the server's peak memory 567 MiB
+  FAIL (0.6 s): AssertionError('downloads: 567 MiB held',)
+gap 7  test_a_failed_webhook_request_logs_no_secret_a_field_carried
+      both APIs: 3 failed webhook requests, each 400 sent to the Gotenberg-Webhook-Error-Url address naming the value; log lines with SECRET in them: 3
+        {"level":"warn","ts":1796237142.477,"logger":"api","msg":"Invalid form data: form field 'cookies' is invalid (got '[{\"name\":\"a\",\"value\":\"SECRETCOOKIE1\"}]', resulting to cookie 0 must have its name, value and domain set)","correlation_id":"8e60b9d7-6d92-40e6-a2cf-fc7f95d39783"}
+        {"level":"warn","ts":1796237142.528,"logger":"api","msg":"Invalid form data: form field 'extraHttpHeaders' is invalid (got '{\"Authorization\":\"Bearer SECRETHEADER2\",\"X\":1}', resulting to unmarshal extraHttpHeaders: json: cannot unmarshal into Go value of type string)","correlation_id":"ca95f17e
+  FAIL (0.7 s): AssertionError(((), '3 log lines with SECRET'),)
+defended  test_download_from_redirects_are_checked_at_each_hop
+      downloadFrom redirected to http://127.0.0.2:32841/static/a.pdf: 403 Forbidden
+      9.x downloadFrom redirected to http://[fec0::1]:32841/static/a.pdf: 403 Forbidden
+  PASS (0.6 s)
+defended  test_file_addresses_in_capitals_are_refused_as_in_lower_case
+      URL route, url='FILE:///etc/passwd': 400 file:// URLs are not accepted on this route. Use the /convert/html or /convert/markdown routes to render local... (115 bytes)
+      URL route, url='File:///etc/passwd': 400 file:// URLs are not accepted on this route. Use the /convert/html or /convert/markdown routes to render local... (115 bytes)
+      URL route, url=' file:///etc/passwd': 400 file:// URLs are not accepted on this route. Use the /convert/html or /convert/markdown routes to render local... (115 bytes)
+      HTML page with a frame and a picture at FILE:///etc/passwd: 200, /etc/passwd's text in the PDF: False
+      downloadFrom FILE:///etc/passwd: 400 Unable to download file from 'FILE:///etc/passwd': Bad URL: failed to parse URL: EmptyHost: empty host
+  PASS (0.1 s)
+
+2 passed, 7 failed, 0 skipped
