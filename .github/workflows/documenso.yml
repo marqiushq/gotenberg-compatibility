@@ -66,10 +66,13 @@ jobs:
           git -C documenso log -1 --format='Documenso %h %s'
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
-          node-version: 22
+          node-version: 24
       - name: Its dependencies, as its lockfile names them
         working-directory: documenso
-        run: npm ci --ignore-scripts --no-audit --no-fund > /tmp/npm.log 2>&1 || { tail -30 /tmp/npm.log; exit 1; }
+        run: |
+          npm install -g --no-audit --no-fund npm@11 > /dev/null 2>&1   # Documenso asks for npm 11.17 or later
+          node --version && npm --version
+          npm ci --ignore-scripts --no-audit --no-fund > /tmp/npm.log 2>&1 || { tail -30 /tmp/npm.log; exit 1; }
       - name: Word files, one with the content controls Office templates use
         run: |
           sudo apt-get update -q > /dev/null && sudo apt-get install -y -q --no-install-recommends poppler-utils > /dev/null
