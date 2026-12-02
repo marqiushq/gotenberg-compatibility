@@ -125,7 +125,12 @@ jobs:
               const name = basename(file);
               try {
                 const pdf = await convertDocxToPdf({ buffer: readFileSync(file), filename: name });
-                const { pdf: normalized, pageCount } = await normalizePdf(pdf);
+                // normalizePdf returns { pdf, pageCount } from v2.22.0, and the PDF itself before
+                const result: unknown = await normalizePdf(pdf);
+                const normalized = Buffer.isBuffer(result) ? result : (result as { pdf: Buffer }).pdf;
+                const pageCount = Buffer.isBuffer(result)
+                  ? (await (await import('@libpdf/core')).PDF.load(normalized)).getPageCount()
+                  : (result as { pageCount: number }).pageCount;
                 writeFileSync(`../out/${name}.pdf`, normalized);
                 console.log(`ok ${name}: ${pdf.byteLength} bytes from the service; normalizePdf: ${pageCount} page(s), ${normalized.byteLength} bytes`);
               } catch (e) {
