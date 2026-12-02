@@ -472,7 +472,7 @@
    "safeSetting": "Any of the three.",
    "marqiusKern": {
     "status": "works",
-    "summary": "Both answered with PDFs; its own PDF tests passed on Marqius Kern 0.12.18 (15 of 15)."
+    "summary": "Both answered with PDFs; its own PDF tests passed on Marqius Kern 0.12.20 (15 of 15)."
    },
    "evidence": [
     {
