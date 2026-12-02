@@ -519,9 +519,13 @@
  {
   "app": "pimcore-w2p",
   "case": "Web-to-Print with the default settings (Pimcore 11's bundle)",
-  "source": "src/Processor/Gotenberg.php (pimcore/web-to-print-bundle v1.4.0, gotenberg-php 2): chromium()->pdf(), margins 0.39, outputFilename, html",
+  "source": "src/Processor/Gotenberg.php (pimcore/web-to-print-bundle v1.4.0, gotenberg-php 2): with no settings, getDefaultOptions() turns printBackground on (landscape stays off); margins 0.39, outputFilename, html",
   "route": "/forms/chromium/convert/html",
   "fields": [
+   [
+    "printBackground",
+    "true"
+   ],
    [
     "marginTop",
     "0.39"
@@ -572,7 +576,7 @@
  {
   "app": "pimcore-w2p",
   "case": "Web-to-Print with metadata set",
-  "source": "src/Processor/Gotenberg.php (pimcore/web-to-print-bundle v1.4.0, gotenberg-php 2): ->metadata([...]) when the settings carry metadata",
+  "source": "src/Processor/Gotenberg.php (pimcore/web-to-print-bundle v1.4.0, gotenberg-php 2): ->metadata([...]) when the settings carry metadata (settings replace the defaults, so printBackground is off)",
   "route": "/forms/chromium/convert/html",
   "fields": [
    [
@@ -629,7 +633,7 @@
  {
   "app": "pimcore-w2p",
   "case": "Web-to-Print with page ranges set",
-  "source": "src/Processor/Gotenberg.php (pimcore/web-to-print-bundle v1.4.0, gotenberg-php 2): ->nativePageRanges('1') when the settings carry nativePageRanges",
+  "source": "src/Processor/Gotenberg.php (pimcore/web-to-print-bundle v1.4.0, gotenberg-php 2): ->nativePageRanges('1') when the settings carry nativePageRanges (settings replace the defaults, so printBackground is off)",
   "route": "/forms/chromium/convert/html",
   "fields": [
    [

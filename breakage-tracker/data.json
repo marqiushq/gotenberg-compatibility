@@ -271,7 +271,7 @@
      "what": "Default settings",
      "replayCase": "Web-to-Print with the default settings (Pimcore 11's bundle)",
      "route": "/forms/chromium/convert/html",
-     "fields": "margins 0.39; the output-filename header",
+     "fields": "`printBackground=true`, margins 0.39; the output-filename header",
      "source": "https://github.com/pimcore/web-to-print-bundle/blob/1.4/src/Processor/Gotenberg.php",
      "output": "pdf",
      "answers": {
