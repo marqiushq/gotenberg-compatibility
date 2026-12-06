@@ -1,6 +1,6 @@
 # gotenberg-go-client: its own tests against Gotenberg and Marqius Kern 0.12.20
 
-Run of 2 December 2026 on GitHub's Ubuntu 24.04 machines: https://github.com/marqiushq/gotenberg-compatibility/actions/runs/46942462855
+Run of 6 December 2026 on GitHub's Ubuntu 24.04 machines: https://github.com/marqiushq/gotenberg-compatibility/actions/runs/47607944178
 
 The suite: [voidrunner3074/gotenberg-go-client at v8.12.0](https://github.com/voidrunner3074/gotenberg-go-client/tree/350c3b2f49d920e91a90e0d0b1d4789700663def) (commit `350c3b2f49d9`), run as its own CI runs it: its whole suite (`go test -race`), with the program on port 3000 started as its test image starts it (`--api-enable-basic-auth --chromium-auto-start`). Where this differs from its CI: the tests run beside the program, not inside its container: its test image is built on Gotenberg's image, so it cannot hold another program.
 
