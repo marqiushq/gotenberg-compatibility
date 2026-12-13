@@ -1,7 +1,7 @@
 {
  "schema": 1,
- "date": "6 December 2026",
- "run_url": "https://github.com/marqiushq/gotenberg-compatibility/actions/runs/47607944178",
+ "date": "13 December 2026",
+ "run_url": "https://github.com/marqiushq/gotenberg-compatibility/actions/runs/49071538357",
  "kern_version": "0.12.20",
  "suites": [
   {
@@ -29,10 +29,10 @@
      "retried": [],
      "notes": [],
      "seconds": {
-      "1/4": 102,
-      "2/4": 77,
-      "3/4": 136,
-      "4/4": 70
+      "1/4": 86,
+      "2/4": 97,
+      "3/4": 103,
+      "4/4": 92
      },
      "by_file": {
       "features/chromium_concurrent.feature": {
@@ -175,22 +175,13 @@
       }
      ],
      "other": 0,
-     "retried": [
-      {
-       "file": "features/pdfengines_split.feature",
-       "line": 681,
-       "name": "POST /forms/pdfengines/split (Webhook)",
-       "step": "Then there should be 2 PDF(s) in the webhook request",
-       "error": "directory \"/home/runner/work/_temp/gotenberg-compatibility/suite/gotenberg-v8.40.0/test/integration/teststore/7bb3011a-4d22-4332-ab1c-af95a4d021e6/4dfb063d-85a2-4541-8d35-7d5d18a29d3f\" does not exist",
-       "id": "pdfengines_split.feature: POST /forms/pdfengines/split (Webhook)"
-      }
-     ],
+     "retried": [],
      "notes": [],
      "seconds": {
-      "1/4": 77,
-      "2/4": 54,
-      "3/4": 73,
-      "4/4": 49
+      "1/4": 78,
+      "2/4": 70,
+      "3/4": 81,
+      "4/4": 62
      },
      "by_file": {
       "features/chromium_concurrent.feature": {
@@ -358,10 +349,10 @@
      "retried": [],
      "notes": [],
      "seconds": {
-      "1/4": 44,
-      "2/4": 16,
+      "1/4": 47,
+      "2/4": 20,
       "3/4": 31,
-      "4/4": 12
+      "4/4": 16
      },
      "by_file": {
       "features/api_archives.feature": {
@@ -544,14 +535,6 @@
       },
       {
        "file": "features/chromium_convert_html.feature",
-       "line": 1117,
-       "name": "POST /forms/chromium/convert/html (Unknown Form Fields)",
-       "step": "Then the response status code should be 400",
-       "error": "expected response status code to be: 400, but actual is: 200 \"%PDF-1.7\\n%\\xe2\\xe3\\xcf\\xd3\\n1 0 obj\\n<< /Type /Catalog /Pages 2 0 R /Metadata 13 0 R /OutputIntents [<< /Type /OutputIntent /S /GTS_PDFA1 /OutputConditionIdentifier <735247422049454336313936362D322E31> /Info <735247422049454336313936362…",
-       "id": "chromium_convert_html.feature: POST /forms/chromium/convert/html (Unknown Form Fields)"
-      },
-      {
-       "file": "features/chromium_convert_html.feature",
        "line": 615,
        "name": "POST /forms/chromium/convert/html (Canary style sheet in the header fails the print, never leaves)",
        "step": "Then the response status code should be 400",
@@ -568,11 +551,35 @@
       },
       {
        "file": "features/chromium_convert_html.feature",
+       "line": 1117,
+       "name": "POST /forms/chromium/convert/html (Unknown Form Fields)",
+       "step": "Then the response status code should be 400",
+       "error": "expected response status code to be: 400, but actual is: 200 \"%PDF-1.7\\n%\\xe2\\xe3\\xcf\\xd3\\n1 0 obj\\n<< /Type /Catalog /Pages 2 0 R /Metadata 13 0 R /OutputIntents [<< /Type /OutputIntent /S /GTS_PDFA1 /OutputConditionIdentifier <735247422049454336313936362D322E31> /Info <735247422049454336313936362…",
+       "id": "chromium_convert_html.feature: POST /forms/chromium/convert/html (Unknown Form Fields)"
+      },
+      {
+       "file": "features/chromium_convert_html.feature",
        "line": 1170,
        "name": "POST /forms/chromium/convert/html (Bad Request)",
        "step": "Then the response body should match string:",
        "error": "expected \"response\" body to be: \"Invalid form data: form field 'cookies' is invalid: Chromium refused cookie 0 ('yummy_cookie'); check the characters of its name and value, that its path starts with '/', and the rules of a __Secure- or __Host- name\", but actual is: \"Invalid form data: form field 'c…",
        "id": "chromium_convert_html.feature: POST /forms/chromium/convert/html (Bad Request)"
+      },
+      {
+       "file": "features/chromium_convert_html.feature",
+       "line": 626,
+       "name": "POST /forms/chromium/convert/html (DevTools over a pipe, without a port)",
+       "step": "Then the Gotenberg container should log the following entries:",
+       "error": "expected log entry [\"--remote-debugging-pipe\"] not found in \"{\\\"level\\\":\\\"info\\\",\\\"ts\\\":1797139987.332,\\\"logger\\\":\\\"api\\\",\\\"msg\\\":\\\"marqius-kern 0.12.20 answers Gotenberg 8.40.0's and 9.10.3's APIs on http://[::]:3000/, reporting 9.10.3\\\"}\\n{\\\"level\\\":\\\"warn\\\",\\\"ts\\\":1797139987.332,\\\"logger\\\":\\\"api…",
+       "id": "chromium_convert_html.feature: POST /forms/chromium/convert/html (DevTools over a pipe, without a port)"
+      },
+      {
+       "file": "features/chromium_convert_html.feature",
+       "line": 582,
+       "name": "POST /forms/chromium/convert/html (--chromium-debug-protocol logs the DevTools Protocol messages)",
+       "step": "Then the Gotenberg container should log the following entries:",
+       "error": "expected log entry [\"Page.printToPDF\" \"--chromium-debug-protocol (CHROMIUM_DEBUG_PROTOCOL) logs every DevTools\"] not found in \"{\\\"level\\\":\\\"info\\\",\\\"ts\\\":1797139987.436,\\\"logger\\\":\\\"api\\\",\\\"msg\\\":\\\"marqius-kern 0.12.20 answers Gotenberg 8.40.0's and 9.10.3's APIs on http://[::]:3000/, reporting 9.1…",
+       "id": "chromium_convert_html.feature: POST /forms/chromium/convert/html (--chromium-debug-protocol logs the DevTools Protocol messages)"
       },
       {
        "file": "features/chromium_convert_html.feature",
@@ -584,26 +591,10 @@
       },
       {
        "file": "features/chromium_convert_html.feature",
-       "line": 626,
-       "name": "POST /forms/chromium/convert/html (DevTools over a pipe, without a port)",
-       "step": "Then the Gotenberg container should log the following entries:",
-       "error": "expected log entry [\"--remote-debugging-pipe\"] not found in \"[SYSTEM] api: server started on [::]:3000\\n{\\\"level\\\":\\\"info\\\",\\\"ts\\\":1796531107.569,\\\"logger\\\":\\\"api\\\",\\\"msg\\\":\\\"marqius-kern 0.12.20 answers Gotenberg 8.40.0's and 9.10.3's APIs on http://[::]:3000/, reporting 9.10.3\\\"}\\n{\\\"level\\\":\\\"wa…",
-       "id": "chromium_convert_html.feature: POST /forms/chromium/convert/html (DevTools over a pipe, without a port)"
-      },
-      {
-       "file": "features/chromium_convert_html.feature",
-       "line": 582,
-       "name": "POST /forms/chromium/convert/html (--chromium-debug-protocol logs the DevTools Protocol messages)",
-       "step": "Then the Gotenberg container should log the following entries:",
-       "error": "expected log entry [\"Page.printToPDF\" \"--chromium-debug-protocol (CHROMIUM_DEBUG_PROTOCOL) logs every DevTools\"] not found in \"{\\\"level\\\":\\\"info\\\",\\\"ts\\\":1796531107.586,\\\"logger\\\":\\\"api\\\",\\\"msg\\\":\\\"marqius-kern 0.12.20 answers Gotenberg 8.40.0's and 9.10.3's APIs on http://[::]:3000/, reporting 9.1…",
-       "id": "chromium_convert_html.feature: POST /forms/chromium/convert/html (--chromium-debug-protocol logs the DevTools Protocol messages)"
-      },
-      {
-       "file": "features/chromium_convert_html.feature",
        "line": 697,
        "name": "POST /forms/chromium/convert/html (Fetch to a non-public address is filtered)",
        "step": "Then the Gotenberg container should log the following entries:",
-       "error": "expected log entry [\"\\\"url\\\":\\\"http://127.0.0.1:9999/ssrf-fetch\\\",\\\"rule\\\":\\\"private-ip\\\"\"] not found in \"[SYSTEM] api: server started on [::]:3000\\n{\\\"level\\\":\\\"info\\\",\\\"ts\\\":1796531107.738,\\\"logger\\\":\\\"api\\\",\\\"msg\\\":\\\"marqius-kern 0.12.20 answers Gotenberg 8.40.0's and 9.10.3's APIs on http://[::…",
+       "error": "expected log entry [\"\\\"url\\\":\\\"http://127.0.0.1:9999/ssrf-fetch\\\",\\\"rule\\\":\\\"private-ip\\\"\"] not found in \"[SYSTEM] api: server started on [::]:3000\\n{\\\"level\\\":\\\"info\\\",\\\"ts\\\":1797139987.618,\\\"logger\\\":\\\"api\\\",\\\"msg\\\":\\\"marqius-kern 0.12.20 answers Gotenberg 8.40.0's and 9.10.3's APIs on http://[::…",
        "id": "chromium_convert_html.feature: POST /forms/chromium/convert/html (Fetch to a non-public address is filtered)"
       },
       {
@@ -619,7 +610,7 @@
        "line": 865,
        "name": "POST /forms/chromium/convert/html (EventSource to a non-public address is filtered)",
        "step": "Then the Gotenberg container should log the following entries:",
-       "error": "expected log entry [\"\\\"url\\\":\\\"http://127.0.0.1:9999/sse\\\",\\\"rule\\\":\\\"private-ip\\\"\"] not found in \"[SYSTEM] api: server started on [::]:3000\\n{\\\"level\\\":\\\"info\\\",\\\"ts\\\":1796531108.299,\\\"logger\\\":\\\"api\\\",\\\"msg\\\":\\\"marqius-kern 0.12.20 answers Gotenberg 8.40.0's and 9.10.3's APIs on http://[::]:3000/…",
+       "error": "expected log entry [\"\\\"url\\\":\\\"http://127.0.0.1:9999/sse\\\",\\\"rule\\\":\\\"private-ip\\\"\"] not found in \"{\\\"level\\\":\\\"info\\\",\\\"ts\\\":1797139988.325,\\\"logger\\\":\\\"api\\\",\\\"msg\\\":\\\"marqius-kern 0.12.20 answers Gotenberg 8.40.0's and 9.10.3's APIs on http://[::]:3000/, reporting 9.10.3\\\"}\\n{\\\"level\\\":\\\"warn\\\",…",
        "id": "chromium_convert_html.feature: POST /forms/chromium/convert/html (EventSource to a non-public address is filtered)"
       },
       {
@@ -627,7 +618,7 @@
        "line": 949,
        "name": "POST /forms/chromium/convert/html (Allow-List Governs Sub-resources Only)",
        "step": "Then the Gotenberg container should log the following entries:",
-       "error": "expected log entry [\"\\\"msg\\\":\\\"outbound request blocked by the Chromium filters\\\",\\\"log_type\\\":\\\"application\\\",\\\"correlation_id\\\":\\\"allow-list-page\\\"\" \"/image.png\\\",\\\"rule\\\":\\\"allow-list\\\"\"] not found in \"[SYSTEM] api: server started on [::]:3000\\n{\\\"level\\\":\\\"info\\\",\\\"ts\\\":1796531109.483,\\\"logger\\…",
+       "error": "expected log entry [\"\\\"msg\\\":\\\"outbound request blocked by the Chromium filters\\\",\\\"log_type\\\":\\\"application\\\",\\\"correlation_id\\\":\\\"allow-list-page\\\"\" \"/image.png\\\",\\\"rule\\\":\\\"allow-list\\\"\"] not found in \"[SYSTEM] api: server started on [::]:3000\\n{\\\"level\\\":\\\"info\\\",\\\"ts\\\":1797139989.319,\\\"logger\\…",
        "id": "chromium_convert_html.feature: POST /forms/chromium/convert/html (Allow-List Governs Sub-resources Only)"
       },
       {
@@ -635,16 +626,16 @@
        "line": 962,
        "name": "POST /forms/chromium/convert/html (File Deny-List Governs Sub-resources Only)",
        "step": "Then the Gotenberg container should log the following entries:",
-       "error": "expected log entry [\"\\\"msg\\\":\\\"outbound request blocked by the Chromium filters\\\",\\\"log_type\\\":\\\"application\\\",\\\"correlation_id\\\":\\\"deny-list-page\\\"\" \"/image.png\\\",\\\"rule\\\":\\\"deny-list\\\"\"] not found in \"[SYSTEM] api: server started on [::]:3000\\n{\\\"level\\\":\\\"info\\\",\\\"ts\\\":1796531109.496,\\\"logger\\\":…",
+       "error": "expected log entry [\"\\\"msg\\\":\\\"outbound request blocked by the Chromium filters\\\",\\\"log_type\\\":\\\"application\\\",\\\"correlation_id\\\":\\\"deny-list-page\\\"\" \"/image.png\\\",\\\"rule\\\":\\\"deny-list\\\"\"] not found in \"{\\\"level\\\":\\\"info\\\",\\\"ts\\\":1797139989.417,\\\"logger\\\":\\\"api\\\",\\\"msg\\\":\\\"marqius-kern 0.12.20 answ…",
        "id": "chromium_convert_html.feature: POST /forms/chromium/convert/html (File Deny-List Governs Sub-resources Only)"
       },
       {
-       "file": "features/health.feature",
-       "line": 50,
-       "name": "POST /health (Method Not Allowed)",
-       "step": "Then the response header \"Gotenberg-Trace\" should be \"post_health\"",
-       "error": "expected response header \"Gotenberg-Trace\" to be: \"post_health\", but actual is: \"\"",
-       "id": "health.feature: POST /health (Method Not Allowed)"
+       "file": "features/debug.feature",
+       "line": 9,
+       "name": "GET /debug (Enabled)",
+       "step": "Then the response body should match JSON:",
+       "error": "expected matching JSON: key \"modules_additional_data\": missing expected key \"pdf\"",
+       "id": "debug.feature: GET /debug (Enabled)"
       },
       {
        "file": "features/debug.feature",
@@ -663,12 +654,12 @@
        "id": "debug.feature: GET /debug (Headers)"
       },
       {
-       "file": "features/debug.feature",
-       "line": 9,
-       "name": "GET /debug (Enabled)",
-       "step": "Then the response body should match JSON:",
-       "error": "expected matching JSON: key \"modules\": expected array length to be: 6, but actual is: 12",
-       "id": "debug.feature: GET /debug (Enabled)"
+       "file": "features/health.feature",
+       "line": 50,
+       "name": "POST /health (Method Not Allowed)",
+       "step": "Then the response header \"Gotenberg-Trace\" should be \"post_health\"",
+       "error": "expected response header \"Gotenberg-Trace\" to be: \"post_health\", but actual is: \"\"",
+       "id": "health.feature: POST /health (Method Not Allowed)"
       },
       {
        "file": "features/libreoffice_convert.feature",
@@ -680,19 +671,19 @@
       },
       {
        "file": "features/libreoffice_convert.feature",
-       "line": 365,
-       "name": "POST /forms/libreoffice/convert (Unknown Form Fields)",
-       "step": "Then the response body should match string:",
-       "error": "expected \"response\" body to be: \"Invalid form data: form field 'imageQuality' is unknown to this route; Gotenberg 9 lowers image quality at export: use 'nativeQuality' or 'nativeReduceImageResolution'; {\\\"op\\\":\\\"optimize\\\"} is lossless\\nform field 'landscpae' is unknown to this route\\nform field 'm…",
-       "id": "libreoffice_convert.feature: POST /forms/libreoffice/convert (Unknown Form Fields)"
-      },
-      {
-       "file": "features/libreoffice_convert.feature",
        "line": 311,
        "name": "POST /forms/libreoffice/convert (Locale)",
        "step": "Then the response status code should be 200",
        "error": "expected response status code to be: 200, but actual is: 501 \"Not Implemented: marqius-kern does not apply 'locale' (its date, number and currency formats and its paper) to Office documents yet\"",
        "id": "libreoffice_convert.feature: POST /forms/libreoffice/convert (Locale)"
+      },
+      {
+       "file": "features/libreoffice_convert.feature",
+       "line": 365,
+       "name": "POST /forms/libreoffice/convert (Unknown Form Fields)",
+       "step": "Then the response body should match string:",
+       "error": "expected \"response\" body to be: \"Invalid form data: form field 'imageQuality' is unknown to this route; Gotenberg 9 lowers image quality at export: use 'nativeQuality' or 'nativeReduceImageResolution'; {\\\"op\\\":\\\"optimize\\\"} is lossless\\nform field 'landscpae' is unknown to this route\\nform field 'm…",
+       "id": "libreoffice_convert.feature: POST /forms/libreoffice/convert (Unknown Form Fields)"
       },
       {
        "file": "features/libreoffice_convert.feature",
@@ -712,6 +703,14 @@
       },
       {
        "file": "features/libreoffice_convert.feature",
+       "line": 1320,
+       "name": "POST /forms/libreoffice/convert (Refused Linked Style Sheet Is Logged)",
+       "step": "Then the response status code should be 200",
+       "error": "expected response status code to be: 200, but actual is: 400 \"Invalid form data: the file extension '.html' of libreoffice-linked-stylesheet.html is not converted by marqius-kern yet (Word, Excel, CSV, PowerPoint, OpenDocument, RTF, plain-text and PDF files are)\"",
+       "id": "libreoffice_convert.feature: POST /forms/libreoffice/convert (Refused Linked Style Sheet Is Logged)"
+      },
+      {
+       "file": "features/libreoffice_convert.feature",
        "line": 947,
        "name": "POST /forms/libreoffice/convert (Native Watermark - Text)",
        "step": "Then the \"foo.pdf\" PDF should have the following content at page 1:",
@@ -725,38 +724,6 @@
        "step": "Then the \"foo.pdf\" PDF should have the following content at page 1:",
        "error": "expected \"DRAFT\" not found in \"Page 1\"",
        "id": "libreoffice_convert.feature: POST /forms/libreoffice/convert (Native Watermark - Rotation 0)"
-      },
-      {
-       "file": "features/libreoffice_convert.feature",
-       "line": 1350,
-       "name": "POST /forms/libreoffice/convert (Canary style sheet loads when no filter refuses it)",
-       "step": "Then the response status code should be 200",
-       "error": "expected response status code to be: 200, but actual is: 400 \"Invalid form data: the file extension '.html' of index.html is not converted by marqius-kern yet (Word, Excel, CSV, PowerPoint, OpenDocument, RTF, plain-text and PDF files are)\"",
-       "id": "libreoffice_convert.feature: POST /forms/libreoffice/convert (Canary style sheet loads when no filter refuses it)"
-      },
-      {
-       "file": "features/libreoffice_convert.feature",
-       "line": 1372,
-       "name": "POST /forms/libreoffice/convert (Canary style sheet loads through a redirect)",
-       "step": "Then the response status code should be 200",
-       "error": "expected response status code to be: 200, but actual is: 400 \"Invalid form data: the file extension '.html' of index.html is not converted by marqius-kern yet (Word, Excel, CSV, PowerPoint, OpenDocument, RTF, plain-text and PDF files are)\"",
-       "id": "libreoffice_convert.feature: POST /forms/libreoffice/convert (Canary style sheet loads through a redirect)"
-      },
-      {
-       "file": "features/libreoffice_convert.feature",
-       "line": 1320,
-       "name": "POST /forms/libreoffice/convert (Refused Linked Style Sheet Is Logged)",
-       "step": "Then the response status code should be 200",
-       "error": "expected response status code to be: 200, but actual is: 400 \"Invalid form data: the file extension '.html' of libreoffice-linked-stylesheet.html is not converted by marqius-kern yet (Word, Excel, CSV, PowerPoint, OpenDocument, RTF, plain-text and PDF files are)\"",
-       "id": "libreoffice_convert.feature: POST /forms/libreoffice/convert (Refused Linked Style Sheet Is Logged)"
-      },
-      {
-       "file": "features/libreoffice_convert.feature",
-       "line": 1394,
-       "name": "POST /forms/libreoffice/convert (HTTPS canary tunnel opens when no filter refuses it)",
-       "step": "Then the response status code should be 200",
-       "error": "expected response status code to be: 200, but actual is: 400 \"Invalid form data: the file extension '.html' of index.html is not converted by marqius-kern yet (Word, Excel, CSV, PowerPoint, OpenDocument, RTF, plain-text and PDF files are)\"",
-       "id": "libreoffice_convert.feature: POST /forms/libreoffice/convert (HTTPS canary tunnel opens when no filter refuses it)"
       },
       {
        "file": "features/libreoffice_convert.feature",
@@ -776,6 +743,38 @@
       },
       {
        "file": "features/libreoffice_convert.feature",
+       "line": 1350,
+       "name": "POST /forms/libreoffice/convert (Canary style sheet loads when no filter refuses it)",
+       "step": "Then the response status code should be 200",
+       "error": "expected response status code to be: 200, but actual is: 400 \"Invalid form data: the file extension '.html' of index.html is not converted by marqius-kern yet (Word, Excel, CSV, PowerPoint, OpenDocument, RTF, plain-text and PDF files are)\"",
+       "id": "libreoffice_convert.feature: POST /forms/libreoffice/convert (Canary style sheet loads when no filter refuses it)"
+      },
+      {
+       "file": "features/libreoffice_convert.feature",
+       "line": 1372,
+       "name": "POST /forms/libreoffice/convert (Canary style sheet loads through a redirect)",
+       "step": "Then the response status code should be 200",
+       "error": "expected response status code to be: 200, but actual is: 400 \"Invalid form data: the file extension '.html' of index.html is not converted by marqius-kern yet (Word, Excel, CSV, PowerPoint, OpenDocument, RTF, plain-text and PDF files are)\"",
+       "id": "libreoffice_convert.feature: POST /forms/libreoffice/convert (Canary style sheet loads through a redirect)"
+      },
+      {
+       "file": "features/libreoffice_convert.feature",
+       "line": 1459,
+       "name": "POST /forms/libreoffice/convert (Memory Limit)",
+       "step": "Then the response status code should be 422",
+       "error": "expected response status code to be: 422, but actual is: 200 \"%PDF-1.7\\n%\\xe2\\xe3\\xcf\\xd3\\n1 0 obj\\n<< /Type /Catalog /Pages 2 0 R /Metadata 13 0 R /Lang <656E> >>\\nendobj\\n2 0 obj\\n<< /Type /Pages /Count 1 /Kids [4 0 R] >>\\nendobj\\n3 0 obj\\n<< /Font << /F1 6 0 R >> >>\\nendobj\\n4 0 obj\\n<< /Type /P…",
+       "id": "libreoffice_convert.feature: POST /forms/libreoffice/convert (Memory Limit)"
+      },
+      {
+       "file": "features/libreoffice_convert.feature",
+       "line": 1394,
+       "name": "POST /forms/libreoffice/convert (HTTPS canary tunnel opens when no filter refuses it)",
+       "step": "Then the response status code should be 200",
+       "error": "expected response status code to be: 200, but actual is: 400 \"Invalid form data: the file extension '.html' of index.html is not converted by marqius-kern yet (Word, Excel, CSV, PowerPoint, OpenDocument, RTF, plain-text and PDF files are)\"",
+       "id": "libreoffice_convert.feature: POST /forms/libreoffice/convert (HTTPS canary tunnel opens when no filter refuses it)"
+      },
+      {
+       "file": "features/libreoffice_convert.feature",
        "line": 1418,
        "name": "POST /forms/libreoffice/convert (Canary on a non-public address never leaves)",
        "step": "Then the response status code should be 200",
@@ -791,12 +790,12 @@
        "id": "libreoffice_convert.feature: POST /forms/libreoffice/convert (HTTPS canary in the deny-list never leaves)"
       },
       {
-       "file": "features/libreoffice_convert.feature",
-       "line": 1459,
-       "name": "POST /forms/libreoffice/convert (Memory Limit)",
-       "step": "Then the response status code should be 422",
-       "error": "expected response status code to be: 422, but actual is: 200 \"%PDF-1.7\\n%\\xe2\\xe3\\xcf\\xd3\\n1 0 obj\\n<< /Type /Catalog /Pages 2 0 R /Metadata 13 0 R /Lang <656E> >>\\nendobj\\n2 0 obj\\n<< /Type /Pages /Count 1 /Kids [4 0 R] >>\\nendobj\\n3 0 obj\\n<< /Font << /F1 6 0 R >> >>\\nendobj\\n4 0 obj\\n<< /Type /P…",
-       "id": "libreoffice_convert.feature: POST /forms/libreoffice/convert (Memory Limit)"
+       "file": "features/chromium_screenshot_url.feature",
+       "line": 111,
+       "name": "POST /forms/chromium/screenshot/url (Unknown Form Fields)",
+       "step": "Then the response status code should be 400",
+       "error": "expected response status code to be: 400, but actual is: 200 \"\\x89PNG\\r\\n\\x1a\\n\\x00\\x00\\x00\\rIHDR\\x00\\x00\\x03 \\x00\\x00\\x02X\\b\\x02\\x00\\x00\\x00\\x15\\x14\\x15'\\x00\\x00\\x0f\\xe0IDATx\\x9c\\xed\\xdd\\xe1Q\\x93i\\xbf\\xc0a\\xf7\\xcc\\xfb\\x1d\\xb6\\x02\\xb0\\x02c\\x05\\xc6\\n\\x84\\n\\b\\x1d`\\x05B\\x05\\x1b*\\x00*\\x10+ T\\xb0\\xd9\\n\\…",
+       "id": "chromium_screenshot_url.feature: POST /forms/chromium/screenshot/url (Unknown Form Fields)"
       },
       {
        "file": "features/chromium_screenshot_markdown.feature",
@@ -805,14 +804,6 @@
        "step": "Then the response status code should be 400",
        "error": "expected response status code to be: 400, but actual is: 200 \"\\x89PNG\\r\\n\\x1a\\n\\x00\\x00\\x00\\rIHDR\\x00\\x00\\x03 \\x00\\x00\\x02X\\b\\x02\\x00\\x00\\x00\\x15\\x14\\x15'\\x00\\x00\\x0f\\xe0IDATx\\x9c\\xed\\xdd\\xe1Q\\x93i\\xbf\\xc0a\\xf7\\xcc\\xfb\\x1d\\xb6\\x02\\xb0\\x02c\\x05\\xc6\\n\\x84\\n\\b\\x1d`\\x05B\\x05\\x1b*\\x00*\\x10+ T\\xb0\\xd9\\n\\…",
        "id": "chromium_screenshot_markdown.feature: POST /forms/chromium/screenshot/markdown (Unknown Form Fields)"
-      },
-      {
-       "file": "features/chromium_screenshot_url.feature",
-       "line": 111,
-       "name": "POST /forms/chromium/screenshot/url (Unknown Form Fields)",
-       "step": "Then the response status code should be 400",
-       "error": "expected response status code to be: 400, but actual is: 200 \"\\x89PNG\\r\\n\\x1a\\n\\x00\\x00\\x00\\rIHDR\\x00\\x00\\x03 \\x00\\x00\\x02X\\b\\x02\\x00\\x00\\x00\\x15\\x14\\x15'\\x00\\x00\\x0f\\xe0IDATx\\x9c\\xed\\xdd\\xe1Q\\x93i\\xbf\\xc0a\\xf7\\xcc\\xfb\\x1d\\xb6\\x02\\xb0\\x02c\\x05\\xc6\\n\\x84\\n\\b\\x1d`\\x05B\\x05\\x1b*\\x00*\\x10+ T\\xb0\\xd9\\n\\…",
-       "id": "chromium_screenshot_url.feature: POST /forms/chromium/screenshot/url (Unknown Form Fields)"
       },
       {
        "file": "features/chromium_convert_url.feature",
@@ -831,14 +822,6 @@
        "id": "chromium_convert_markdown.feature: POST /forms/chromium/convert/markdown (Unknown Form Fields)"
       },
       {
-       "file": "features/pdf_optimize.feature",
-       "line": 36,
-       "name": "POST /forms/pdf/optimize (Signed or Encrypted PDF)",
-       "step": "Then the response status code should be 200",
-       "error": "expected response status code to be: 200, but actual is: 400 \"Stage 'optimize' failed on 'bar.pdf': the PDF is encrypted, and optimizing would write it decrypted: on /forms/pdf/pipe, add a \\\"decrypt\\\" stage before \\\"optimize\\\" to remove the encryption, or an \\\"encrypt\\\" stage to keep one\"",
-       "id": "pdf_optimize.feature: POST /forms/pdf/optimize (Signed or Encrypted PDF)"
-      },
-      {
        "file": "features/root.feature",
        "line": 26,
        "name": "GET / (Headers)",
@@ -855,12 +838,12 @@
        "id": "root.feature: GET /nope (Not Found)"
       },
       {
-       "file": "features/chromium_convert_url.feature",
-       "line": 514,
-       "name": "POST /forms/chromium/convert/url (Canary WebSocket loads when no filter refuses it)",
-       "step": "Then the helper server should have received the following canary request(s):",
-       "error": "expected canary requests to /canary/websocket, but the helper server received:",
-       "id": "chromium_convert_url.feature: POST /forms/chromium/convert/url (Canary WebSocket loads when no filter refuses it)"
+       "file": "features/pdf_optimize.feature",
+       "line": 36,
+       "name": "POST /forms/pdf/optimize (Signed or Encrypted PDF)",
+       "step": "Then the response status code should be 200",
+       "error": "expected response status code to be: 200, but actual is: 400 \"Stage 'optimize' failed on 'bar.pdf': the PDF is encrypted, and optimizing would write it decrypted: on /forms/pdf/pipe, add a \\\"decrypt\\\" stage before \\\"optimize\\\" to remove the encryption, or an \\\"encrypt\\\" stage to keep one\"",
+       "id": "pdf_optimize.feature: POST /forms/pdf/optimize (Signed or Encrypted PDF)"
       },
       {
        "file": "features/chromium_convert_url.feature",
@@ -871,12 +854,12 @@
        "id": "chromium_convert_url.feature: POST /forms/chromium/convert/url (Canary resources load when no filter refuses them)"
       },
       {
-       "file": "features/pdf_pipe.feature",
-       "line": 321,
-       "name": "POST /forms/pdfengines/* (Gotenberg 8 Routes)",
-       "step": "Then the response status code should be 404",
-       "error": "expected response status code to be: 404, but actual is: 200 \"%PDF-1.7\\n%\\xe2\\xe3\\xcf\\xd3\\n1 0 obj\\n<</Type /Catalog /Pages 2 0 R>>\\nendobj\\n2 0 obj\\n<</Type /Pages /Count 1 /Kids [3 0 R]>>\\nendobj\\n3 0 obj\\n<</Type /Page /Parent 2 0 R /Group <</CS /DeviceRGB/I true/S /Transparency/Type /Group>> /M…",
-       "id": "pdf_pipe.feature: POST /forms/pdfengines/* (Gotenberg 8 Routes)"
+       "file": "features/chromium_convert_url.feature",
+       "line": 514,
+       "name": "POST /forms/chromium/convert/url (Canary WebSocket loads when no filter refuses it)",
+       "step": "Then the helper server should have received the following canary request(s):",
+       "error": "expected canary requests to /canary/websocket, but the helper server received:",
+       "id": "chromium_convert_url.feature: POST /forms/chromium/convert/url (Canary WebSocket loads when no filter refuses it)"
       },
       {
        "file": "features/version.feature",
@@ -885,6 +868,14 @@
        "step": "Then the response header \"Gotenberg-Trace\" should be \"version-headers\"",
        "error": "expected response header \"Gotenberg-Trace\" to be: \"version-headers\", but actual is: \"\"",
        "id": "version.feature: GET /version (Gotenberg Trace Header)"
+      },
+      {
+       "file": "features/pdf_pipe.feature",
+       "line": 321,
+       "name": "POST /forms/pdfengines/* (Gotenberg 8 Routes)",
+       "step": "Then the response status code should be 404",
+       "error": "expected response status code to be: 404, but actual is: 200 \"%PDF-1.7\\n%\\xe2\\xe3\\xcf\\xd3\\n1 0 obj\\n<</Type /Catalog /Pages 2 0 R>>\\nendobj\\n2 0 obj\\n<</Type /Pages /Count 1 /Kids [3 0 R]>>\\nendobj\\n3 0 obj\\n<</Type /Page /Parent 2 0 R /Group <</CS /DeviceRGB/I true/S /Transparency/Type /Group>> /M…",
+       "id": "pdf_pipe.feature: POST /forms/pdfengines/* (Gotenberg 8 Routes)"
       },
       {
        "file": "features/chromium_screenshot_html.feature",
@@ -899,10 +890,10 @@
      "retried": [],
      "notes": [],
      "seconds": {
-      "1/4": 23,
-      "2/4": 20,
-      "3/4": 25,
-      "4/4": 11
+      "1/4": 25,
+      "2/4": 32,
+      "3/4": 23,
+      "4/4": 10
      },
      "by_file": {
       "features/api_archives.feature": {
@@ -1079,18 +1070,6 @@
        },
        {
         "file": "features/chromium_convert_html.feature",
-        "line": 1117,
-        "name": "POST /forms/chromium/convert/html (Unknown Form Fields)",
-        "step": "Then the response status code should be 400",
-        "error": "expected response status code to be: 400, but actual is: 200 \"%PDF-1.7\\n%\\xe2\\xe3\\xcf\\xd3\\n1 0 obj\\n<< /Type /Catalog /Pages 2 0 R /Metadata 13 0 R /OutputIntents [<< /Type /OutputIntent /S /GTS_PDFA1 /OutputConditionIdentifier <735247422049454336313936362D322E31> /Info <735247422049454336313936362…",
-        "id": "chromium_convert_html.feature: POST /forms/chromium/convert/html (Unknown Form Fields)",
-        "known": {
-         "kind": "on purpose",
-         "reason": "When Marqius Kern answers both APIs, a request that carries a field Gotenberg 8 has is answered as Gotenberg 8 answers it, so that code written for Gotenberg 8 keeps working. The scenario sends such a field and expects Gotenberg 9's refusal. With KERN_API=9 (Gotenberg 9's API only) it passes."
-        }
-       },
-       {
-        "file": "features/chromium_convert_html.feature",
         "line": 615,
         "name": "POST /forms/chromium/convert/html (Canary style sheet in the header fails the print, never leaves)",
         "step": "Then the response status code should be 400",
@@ -1115,6 +1094,18 @@
        },
        {
         "file": "features/chromium_convert_html.feature",
+        "line": 1117,
+        "name": "POST /forms/chromium/convert/html (Unknown Form Fields)",
+        "step": "Then the response status code should be 400",
+        "error": "expected response status code to be: 400, but actual is: 200 \"%PDF-1.7\\n%\\xe2\\xe3\\xcf\\xd3\\n1 0 obj\\n<< /Type /Catalog /Pages 2 0 R /Metadata 13 0 R /OutputIntents [<< /Type /OutputIntent /S /GTS_PDFA1 /OutputConditionIdentifier <735247422049454336313936362D322E31> /Info <735247422049454336313936362…",
+        "id": "chromium_convert_html.feature: POST /forms/chromium/convert/html (Unknown Form Fields)",
+        "known": {
+         "kind": "on purpose",
+         "reason": "When Marqius Kern answers both APIs, a request that carries a field Gotenberg 8 has is answered as Gotenberg 8 answers it, so that code written for Gotenberg 8 keeps working. The scenario sends such a field and expects Gotenberg 9's refusal. With KERN_API=9 (Gotenberg 9's API only) it passes."
+        }
+       },
+       {
+        "file": "features/chromium_convert_html.feature",
         "line": 1170,
         "name": "POST /forms/chromium/convert/html (Bad Request)",
         "step": "Then the response body should match string:",
@@ -1123,6 +1114,30 @@
         "known": {
          "kind": "differs",
          "reason": "For a cookie that Chromium refuses, Marqius Kern's 400 puts Gotenberg 9's message inside a longer one of its own; the scenario expects Gotenberg 9's message alone."
+        }
+       },
+       {
+        "file": "features/chromium_convert_html.feature",
+        "line": 626,
+        "name": "POST /forms/chromium/convert/html (DevTools over a pipe, without a port)",
+        "step": "Then the Gotenberg container should log the following entries:",
+        "error": "expected log entry [\"--remote-debugging-pipe\"] not found in \"{\\\"level\\\":\\\"info\\\",\\\"ts\\\":1797139987.332,\\\"logger\\\":\\\"api\\\",\\\"msg\\\":\\\"marqius-kern 0.12.20 answers Gotenberg 8.40.0's and 9.10.3's APIs on http://[::]:3000/, reporting 9.10.3\\\"}\\n{\\\"level\\\":\\\"warn\\\",\\\"ts\\\":1797139987.332,\\\"logger\\\":\\\"api…",
+        "id": "chromium_convert_html.feature: POST /forms/chromium/convert/html (DevTools over a pipe, without a port)",
+        "known": {
+         "kind": "differs",
+         "reason": "The scenario looks for Chromium's start-up flags in the log. Marqius Kern does not run Chromium, so there are none."
+        }
+       },
+       {
+        "file": "features/chromium_convert_html.feature",
+        "line": 582,
+        "name": "POST /forms/chromium/convert/html (--chromium-debug-protocol logs the DevTools Protocol messages)",
+        "step": "Then the Gotenberg container should log the following entries:",
+        "error": "expected log entry [\"Page.printToPDF\" \"--chromium-debug-protocol (CHROMIUM_DEBUG_PROTOCOL) logs every DevTools\"] not found in \"{\\\"level\\\":\\\"info\\\",\\\"ts\\\":1797139987.436,\\\"logger\\\":\\\"api\\\",\\\"msg\\\":\\\"marqius-kern 0.12.20 answers Gotenberg 8.40.0's and 9.10.3's APIs on http://[::]:3000/, reporting 9.1…",
+        "id": "chromium_convert_html.feature: POST /forms/chromium/convert/html (--chromium-debug-protocol logs the DevTools Protocol messages)",
+        "known": {
+         "kind": "differs",
+         "reason": "The scenario looks for Chromium's DevTools messages in the log. Marqius Kern does not run Chromium, so there are none."
         }
        },
        {
@@ -1139,34 +1154,10 @@
        },
        {
         "file": "features/chromium_convert_html.feature",
-        "line": 626,
-        "name": "POST /forms/chromium/convert/html (DevTools over a pipe, without a port)",
-        "step": "Then the Gotenberg container should log the following entries:",
-        "error": "expected log entry [\"--remote-debugging-pipe\"] not found in \"[SYSTEM] api: server started on [::]:3000\\n{\\\"level\\\":\\\"info\\\",\\\"ts\\\":1796531107.569,\\\"logger\\\":\\\"api\\\",\\\"msg\\\":\\\"marqius-kern 0.12.20 answers Gotenberg 8.40.0's and 9.10.3's APIs on http://[::]:3000/, reporting 9.10.3\\\"}\\n{\\\"level\\\":\\\"wa…",
-        "id": "chromium_convert_html.feature: POST /forms/chromium/convert/html (DevTools over a pipe, without a port)",
-        "known": {
-         "kind": "differs",
-         "reason": "The scenario looks for Chromium's start-up flags in the log. Marqius Kern does not run Chromium, so there are none."
-        }
-       },
-       {
-        "file": "features/chromium_convert_html.feature",
-        "line": 582,
-        "name": "POST /forms/chromium/convert/html (--chromium-debug-protocol logs the DevTools Protocol messages)",
-        "step": "Then the Gotenberg container should log the following entries:",
-        "error": "expected log entry [\"Page.printToPDF\" \"--chromium-debug-protocol (CHROMIUM_DEBUG_PROTOCOL) logs every DevTools\"] not found in \"{\\\"level\\\":\\\"info\\\",\\\"ts\\\":1796531107.586,\\\"logger\\\":\\\"api\\\",\\\"msg\\\":\\\"marqius-kern 0.12.20 answers Gotenberg 8.40.0's and 9.10.3's APIs on http://[::]:3000/, reporting 9.1…",
-        "id": "chromium_convert_html.feature: POST /forms/chromium/convert/html (--chromium-debug-protocol logs the DevTools Protocol messages)",
-        "known": {
-         "kind": "differs",
-         "reason": "The scenario looks for Chromium's DevTools messages in the log. Marqius Kern does not run Chromium, so there are none."
-        }
-       },
-       {
-        "file": "features/chromium_convert_html.feature",
         "line": 697,
         "name": "POST /forms/chromium/convert/html (Fetch to a non-public address is filtered)",
         "step": "Then the Gotenberg container should log the following entries:",
-        "error": "expected log entry [\"\\\"url\\\":\\\"http://127.0.0.1:9999/ssrf-fetch\\\",\\\"rule\\\":\\\"private-ip\\\"\"] not found in \"[SYSTEM] api: server started on [::]:3000\\n{\\\"level\\\":\\\"info\\\",\\\"ts\\\":1796531107.738,\\\"logger\\\":\\\"api\\\",\\\"msg\\\":\\\"marqius-kern 0.12.20 answers Gotenberg 8.40.0's and 9.10.3's APIs on http://[::…",
+        "error": "expected log entry [\"\\\"url\\\":\\\"http://127.0.0.1:9999/ssrf-fetch\\\",\\\"rule\\\":\\\"private-ip\\\"\"] not found in \"[SYSTEM] api: server started on [::]:3000\\n{\\\"level\\\":\\\"info\\\",\\\"ts\\\":1797139987.618,\\\"logger\\\":\\\"api\\\",\\\"msg\\\":\\\"marqius-kern 0.12.20 answers Gotenberg 8.40.0's and 9.10.3's APIs on http://[::…",
         "id": "chromium_convert_html.feature: POST /forms/chromium/convert/html (Fetch to a non-public address is filtered)",
         "known": {
          "kind": "not yet",
@@ -1190,7 +1181,7 @@
         "line": 865,
         "name": "POST /forms/chromium/convert/html (EventSource to a non-public address is filtered)",
         "step": "Then the Gotenberg container should log the following entries:",
-        "error": "expected log entry [\"\\\"url\\\":\\\"http://127.0.0.1:9999/sse\\\",\\\"rule\\\":\\\"private-ip\\\"\"] not found in \"[SYSTEM] api: server started on [::]:3000\\n{\\\"level\\\":\\\"info\\\",\\\"ts\\\":1796531108.299,\\\"logger\\\":\\\"api\\\",\\\"msg\\\":\\\"marqius-kern 0.12.20 answers Gotenberg 8.40.0's and 9.10.3's APIs on http://[::]:3000/…",
+        "error": "expected log entry [\"\\\"url\\\":\\\"http://127.0.0.1:9999/sse\\\",\\\"rule\\\":\\\"private-ip\\\"\"] not found in \"{\\\"level\\\":\\\"info\\\",\\\"ts\\\":1797139988.325,\\\"logger\\\":\\\"api\\\",\\\"msg\\\":\\\"marqius-kern 0.12.20 answers Gotenberg 8.40.0's and 9.10.3's APIs on http://[::]:3000/, reporting 9.10.3\\\"}\\n{\\\"level\\\":\\\"warn\\\",…",
         "id": "chromium_convert_html.feature: POST /forms/chromium/convert/html (EventSource to a non-public address is filtered)",
         "known": {
          "kind": "not yet",
@@ -1202,7 +1193,7 @@
         "line": 949,
         "name": "POST /forms/chromium/convert/html (Allow-List Governs Sub-resources Only)",
         "step": "Then the Gotenberg container should log the following entries:",
-        "error": "expected log entry [\"\\\"msg\\\":\\\"outbound request blocked by the Chromium filters\\\",\\\"log_type\\\":\\\"application\\\",\\\"correlation_id\\\":\\\"allow-list-page\\\"\" \"/image.png\\\",\\\"rule\\\":\\\"allow-list\\\"\"] not found in \"[SYSTEM] api: server started on [::]:3000\\n{\\\"level\\\":\\\"info\\\",\\\"ts\\\":1796531109.483,\\\"logger\\…",
+        "error": "expected log entry [\"\\\"msg\\\":\\\"outbound request blocked by the Chromium filters\\\",\\\"log_type\\\":\\\"application\\\",\\\"correlation_id\\\":\\\"allow-list-page\\\"\" \"/image.png\\\",\\\"rule\\\":\\\"allow-list\\\"\"] not found in \"[SYSTEM] api: server started on [::]:3000\\n{\\\"level\\\":\\\"info\\\",\\\"ts\\\":1797139989.319,\\\"logger\\…",
         "id": "chromium_convert_html.feature: POST /forms/chromium/convert/html (Allow-List Governs Sub-resources Only)",
         "known": {
          "kind": "differs",
@@ -1214,7 +1205,7 @@
         "line": 962,
         "name": "POST /forms/chromium/convert/html (File Deny-List Governs Sub-resources Only)",
         "step": "Then the Gotenberg container should log the following entries:",
-        "error": "expected log entry [\"\\\"msg\\\":\\\"outbound request blocked by the Chromium filters\\\",\\\"log_type\\\":\\\"application\\\",\\\"correlation_id\\\":\\\"deny-list-page\\\"\" \"/image.png\\\",\\\"rule\\\":\\\"deny-list\\\"\"] not found in \"[SYSTEM] api: server started on [::]:3000\\n{\\\"level\\\":\\\"info\\\",\\\"ts\\\":1796531109.496,\\\"logger\\\":…",
+        "error": "expected log entry [\"\\\"msg\\\":\\\"outbound request blocked by the Chromium filters\\\",\\\"log_type\\\":\\\"application\\\",\\\"correlation_id\\\":\\\"deny-list-page\\\"\" \"/image.png\\\",\\\"rule\\\":\\\"deny-list\\\"\"] not found in \"{\\\"level\\\":\\\"info\\\",\\\"ts\\\":1797139989.417,\\\"logger\\\":\\\"api\\\",\\\"msg\\\":\\\"marqius-kern 0.12.20 answ…",
         "id": "chromium_convert_html.feature: POST /forms/chromium/convert/html (File Deny-List Governs Sub-resources Only)",
         "known": {
          "kind": "differs",
@@ -1222,15 +1213,15 @@
         }
        },
        {
-        "file": "features/health.feature",
-        "line": 50,
-        "name": "POST /health (Method Not Allowed)",
-        "step": "Then the response header \"Gotenberg-Trace\" should be \"post_health\"",
-        "error": "expected response header \"Gotenberg-Trace\" to be: \"post_health\", but actual is: \"\"",
-        "id": "health.feature: POST /health (Method Not Allowed)",
+        "file": "features/debug.feature",
+        "line": 9,
+        "name": "GET /debug (Enabled)",
+        "step": "Then the response body should match JSON:",
+        "error": "expected matching JSON: key \"modules_additional_data\": missing expected key \"pdf\"",
+        "id": "debug.feature: GET /debug (Enabled)",
         "known": {
-         "kind": "differs",
-         "reason": "Marqius Kern refuses a POST to /health (405) as Gotenberg does, but does not send back the request's Gotenberg-Trace header with that answer."
+         "kind": "not yet",
+         "reason": "The /debug route, as this release of Gotenberg answers it, is not in this version of Marqius Kern."
         }
        },
        {
@@ -1258,15 +1249,15 @@
         }
        },
        {
-        "file": "features/debug.feature",
-        "line": 9,
-        "name": "GET /debug (Enabled)",
-        "step": "Then the response body should match JSON:",
-        "error": "expected matching JSON: key \"modules\": expected array length to be: 6, but actual is: 12",
-        "id": "debug.feature: GET /debug (Enabled)",
+        "file": "features/health.feature",
+        "line": 50,
+        "name": "POST /health (Method Not Allowed)",
+        "step": "Then the response header \"Gotenberg-Trace\" should be \"post_health\"",
+        "error": "expected response header \"Gotenberg-Trace\" to be: \"post_health\", but actual is: \"\"",
+        "id": "health.feature: POST /health (Method Not Allowed)",
         "known": {
-         "kind": "not yet",
-         "reason": "The /debug route, as this release of Gotenberg answers it, is not in this version of Marqius Kern."
+         "kind": "differs",
+         "reason": "Marqius Kern refuses a POST to /health (405) as Gotenberg does, but does not send back the request's Gotenberg-Trace header with that answer."
         }
        },
        {
@@ -1283,18 +1274,6 @@
        },
        {
         "file": "features/libreoffice_convert.feature",
-        "line": 365,
-        "name": "POST /forms/libreoffice/convert (Unknown Form Fields)",
-        "step": "Then the response body should match string:",
-        "error": "expected \"response\" body to be: \"Invalid form data: form field 'imageQuality' is unknown to this route; Gotenberg 9 lowers image quality at export: use 'nativeQuality' or 'nativeReduceImageResolution'; {\\\"op\\\":\\\"optimize\\\"} is lossless\\nform field 'landscpae' is unknown to this route\\nform field 'm…",
-        "id": "libreoffice_convert.feature: POST /forms/libreoffice/convert (Unknown Form Fields)",
-        "known": {
-         "kind": "on purpose",
-         "reason": "When Marqius Kern answers both APIs, a request that carries a field Gotenberg 8 has is answered as Gotenberg 8 answers it, so that code written for Gotenberg 8 keeps working. The scenario sends such a field and expects Gotenberg 9's refusal. With KERN_API=9 (Gotenberg 9's API only) it passes."
-        }
-       },
-       {
-        "file": "features/libreoffice_convert.feature",
         "line": 311,
         "name": "POST /forms/libreoffice/convert (Locale)",
         "step": "Then the response status code should be 200",
@@ -1303,6 +1282,18 @@
         "known": {
          "kind": "not yet",
          "reason": "locale is not applied to Office documents by this version of Marqius Kern, which answers 501."
+        }
+       },
+       {
+        "file": "features/libreoffice_convert.feature",
+        "line": 365,
+        "name": "POST /forms/libreoffice/convert (Unknown Form Fields)",
+        "step": "Then the response body should match string:",
+        "error": "expected \"response\" body to be: \"Invalid form data: form field 'imageQuality' is unknown to this route; Gotenberg 9 lowers image quality at export: use 'nativeQuality' or 'nativeReduceImageResolution'; {\\\"op\\\":\\\"optimize\\\"} is lossless\\nform field 'landscpae' is unknown to this route\\nform field 'm…",
+        "id": "libreoffice_convert.feature: POST /forms/libreoffice/convert (Unknown Form Fields)",
+        "known": {
+         "kind": "on purpose",
+         "reason": "When Marqius Kern answers both APIs, a request that carries a field Gotenberg 8 has is answered as Gotenberg 8 answers it, so that code written for Gotenberg 8 keeps working. The scenario sends such a field and expects Gotenberg 9's refusal. With KERN_API=9 (Gotenberg 9's API only) it passes."
         }
        },
        {
@@ -1331,6 +1322,18 @@
        },
        {
         "file": "features/libreoffice_convert.feature",
+        "line": 1320,
+        "name": "POST /forms/libreoffice/convert (Refused Linked Style Sheet Is Logged)",
+        "step": "Then the response status code should be 200",
+        "error": "expected response status code to be: 200, but actual is: 400 \"Invalid form data: the file extension '.html' of libreoffice-linked-stylesheet.html is not converted by marqius-kern yet (Word, Excel, CSV, PowerPoint, OpenDocument, RTF, plain-text and PDF files are)\"",
+        "id": "libreoffice_convert.feature: POST /forms/libreoffice/convert (Refused Linked Style Sheet Is Logged)",
+        "known": {
+         "kind": "not yet",
+         "reason": "The scenario sends an HTML file to the LibreOffice route; this version of Marqius Kern converts HTML on the Chromium routes only."
+        }
+       },
+       {
+        "file": "features/libreoffice_convert.feature",
         "line": 947,
         "name": "POST /forms/libreoffice/convert (Native Watermark - Text)",
         "step": "Then the \"foo.pdf\" PDF should have the following content at page 1:",
@@ -1351,6 +1354,30 @@
         "known": {
          "kind": "differs",
          "reason": "The scenario reads the page's text and expects the watermark's words in it; in Marqius Kern's PDF the watermark is not read back as page text."
+        }
+       },
+       {
+        "file": "features/libreoffice_convert.feature",
+        "line": 1360,
+        "name": "POST /forms/libreoffice/convert (Canary in the deny-list never leaves)",
+        "step": "Then the response status code should be 200",
+        "error": "expected response status code to be: 200, but actual is: 400 \"Invalid form data: the file extension '.html' of index.html is not converted by marqius-kern yet (Word, Excel, CSV, PowerPoint, OpenDocument, RTF, plain-text and PDF files are)\"",
+        "id": "libreoffice_convert.feature: POST /forms/libreoffice/convert (Canary in the deny-list never leaves)",
+        "known": {
+         "kind": "not yet",
+         "reason": "The scenario sends an HTML file to the LibreOffice route; this version of Marqius Kern converts HTML on the Chromium routes only."
+        }
+       },
+       {
+        "file": "features/libreoffice_convert.feature",
+        "line": 1382,
+        "name": "POST /forms/libreoffice/convert (Canary redirect into the deny-list never leaves)",
+        "step": "Then the response status code should be 200",
+        "error": "expected response status code to be: 200, but actual is: 400 \"Invalid form data: the file extension '.html' of index.html is not converted by marqius-kern yet (Word, Excel, CSV, PowerPoint, OpenDocument, RTF, plain-text and PDF files are)\"",
+        "id": "libreoffice_convert.feature: POST /forms/libreoffice/convert (Canary redirect into the deny-list never leaves)",
+        "known": {
+         "kind": "not yet",
+         "reason": "The scenario sends an HTML file to the LibreOffice route; this version of Marqius Kern converts HTML on the Chromium routes only."
         }
        },
        {
@@ -1379,14 +1406,14 @@
        },
        {
         "file": "features/libreoffice_convert.feature",
-        "line": 1320,
-        "name": "POST /forms/libreoffice/convert (Refused Linked Style Sheet Is Logged)",
-        "step": "Then the response status code should be 200",
-        "error": "expected response status code to be: 200, but actual is: 400 \"Invalid form data: the file extension '.html' of libreoffice-linked-stylesheet.html is not converted by marqius-kern yet (Word, Excel, CSV, PowerPoint, OpenDocument, RTF, plain-text and PDF files are)\"",
-        "id": "libreoffice_convert.feature: POST /forms/libreoffice/convert (Refused Linked Style Sheet Is Logged)",
+        "line": 1459,
+        "name": "POST /forms/libreoffice/convert (Memory Limit)",
+        "step": "Then the response status code should be 422",
+        "error": "expected response status code to be: 422, but actual is: 200 \"%PDF-1.7\\n%\\xe2\\xe3\\xcf\\xd3\\n1 0 obj\\n<< /Type /Catalog /Pages 2 0 R /Metadata 13 0 R /Lang <656E> >>\\nendobj\\n2 0 obj\\n<< /Type /Pages /Count 1 /Kids [4 0 R] >>\\nendobj\\n3 0 obj\\n<< /Font << /F1 6 0 R >> >>\\nendobj\\n4 0 obj\\n<< /Type /P…",
+        "id": "libreoffice_convert.feature: POST /forms/libreoffice/convert (Memory Limit)",
         "known": {
-         "kind": "not yet",
-         "reason": "The scenario sends an HTML file to the LibreOffice route; this version of Marqius Kern converts HTML on the Chromium routes only."
+         "kind": "differs",
+         "reason": "The scenario sets a memory limit and expects the conversion to be refused once it is crossed. Marqius Kern runs neither Chromium nor LibreOffice, so there is no such process to limit, and it converts the document."
         }
        },
        {
@@ -1396,30 +1423,6 @@
         "step": "Then the response status code should be 200",
         "error": "expected response status code to be: 200, but actual is: 400 \"Invalid form data: the file extension '.html' of index.html is not converted by marqius-kern yet (Word, Excel, CSV, PowerPoint, OpenDocument, RTF, plain-text and PDF files are)\"",
         "id": "libreoffice_convert.feature: POST /forms/libreoffice/convert (HTTPS canary tunnel opens when no filter refuses it)",
-        "known": {
-         "kind": "not yet",
-         "reason": "The scenario sends an HTML file to the LibreOffice route; this version of Marqius Kern converts HTML on the Chromium routes only."
-        }
-       },
-       {
-        "file": "features/libreoffice_convert.feature",
-        "line": 1360,
-        "name": "POST /forms/libreoffice/convert (Canary in the deny-list never leaves)",
-        "step": "Then the response status code should be 200",
-        "error": "expected response status code to be: 200, but actual is: 400 \"Invalid form data: the file extension '.html' of index.html is not converted by marqius-kern yet (Word, Excel, CSV, PowerPoint, OpenDocument, RTF, plain-text and PDF files are)\"",
-        "id": "libreoffice_convert.feature: POST /forms/libreoffice/convert (Canary in the deny-list never leaves)",
-        "known": {
-         "kind": "not yet",
-         "reason": "The scenario sends an HTML file to the LibreOffice route; this version of Marqius Kern converts HTML on the Chromium routes only."
-        }
-       },
-       {
-        "file": "features/libreoffice_convert.feature",
-        "line": 1382,
-        "name": "POST /forms/libreoffice/convert (Canary redirect into the deny-list never leaves)",
-        "step": "Then the response status code should be 200",
-        "error": "expected response status code to be: 200, but actual is: 400 \"Invalid form data: the file extension '.html' of index.html is not converted by marqius-kern yet (Word, Excel, CSV, PowerPoint, OpenDocument, RTF, plain-text and PDF files are)\"",
-        "id": "libreoffice_convert.feature: POST /forms/libreoffice/convert (Canary redirect into the deny-list never leaves)",
         "known": {
          "kind": "not yet",
          "reason": "The scenario sends an HTML file to the LibreOffice route; this version of Marqius Kern converts HTML on the Chromium routes only."
@@ -1450,15 +1453,15 @@
         }
        },
        {
-        "file": "features/libreoffice_convert.feature",
-        "line": 1459,
-        "name": "POST /forms/libreoffice/convert (Memory Limit)",
-        "step": "Then the response status code should be 422",
-        "error": "expected response status code to be: 422, but actual is: 200 \"%PDF-1.7\\n%\\xe2\\xe3\\xcf\\xd3\\n1 0 obj\\n<< /Type /Catalog /Pages 2 0 R /Metadata 13 0 R /Lang <656E> >>\\nendobj\\n2 0 obj\\n<< /Type /Pages /Count 1 /Kids [4 0 R] >>\\nendobj\\n3 0 obj\\n<< /Font << /F1 6 0 R >> >>\\nendobj\\n4 0 obj\\n<< /Type /P…",
-        "id": "libreoffice_convert.feature: POST /forms/libreoffice/convert (Memory Limit)",
+        "file": "features/chromium_screenshot_url.feature",
+        "line": 111,
+        "name": "POST /forms/chromium/screenshot/url (Unknown Form Fields)",
+        "step": "Then the response status code should be 400",
+        "error": "expected response status code to be: 400, but actual is: 200 \"\\x89PNG\\r\\n\\x1a\\n\\x00\\x00\\x00\\rIHDR\\x00\\x00\\x03 \\x00\\x00\\x02X\\b\\x02\\x00\\x00\\x00\\x15\\x14\\x15'\\x00\\x00\\x0f\\xe0IDATx\\x9c\\xed\\xdd\\xe1Q\\x93i\\xbf\\xc0a\\xf7\\xcc\\xfb\\x1d\\xb6\\x02\\xb0\\x02c\\x05\\xc6\\n\\x84\\n\\b\\x1d`\\x05B\\x05\\x1b*\\x00*\\x10+ T\\xb0\\xd9\\n\\…",
+        "id": "chromium_screenshot_url.feature: POST /forms/chromium/screenshot/url (Unknown Form Fields)",
         "known": {
-         "kind": "differs",
-         "reason": "The scenario sets a memory limit and expects the conversion to be refused once it is crossed. Marqius Kern runs neither Chromium nor LibreOffice, so there is no such process to limit, and it converts the document."
+         "kind": "on purpose",
+         "reason": "When Marqius Kern answers both APIs, a request that carries a field Gotenberg 8 has is answered as Gotenberg 8 answers it, so that code written for Gotenberg 8 keeps working. The scenario sends such a field and expects Gotenberg 9's refusal. With KERN_API=9 (Gotenberg 9's API only) it passes."
         }
        },
        {
@@ -1468,18 +1471,6 @@
         "step": "Then the response status code should be 400",
         "error": "expected response status code to be: 400, but actual is: 200 \"\\x89PNG\\r\\n\\x1a\\n\\x00\\x00\\x00\\rIHDR\\x00\\x00\\x03 \\x00\\x00\\x02X\\b\\x02\\x00\\x00\\x00\\x15\\x14\\x15'\\x00\\x00\\x0f\\xe0IDATx\\x9c\\xed\\xdd\\xe1Q\\x93i\\xbf\\xc0a\\xf7\\xcc\\xfb\\x1d\\xb6\\x02\\xb0\\x02c\\x05\\xc6\\n\\x84\\n\\b\\x1d`\\x05B\\x05\\x1b*\\x00*\\x10+ T\\xb0\\xd9\\n\\…",
         "id": "chromium_screenshot_markdown.feature: POST /forms/chromium/screenshot/markdown (Unknown Form Fields)",
-        "known": {
-         "kind": "on purpose",
-         "reason": "When Marqius Kern answers both APIs, a request that carries a field Gotenberg 8 has is answered as Gotenberg 8 answers it, so that code written for Gotenberg 8 keeps working. The scenario sends such a field and expects Gotenberg 9's refusal. With KERN_API=9 (Gotenberg 9's API only) it passes."
-        }
-       },
-       {
-        "file": "features/chromium_screenshot_url.feature",
-        "line": 111,
-        "name": "POST /forms/chromium/screenshot/url (Unknown Form Fields)",
-        "step": "Then the response status code should be 400",
-        "error": "expected response status code to be: 400, but actual is: 200 \"\\x89PNG\\r\\n\\x1a\\n\\x00\\x00\\x00\\rIHDR\\x00\\x00\\x03 \\x00\\x00\\x02X\\b\\x02\\x00\\x00\\x00\\x15\\x14\\x15'\\x00\\x00\\x0f\\xe0IDATx\\x9c\\xed\\xdd\\xe1Q\\x93i\\xbf\\xc0a\\xf7\\xcc\\xfb\\x1d\\xb6\\x02\\xb0\\x02c\\x05\\xc6\\n\\x84\\n\\b\\x1d`\\x05B\\x05\\x1b*\\x00*\\x10+ T\\xb0\\xd9\\n\\…",
-        "id": "chromium_screenshot_url.feature: POST /forms/chromium/screenshot/url (Unknown Form Fields)",
         "known": {
          "kind": "on purpose",
          "reason": "When Marqius Kern answers both APIs, a request that carries a field Gotenberg 8 has is answered as Gotenberg 8 answers it, so that code written for Gotenberg 8 keeps working. The scenario sends such a field and expects Gotenberg 9's refusal. With KERN_API=9 (Gotenberg 9's API only) it passes."
@@ -1510,18 +1501,6 @@
         }
        },
        {
-        "file": "features/pdf_optimize.feature",
-        "line": 36,
-        "name": "POST /forms/pdf/optimize (Signed or Encrypted PDF)",
-        "step": "Then the response status code should be 200",
-        "error": "expected response status code to be: 200, but actual is: 400 \"Stage 'optimize' failed on 'bar.pdf': the PDF is encrypted, and optimizing would write it decrypted: on /forms/pdf/pipe, add a \\\"decrypt\\\" stage before \\\"optimize\\\" to remove the encryption, or an \\\"encrypt\\\" stage to keep one\"",
-        "id": "pdf_optimize.feature: POST /forms/pdf/optimize (Signed or Encrypted PDF)",
-        "known": {
-         "kind": "differs",
-         "reason": "The scenario optimizes an encrypted PDF and expects it back optimized. Marqius Kern refuses it (400), because optimizing would write the file without its encryption, and says to add a decrypt stage before the optimize, or an encrypt stage to keep one."
-        }
-       },
-       {
         "file": "features/root.feature",
         "line": 26,
         "name": "GET / (Headers)",
@@ -1546,15 +1525,15 @@
         }
        },
        {
-        "file": "features/chromium_convert_url.feature",
-        "line": 514,
-        "name": "POST /forms/chromium/convert/url (Canary WebSocket loads when no filter refuses it)",
-        "step": "Then the helper server should have received the following canary request(s):",
-        "error": "expected canary requests to /canary/websocket, but the helper server received:",
-        "id": "chromium_convert_url.feature: POST /forms/chromium/convert/url (Canary WebSocket loads when no filter refuses it)",
+        "file": "features/pdf_optimize.feature",
+        "line": 36,
+        "name": "POST /forms/pdf/optimize (Signed or Encrypted PDF)",
+        "step": "Then the response status code should be 200",
+        "error": "expected response status code to be: 200, but actual is: 400 \"Stage 'optimize' failed on 'bar.pdf': the PDF is encrypted, and optimizing would write it decrypted: on /forms/pdf/pipe, add a \\\"decrypt\\\" stage before \\\"optimize\\\" to remove the encryption, or an \\\"encrypt\\\" stage to keep one\"",
+        "id": "pdf_optimize.feature: POST /forms/pdf/optimize (Signed or Encrypted PDF)",
         "known": {
-         "kind": "not yet",
-         "reason": "The scenario watches the requests a page's own scripts make (fetch, XMLHttpRequest, beacons, EventSource, WebSockets, Web Workers) and the lines Gotenberg's filters log for them. This version of Marqius Kern does not make all of these requests, so a request or a log line the scenario expects is missing."
+         "kind": "differs",
+         "reason": "The scenario optimizes an encrypted PDF and expects it back optimized. Marqius Kern refuses it (400), because optimizing would write the file without its encryption, and says to add a decrypt stage before the optimize, or an encrypt stage to keep one."
         }
        },
        {
@@ -1570,15 +1549,15 @@
         }
        },
        {
-        "file": "features/pdf_pipe.feature",
-        "line": 321,
-        "name": "POST /forms/pdfengines/* (Gotenberg 8 Routes)",
-        "step": "Then the response status code should be 404",
-        "error": "expected response status code to be: 404, but actual is: 200 \"%PDF-1.7\\n%\\xe2\\xe3\\xcf\\xd3\\n1 0 obj\\n<</Type /Catalog /Pages 2 0 R>>\\nendobj\\n2 0 obj\\n<</Type /Pages /Count 1 /Kids [3 0 R]>>\\nendobj\\n3 0 obj\\n<</Type /Page /Parent 2 0 R /Group <</CS /DeviceRGB/I true/S /Transparency/Type /Group>> /M…",
-        "id": "pdf_pipe.feature: POST /forms/pdfengines/* (Gotenberg 8 Routes)",
+        "file": "features/chromium_convert_url.feature",
+        "line": 514,
+        "name": "POST /forms/chromium/convert/url (Canary WebSocket loads when no filter refuses it)",
+        "step": "Then the helper server should have received the following canary request(s):",
+        "error": "expected canary requests to /canary/websocket, but the helper server received:",
+        "id": "chromium_convert_url.feature: POST /forms/chromium/convert/url (Canary WebSocket loads when no filter refuses it)",
         "known": {
-         "kind": "on purpose",
-         "reason": "When Marqius Kern answers both APIs, Gotenberg 8's /forms/pdfengines/ routes keep working. The scenario expects them to be gone, as they are in Gotenberg 9. With KERN_API=9 it passes."
+         "kind": "not yet",
+         "reason": "The scenario watches the requests a page's own scripts make (fetch, XMLHttpRequest, beacons, EventSource, WebSockets, Web Workers) and the lines Gotenberg's filters log for them. This version of Marqius Kern does not make all of these requests, so a request or a log line the scenario expects is missing."
         }
        },
        {
@@ -1591,6 +1570,18 @@
         "known": {
          "kind": "differs",
          "reason": "Marqius Kern does not send back the request's Gotenberg-Trace header on GET /version."
+        }
+       },
+       {
+        "file": "features/pdf_pipe.feature",
+        "line": 321,
+        "name": "POST /forms/pdfengines/* (Gotenberg 8 Routes)",
+        "step": "Then the response status code should be 404",
+        "error": "expected response status code to be: 404, but actual is: 200 \"%PDF-1.7\\n%\\xe2\\xe3\\xcf\\xd3\\n1 0 obj\\n<</Type /Catalog /Pages 2 0 R>>\\nendobj\\n2 0 obj\\n<</Type /Pages /Count 1 /Kids [3 0 R]>>\\nendobj\\n3 0 obj\\n<</Type /Page /Parent 2 0 R /Group <</CS /DeviceRGB/I true/S /Transparency/Type /Group>> /M…",
+        "id": "pdf_pipe.feature: POST /forms/pdfengines/* (Gotenberg 8 Routes)",
+        "known": {
+         "kind": "on purpose",
+         "reason": "When Marqius Kern answers both APIs, Gotenberg 8's /forms/pdfengines/ routes keep working. The scenario expects them to be gone, as they are in Gotenberg 9. With KERN_API=9 it passes."
         }
        },
        {
@@ -1661,19 +1652,19 @@
       },
       {
        "file": "features/chromium_convert_html.feature",
-       "line": 626,
-       "name": "POST /forms/chromium/convert/html (DevTools over a pipe, without a port)",
-       "step": "Then the Gotenberg container should log the following entries:",
-       "error": "expected log entry [\"--remote-debugging-pipe\"] not found in \"[SYSTEM] api: server started on [::]:3000\\n{\\\"level\\\":\\\"info\\\",\\\"ts\\\":1796531215.587,\\\"logger\\\":\\\"api\\\",\\\"msg\\\":\\\"marqius-kern 0.12.20 answers Gotenberg 9.10.3's API on http://[::]:3000/, reporting 9.10.3\\\"}\\n{\\\"level\\\":\\\"warn\\\",\\\"ts\\\":17…",
-       "id": "chromium_convert_html.feature: POST /forms/chromium/convert/html (DevTools over a pipe, without a port)"
-      },
-      {
-       "file": "features/chromium_convert_html.feature",
        "line": 582,
        "name": "POST /forms/chromium/convert/html (--chromium-debug-protocol logs the DevTools Protocol messages)",
        "step": "Then the Gotenberg container should log the following entries:",
-       "error": "expected log entry [\"Page.printToPDF\" \"--chromium-debug-protocol (CHROMIUM_DEBUG_PROTOCOL) logs every DevTools\"] not found in \"[SYSTEM] api: server started on [::]:3000\\n{\\\"level\\\":\\\"info\\\",\\\"ts\\\":1796531215.875,\\\"logger\\\":\\\"api\\\",\\\"msg\\\":\\\"marqius-kern 0.12.20 answers Gotenberg 9.10.3's API on htt…",
+       "error": "expected log entry [\"Page.printToPDF\" \"--chromium-debug-protocol (CHROMIUM_DEBUG_PROTOCOL) logs every DevTools\"] not found in \"[SYSTEM] api: server started on [::]:3000\\n{\\\"level\\\":\\\"info\\\",\\\"ts\\\":1797140087.855,\\\"logger\\\":\\\"api\\\",\\\"msg\\\":\\\"marqius-kern 0.12.20 answers Gotenberg 9.10.3's API on htt…",
        "id": "chromium_convert_html.feature: POST /forms/chromium/convert/html (--chromium-debug-protocol logs the DevTools Protocol messages)"
+      },
+      {
+       "file": "features/chromium_convert_html.feature",
+       "line": 626,
+       "name": "POST /forms/chromium/convert/html (DevTools over a pipe, without a port)",
+       "step": "Then the Gotenberg container should log the following entries:",
+       "error": "expected log entry [\"--remote-debugging-pipe\"] not found in \"[SYSTEM] api: server started on [::]:3000\\n{\\\"level\\\":\\\"info\\\",\\\"ts\\\":1797140088.151,\\\"logger\\\":\\\"api\\\",\\\"msg\\\":\\\"marqius-kern 0.12.20 answers Gotenberg 9.10.3's API on http://[::]:3000/, reporting 9.10.3\\\"}\\n{\\\"level\\\":\\\"warn\\\",\\\"ts\\\":17…",
+       "id": "chromium_convert_html.feature: POST /forms/chromium/convert/html (DevTools over a pipe, without a port)"
       },
       {
        "file": "features/chromium_convert_html.feature",
@@ -1688,7 +1679,7 @@
        "line": 697,
        "name": "POST /forms/chromium/convert/html (Fetch to a non-public address is filtered)",
        "step": "Then the Gotenberg container should log the following entries:",
-       "error": "expected log entry [\"\\\"url\\\":\\\"http://127.0.0.1:9999/ssrf-fetch\\\",\\\"rule\\\":\\\"private-ip\\\"\"] not found in \"{\\\"level\\\":\\\"info\\\",\\\"ts\\\":1796531215.955,\\\"logger\\\":\\\"api\\\",\\\"msg\\\":\\\"marqius-kern 0.12.20 answers Gotenberg 9.10.3's API on http://[::]:3000/, reporting 9.10.3\\\"}\\n[SYSTEM] api: server starte…",
+       "error": "expected log entry [\"\\\"url\\\":\\\"http://127.0.0.1:9999/ssrf-fetch\\\",\\\"rule\\\":\\\"private-ip\\\"\"] not found in \"{\\\"level\\\":\\\"info\\\",\\\"ts\\\":1797140088.224,\\\"logger\\\":\\\"api\\\",\\\"msg\\\":\\\"marqius-kern 0.12.20 answers Gotenberg 9.10.3's API on http://[::]:3000/, reporting 9.10.3\\\"}\\n[SYSTEM] api: server starte…",
        "id": "chromium_convert_html.feature: POST /forms/chromium/convert/html (Fetch to a non-public address is filtered)"
       },
       {
@@ -1704,24 +1695,32 @@
        "line": 865,
        "name": "POST /forms/chromium/convert/html (EventSource to a non-public address is filtered)",
        "step": "Then the Gotenberg container should log the following entries:",
-       "error": "expected log entry [\"\\\"url\\\":\\\"http://127.0.0.1:9999/sse\\\",\\\"rule\\\":\\\"private-ip\\\"\"] not found in \"{\\\"level\\\":\\\"info\\\",\\\"ts\\\":1796531216.724,\\\"logger\\\":\\\"api\\\",\\\"msg\\\":\\\"marqius-kern 0.12.20 answers Gotenberg 9.10.3's API on http://[::]:3000/, reporting 9.10.3\\\"}\\n{\\\"level\\\":\\\"warn\\\",\\\"ts\\\":1796531…",
+       "error": "expected log entry [\"\\\"url\\\":\\\"http://127.0.0.1:9999/sse\\\",\\\"rule\\\":\\\"private-ip\\\"\"] not found in \"[SYSTEM] api: server started on [::]:3000\\n{\\\"level\\\":\\\"info\\\",\\\"ts\\\":1797140089.108,\\\"logger\\\":\\\"api\\\",\\\"msg\\\":\\\"marqius-kern 0.12.20 answers Gotenberg 9.10.3's API on http://[::]:3000/, reporting 9.…",
        "id": "chromium_convert_html.feature: POST /forms/chromium/convert/html (EventSource to a non-public address is filtered)"
-      },
-      {
-       "file": "features/chromium_convert_html.feature",
-       "line": 949,
-       "name": "POST /forms/chromium/convert/html (Allow-List Governs Sub-resources Only)",
-       "step": "Then the Gotenberg container should log the following entries:",
-       "error": "expected log entry [\"\\\"msg\\\":\\\"outbound request blocked by the Chromium filters\\\",\\\"log_type\\\":\\\"application\\\",\\\"correlation_id\\\":\\\"allow-list-page\\\"\" \"/image.png\\\",\\\"rule\\\":\\\"allow-list\\\"\"] not found in \"[SYSTEM] api: server started on [::]:3000\\n{\\\"level\\\":\\\"info\\\",\\\"ts\\\":1796531217.495,\\\"logger\\…",
-       "id": "chromium_convert_html.feature: POST /forms/chromium/convert/html (Allow-List Governs Sub-resources Only)"
       },
       {
        "file": "features/chromium_convert_html.feature",
        "line": 962,
        "name": "POST /forms/chromium/convert/html (File Deny-List Governs Sub-resources Only)",
        "step": "Then the Gotenberg container should log the following entries:",
-       "error": "expected log entry [\"\\\"msg\\\":\\\"outbound request blocked by the Chromium filters\\\",\\\"log_type\\\":\\\"application\\\",\\\"correlation_id\\\":\\\"deny-list-page\\\"\" \"/image.png\\\",\\\"rule\\\":\\\"deny-list\\\"\"] not found in \"[SYSTEM] api: server started on [::]:3000\\n{\\\"level\\\":\\\"info\\\",\\\"ts\\\":1796531217.786,\\\"logger\\\":…",
+       "error": "expected log entry [\"\\\"msg\\\":\\\"outbound request blocked by the Chromium filters\\\",\\\"log_type\\\":\\\"application\\\",\\\"correlation_id\\\":\\\"deny-list-page\\\"\" \"/image.png\\\",\\\"rule\\\":\\\"deny-list\\\"\"] not found in \"[SYSTEM] api: server started on [::]:3000\\n{\\\"level\\\":\\\"info\\\",\\\"ts\\\":1797140089.817,\\\"logger\\\":…",
        "id": "chromium_convert_html.feature: POST /forms/chromium/convert/html (File Deny-List Governs Sub-resources Only)"
+      },
+      {
+       "file": "features/chromium_convert_html.feature",
+       "line": 949,
+       "name": "POST /forms/chromium/convert/html (Allow-List Governs Sub-resources Only)",
+       "step": "Then the Gotenberg container should log the following entries:",
+       "error": "expected log entry [\"\\\"msg\\\":\\\"outbound request blocked by the Chromium filters\\\",\\\"log_type\\\":\\\"application\\\",\\\"correlation_id\\\":\\\"allow-list-page\\\"\" \"/image.png\\\",\\\"rule\\\":\\\"allow-list\\\"\"] not found in \"[SYSTEM] api: server started on [::]:3000\\n{\\\"level\\\":\\\"info\\\",\\\"ts\\\":1797140090.129,\\\"logger\\…",
+       "id": "chromium_convert_html.feature: POST /forms/chromium/convert/html (Allow-List Governs Sub-resources Only)"
+      },
+      {
+       "file": "features/debug.feature",
+       "line": 118,
+       "name": "GET /debug (Environment based timezone)",
+       "step": "Then the response body should match JSON:",
+       "error": "expected matching JSON: key \"version\": expected 9.10.3 (string) but got 8.40.0 (string)",
+       "id": "debug.feature: GET /debug (Environment based timezone)"
       },
       {
        "file": "features/debug.feature",
@@ -1748,14 +1747,6 @@
        "id": "health.feature: POST /health (Method Not Allowed)"
       },
       {
-       "file": "features/debug.feature",
-       "line": 118,
-       "name": "GET /debug (Environment based timezone)",
-       "step": "Then the response body should match JSON:",
-       "error": "expected matching JSON: key \"version\": expected 9.10.3 (string) but got 8.40.0 (string)",
-       "id": "debug.feature: GET /debug (Environment based timezone)"
-      },
-      {
        "file": "features/libreoffice_convert.feature",
        "line": 85,
        "name": "POST /forms/libreoffice/convert (Show Tracked Changes)",
@@ -1773,19 +1764,19 @@
       },
       {
        "file": "features/libreoffice_convert.feature",
-       "line": 947,
-       "name": "POST /forms/libreoffice/convert (Native Watermark - Text)",
-       "step": "Then the \"foo.pdf\" PDF should have the following content at page 1:",
-       "error": "expected \"CONFIDENTIAL\" not found in \"Page 1\"",
-       "id": "libreoffice_convert.feature: POST /forms/libreoffice/convert (Native Watermark - Text)"
-      },
-      {
-       "file": "features/libreoffice_convert.feature",
        "line": 274,
        "name": "POST /forms/libreoffice/convert (Paper Size)",
        "step": "Then the response status code should be 200",
        "error": "expected response status code to be: 200, but actual is: 501 \"Not Implemented: marqius-kern does not apply 'paperSize', 'paperWidth' and 'paperHeight' to Office documents yet\"",
        "id": "libreoffice_convert.feature: POST /forms/libreoffice/convert (Paper Size)"
+      },
+      {
+       "file": "features/libreoffice_convert.feature",
+       "line": 947,
+       "name": "POST /forms/libreoffice/convert (Native Watermark - Text)",
+       "step": "Then the \"foo.pdf\" PDF should have the following content at page 1:",
+       "error": "expected \"CONFIDENTIAL\" not found in \"Page 1\"",
+       "id": "libreoffice_convert.feature: POST /forms/libreoffice/convert (Native Watermark - Text)"
       },
       {
        "file": "features/libreoffice_convert.feature",
@@ -1805,19 +1796,19 @@
       },
       {
        "file": "features/libreoffice_convert.feature",
-       "line": 1372,
-       "name": "POST /forms/libreoffice/convert (Canary style sheet loads through a redirect)",
-       "step": "Then the response status code should be 200",
-       "error": "expected response status code to be: 200, but actual is: 400 \"Invalid form data: the file extension '.html' of index.html is not converted by marqius-kern yet (Word, Excel, CSV, PowerPoint, OpenDocument, RTF, plain-text and PDF files are)\"",
-       "id": "libreoffice_convert.feature: POST /forms/libreoffice/convert (Canary style sheet loads through a redirect)"
-      },
-      {
-       "file": "features/libreoffice_convert.feature",
        "line": 1350,
        "name": "POST /forms/libreoffice/convert (Canary style sheet loads when no filter refuses it)",
        "step": "Then the response status code should be 200",
        "error": "expected response status code to be: 200, but actual is: 400 \"Invalid form data: the file extension '.html' of index.html is not converted by marqius-kern yet (Word, Excel, CSV, PowerPoint, OpenDocument, RTF, plain-text and PDF files are)\"",
        "id": "libreoffice_convert.feature: POST /forms/libreoffice/convert (Canary style sheet loads when no filter refuses it)"
+      },
+      {
+       "file": "features/libreoffice_convert.feature",
+       "line": 1372,
+       "name": "POST /forms/libreoffice/convert (Canary style sheet loads through a redirect)",
+       "step": "Then the response status code should be 200",
+       "error": "expected response status code to be: 200, but actual is: 400 \"Invalid form data: the file extension '.html' of index.html is not converted by marqius-kern yet (Word, Excel, CSV, PowerPoint, OpenDocument, RTF, plain-text and PDF files are)\"",
+       "id": "libreoffice_convert.feature: POST /forms/libreoffice/convert (Canary style sheet loads through a redirect)"
       },
       {
        "file": "features/libreoffice_convert.feature",
@@ -1936,10 +1927,10 @@
      "retried": [],
      "notes": [],
      "seconds": {
-      "1/4": 23,
-      "2/4": 19,
+      "1/4": 24,
+      "2/4": 20,
       "3/4": 20,
-      "4/4": 9
+      "4/4": 10
      },
      "by_file": {
       "features/api_archives.feature": {
@@ -2152,26 +2143,26 @@
        },
        {
         "file": "features/chromium_convert_html.feature",
-        "line": 626,
-        "name": "POST /forms/chromium/convert/html (DevTools over a pipe, without a port)",
-        "step": "Then the Gotenberg container should log the following entries:",
-        "error": "expected log entry [\"--remote-debugging-pipe\"] not found in \"[SYSTEM] api: server started on [::]:3000\\n{\\\"level\\\":\\\"info\\\",\\\"ts\\\":1796531215.587,\\\"logger\\\":\\\"api\\\",\\\"msg\\\":\\\"marqius-kern 0.12.20 answers Gotenberg 9.10.3's API on http://[::]:3000/, reporting 9.10.3\\\"}\\n{\\\"level\\\":\\\"warn\\\",\\\"ts\\\":17…",
-        "id": "chromium_convert_html.feature: POST /forms/chromium/convert/html (DevTools over a pipe, without a port)",
-        "known": {
-         "kind": "differs",
-         "reason": "The scenario looks for Chromium's start-up flags in the log. Marqius Kern does not run Chromium, so there are none."
-        }
-       },
-       {
-        "file": "features/chromium_convert_html.feature",
         "line": 582,
         "name": "POST /forms/chromium/convert/html (--chromium-debug-protocol logs the DevTools Protocol messages)",
         "step": "Then the Gotenberg container should log the following entries:",
-        "error": "expected log entry [\"Page.printToPDF\" \"--chromium-debug-protocol (CHROMIUM_DEBUG_PROTOCOL) logs every DevTools\"] not found in \"[SYSTEM] api: server started on [::]:3000\\n{\\\"level\\\":\\\"info\\\",\\\"ts\\\":1796531215.875,\\\"logger\\\":\\\"api\\\",\\\"msg\\\":\\\"marqius-kern 0.12.20 answers Gotenberg 9.10.3's API on htt…",
+        "error": "expected log entry [\"Page.printToPDF\" \"--chromium-debug-protocol (CHROMIUM_DEBUG_PROTOCOL) logs every DevTools\"] not found in \"[SYSTEM] api: server started on [::]:3000\\n{\\\"level\\\":\\\"info\\\",\\\"ts\\\":1797140087.855,\\\"logger\\\":\\\"api\\\",\\\"msg\\\":\\\"marqius-kern 0.12.20 answers Gotenberg 9.10.3's API on htt…",
         "id": "chromium_convert_html.feature: POST /forms/chromium/convert/html (--chromium-debug-protocol logs the DevTools Protocol messages)",
         "known": {
          "kind": "differs",
          "reason": "The scenario looks for Chromium's DevTools messages in the log. Marqius Kern does not run Chromium, so there are none."
+        }
+       },
+       {
+        "file": "features/chromium_convert_html.feature",
+        "line": 626,
+        "name": "POST /forms/chromium/convert/html (DevTools over a pipe, without a port)",
+        "step": "Then the Gotenberg container should log the following entries:",
+        "error": "expected log entry [\"--remote-debugging-pipe\"] not found in \"[SYSTEM] api: server started on [::]:3000\\n{\\\"level\\\":\\\"info\\\",\\\"ts\\\":1797140088.151,\\\"logger\\\":\\\"api\\\",\\\"msg\\\":\\\"marqius-kern 0.12.20 answers Gotenberg 9.10.3's API on http://[::]:3000/, reporting 9.10.3\\\"}\\n{\\\"level\\\":\\\"warn\\\",\\\"ts\\\":17…",
+        "id": "chromium_convert_html.feature: POST /forms/chromium/convert/html (DevTools over a pipe, without a port)",
+        "known": {
+         "kind": "differs",
+         "reason": "The scenario looks for Chromium's start-up flags in the log. Marqius Kern does not run Chromium, so there are none."
         }
        },
        {
@@ -2191,7 +2182,7 @@
         "line": 697,
         "name": "POST /forms/chromium/convert/html (Fetch to a non-public address is filtered)",
         "step": "Then the Gotenberg container should log the following entries:",
-        "error": "expected log entry [\"\\\"url\\\":\\\"http://127.0.0.1:9999/ssrf-fetch\\\",\\\"rule\\\":\\\"private-ip\\\"\"] not found in \"{\\\"level\\\":\\\"info\\\",\\\"ts\\\":1796531215.955,\\\"logger\\\":\\\"api\\\",\\\"msg\\\":\\\"marqius-kern 0.12.20 answers Gotenberg 9.10.3's API on http://[::]:3000/, reporting 9.10.3\\\"}\\n[SYSTEM] api: server starte…",
+        "error": "expected log entry [\"\\\"url\\\":\\\"http://127.0.0.1:9999/ssrf-fetch\\\",\\\"rule\\\":\\\"private-ip\\\"\"] not found in \"{\\\"level\\\":\\\"info\\\",\\\"ts\\\":1797140088.224,\\\"logger\\\":\\\"api\\\",\\\"msg\\\":\\\"marqius-kern 0.12.20 answers Gotenberg 9.10.3's API on http://[::]:3000/, reporting 9.10.3\\\"}\\n[SYSTEM] api: server starte…",
         "id": "chromium_convert_html.feature: POST /forms/chromium/convert/html (Fetch to a non-public address is filtered)",
         "known": {
          "kind": "not yet",
@@ -2215,7 +2206,7 @@
         "line": 865,
         "name": "POST /forms/chromium/convert/html (EventSource to a non-public address is filtered)",
         "step": "Then the Gotenberg container should log the following entries:",
-        "error": "expected log entry [\"\\\"url\\\":\\\"http://127.0.0.1:9999/sse\\\",\\\"rule\\\":\\\"private-ip\\\"\"] not found in \"{\\\"level\\\":\\\"info\\\",\\\"ts\\\":1796531216.724,\\\"logger\\\":\\\"api\\\",\\\"msg\\\":\\\"marqius-kern 0.12.20 answers Gotenberg 9.10.3's API on http://[::]:3000/, reporting 9.10.3\\\"}\\n{\\\"level\\\":\\\"warn\\\",\\\"ts\\\":1796531…",
+        "error": "expected log entry [\"\\\"url\\\":\\\"http://127.0.0.1:9999/sse\\\",\\\"rule\\\":\\\"private-ip\\\"\"] not found in \"[SYSTEM] api: server started on [::]:3000\\n{\\\"level\\\":\\\"info\\\",\\\"ts\\\":1797140089.108,\\\"logger\\\":\\\"api\\\",\\\"msg\\\":\\\"marqius-kern 0.12.20 answers Gotenberg 9.10.3's API on http://[::]:3000/, reporting 9.…",
         "id": "chromium_convert_html.feature: POST /forms/chromium/convert/html (EventSource to a non-public address is filtered)",
         "known": {
          "kind": "not yet",
@@ -2224,11 +2215,11 @@
        },
        {
         "file": "features/chromium_convert_html.feature",
-        "line": 949,
-        "name": "POST /forms/chromium/convert/html (Allow-List Governs Sub-resources Only)",
+        "line": 962,
+        "name": "POST /forms/chromium/convert/html (File Deny-List Governs Sub-resources Only)",
         "step": "Then the Gotenberg container should log the following entries:",
-        "error": "expected log entry [\"\\\"msg\\\":\\\"outbound request blocked by the Chromium filters\\\",\\\"log_type\\\":\\\"application\\\",\\\"correlation_id\\\":\\\"allow-list-page\\\"\" \"/image.png\\\",\\\"rule\\\":\\\"allow-list\\\"\"] not found in \"[SYSTEM] api: server started on [::]:3000\\n{\\\"level\\\":\\\"info\\\",\\\"ts\\\":1796531217.495,\\\"logger\\…",
-        "id": "chromium_convert_html.feature: POST /forms/chromium/convert/html (Allow-List Governs Sub-resources Only)",
+        "error": "expected log entry [\"\\\"msg\\\":\\\"outbound request blocked by the Chromium filters\\\",\\\"log_type\\\":\\\"application\\\",\\\"correlation_id\\\":\\\"deny-list-page\\\"\" \"/image.png\\\",\\\"rule\\\":\\\"deny-list\\\"\"] not found in \"[SYSTEM] api: server started on [::]:3000\\n{\\\"level\\\":\\\"info\\\",\\\"ts\\\":1797140089.817,\\\"logger\\\":…",
+        "id": "chromium_convert_html.feature: POST /forms/chromium/convert/html (File Deny-List Governs Sub-resources Only)",
         "known": {
          "kind": "differs",
          "reason": "In Marqius Kern the Chromium allow and deny lists do not cover the files sent with the request, so the refusal the scenario expects for one of them is not logged."
@@ -2236,14 +2227,26 @@
        },
        {
         "file": "features/chromium_convert_html.feature",
-        "line": 962,
-        "name": "POST /forms/chromium/convert/html (File Deny-List Governs Sub-resources Only)",
+        "line": 949,
+        "name": "POST /forms/chromium/convert/html (Allow-List Governs Sub-resources Only)",
         "step": "Then the Gotenberg container should log the following entries:",
-        "error": "expected log entry [\"\\\"msg\\\":\\\"outbound request blocked by the Chromium filters\\\",\\\"log_type\\\":\\\"application\\\",\\\"correlation_id\\\":\\\"deny-list-page\\\"\" \"/image.png\\\",\\\"rule\\\":\\\"deny-list\\\"\"] not found in \"[SYSTEM] api: server started on [::]:3000\\n{\\\"level\\\":\\\"info\\\",\\\"ts\\\":1796531217.786,\\\"logger\\\":…",
-        "id": "chromium_convert_html.feature: POST /forms/chromium/convert/html (File Deny-List Governs Sub-resources Only)",
+        "error": "expected log entry [\"\\\"msg\\\":\\\"outbound request blocked by the Chromium filters\\\",\\\"log_type\\\":\\\"application\\\",\\\"correlation_id\\\":\\\"allow-list-page\\\"\" \"/image.png\\\",\\\"rule\\\":\\\"allow-list\\\"\"] not found in \"[SYSTEM] api: server started on [::]:3000\\n{\\\"level\\\":\\\"info\\\",\\\"ts\\\":1797140090.129,\\\"logger\\…",
+        "id": "chromium_convert_html.feature: POST /forms/chromium/convert/html (Allow-List Governs Sub-resources Only)",
         "known": {
          "kind": "differs",
          "reason": "In Marqius Kern the Chromium allow and deny lists do not cover the files sent with the request, so the refusal the scenario expects for one of them is not logged."
+        }
+       },
+       {
+        "file": "features/debug.feature",
+        "line": 118,
+        "name": "GET /debug (Environment based timezone)",
+        "step": "Then the response body should match JSON:",
+        "error": "expected matching JSON: key \"version\": expected 9.10.3 (string) but got 8.40.0 (string)",
+        "id": "debug.feature: GET /debug (Environment based timezone)",
+        "known": {
+         "kind": "not yet",
+         "reason": "The /debug route, as this release of Gotenberg answers it, is not in this version of Marqius Kern."
         }
        },
        {
@@ -2283,18 +2286,6 @@
         }
        },
        {
-        "file": "features/debug.feature",
-        "line": 118,
-        "name": "GET /debug (Environment based timezone)",
-        "step": "Then the response body should match JSON:",
-        "error": "expected matching JSON: key \"version\": expected 9.10.3 (string) but got 8.40.0 (string)",
-        "id": "debug.feature: GET /debug (Environment based timezone)",
-        "known": {
-         "kind": "not yet",
-         "reason": "The /debug route, as this release of Gotenberg answers it, is not in this version of Marqius Kern."
-        }
-       },
-       {
         "file": "features/libreoffice_convert.feature",
         "line": 85,
         "name": "POST /forms/libreoffice/convert (Show Tracked Changes)",
@@ -2320,18 +2311,6 @@
        },
        {
         "file": "features/libreoffice_convert.feature",
-        "line": 947,
-        "name": "POST /forms/libreoffice/convert (Native Watermark - Text)",
-        "step": "Then the \"foo.pdf\" PDF should have the following content at page 1:",
-        "error": "expected \"CONFIDENTIAL\" not found in \"Page 1\"",
-        "id": "libreoffice_convert.feature: POST /forms/libreoffice/convert (Native Watermark - Text)",
-        "known": {
-         "kind": "differs",
-         "reason": "The scenario reads the page's text and expects the watermark's words in it; in Marqius Kern's PDF the watermark is not read back as page text."
-        }
-       },
-       {
-        "file": "features/libreoffice_convert.feature",
         "line": 274,
         "name": "POST /forms/libreoffice/convert (Paper Size)",
         "step": "Then the response status code should be 200",
@@ -2340,6 +2319,18 @@
         "known": {
          "kind": "not yet",
          "reason": "paperSize, paperWidth and paperHeight are not applied to Office documents by this version of Marqius Kern, which answers 501."
+        }
+       },
+       {
+        "file": "features/libreoffice_convert.feature",
+        "line": 947,
+        "name": "POST /forms/libreoffice/convert (Native Watermark - Text)",
+        "step": "Then the \"foo.pdf\" PDF should have the following content at page 1:",
+        "error": "expected \"CONFIDENTIAL\" not found in \"Page 1\"",
+        "id": "libreoffice_convert.feature: POST /forms/libreoffice/convert (Native Watermark - Text)",
+        "known": {
+         "kind": "differs",
+         "reason": "The scenario reads the page's text and expects the watermark's words in it; in Marqius Kern's PDF the watermark is not read back as page text."
         }
        },
        {
@@ -2368,11 +2359,11 @@
        },
        {
         "file": "features/libreoffice_convert.feature",
-        "line": 1372,
-        "name": "POST /forms/libreoffice/convert (Canary style sheet loads through a redirect)",
+        "line": 1350,
+        "name": "POST /forms/libreoffice/convert (Canary style sheet loads when no filter refuses it)",
         "step": "Then the response status code should be 200",
         "error": "expected response status code to be: 200, but actual is: 400 \"Invalid form data: the file extension '.html' of index.html is not converted by marqius-kern yet (Word, Excel, CSV, PowerPoint, OpenDocument, RTF, plain-text and PDF files are)\"",
-        "id": "libreoffice_convert.feature: POST /forms/libreoffice/convert (Canary style sheet loads through a redirect)",
+        "id": "libreoffice_convert.feature: POST /forms/libreoffice/convert (Canary style sheet loads when no filter refuses it)",
         "known": {
          "kind": "not yet",
          "reason": "The scenario sends an HTML file to the LibreOffice route; this version of Marqius Kern converts HTML on the Chromium routes only."
@@ -2380,11 +2371,11 @@
        },
        {
         "file": "features/libreoffice_convert.feature",
-        "line": 1350,
-        "name": "POST /forms/libreoffice/convert (Canary style sheet loads when no filter refuses it)",
+        "line": 1372,
+        "name": "POST /forms/libreoffice/convert (Canary style sheet loads through a redirect)",
         "step": "Then the response status code should be 200",
         "error": "expected response status code to be: 200, but actual is: 400 \"Invalid form data: the file extension '.html' of index.html is not converted by marqius-kern yet (Word, Excel, CSV, PowerPoint, OpenDocument, RTF, plain-text and PDF files are)\"",
-        "id": "libreoffice_convert.feature: POST /forms/libreoffice/convert (Canary style sheet loads when no filter refuses it)",
+        "id": "libreoffice_convert.feature: POST /forms/libreoffice/convert (Canary style sheet loads through a redirect)",
         "known": {
          "kind": "not yet",
          "reason": "The scenario sends an HTML file to the LibreOffice route; this version of Marqius Kern converts HTML on the Chromium routes only."
@@ -2599,9 +2590,9 @@
       "reports": "8.40.0",
       "version_label": "8.40.0"
      },
-     "seconds": 15,
+     "seconds": 18,
      "exit": 0,
-     "versions": "suite: ChangemakerStudios/GotenbergSharpApiClient 4.0.0 (928d97b87ac4b80301feaad7ad83067dcf7762ed)\n10.0.404\nsharp starts it as gotenberg/gotenberg:8.40.0\n",
+     "versions": "suite: ChangemakerStudios/GotenbergSharpApiClient 4.0.0 (928d97b87ac4b80301feaad7ad83067dcf7762ed)\n10.0.405\nsharp starts it as gotenberg/gotenberg:8.40.0\n",
      "answers": "114 requests, 4 answered other than 2xx (and 1 to /health)\n2\t401\t/version\tUnauthorized\n1\t409\t/forms/chromium/convert/html\tChromium failed to load resources: resource Image: net::ERR_FILE_NOT_FOUND\n1\t400\t/forms/chromium/convert/html\tInvalid form data: a stamp file is required for image or pdf source\n",
      "tests": 65,
      "passed": 43,
@@ -2625,7 +2616,7 @@
      },
      "seconds": 6,
      "exit": 0,
-     "versions": "suite: ChangemakerStudios/GotenbergSharpApiClient 4.0.0 (928d97b87ac4b80301feaad7ad83067dcf7762ed)\n10.0.404\nsharp starts it as gotenberg/gotenberg:8.40.0\n",
+     "versions": "suite: ChangemakerStudios/GotenbergSharpApiClient 4.0.0 (928d97b87ac4b80301feaad7ad83067dcf7762ed)\n10.0.405\nsharp starts it as gotenberg/gotenberg:8.40.0\n",
      "answers": "114 requests, 4 answered other than 2xx (and 1 to /health)\n2\t401\t/version\tUnauthorized\n1\t409\t/forms/chromium/convert/html\tChromium failed to load resources: resource Image: net::ERR_FILE_NOT_FOUND\n1\t400\t/forms/chromium/convert/html\tInvalid form data: a stamp file is required for image or pdf source\n",
      "tests": 65,
      "passed": 43,
@@ -2937,10 +2928,10 @@
       "reports": "9.10.3",
       "version_label": "9.10.3"
      },
-     "seconds": 25,
+     "seconds": 18,
      "exit": 0,
-     "versions": "suite: ChangemakerStudios/GotenbergSharpApiClient 4.0.0 (928d97b87ac4b80301feaad7ad83067dcf7762ed)\n10.0.404\nsharp9 starts it as gotenberg/gotenberg:9.10.3\n",
-     "answers": "148 requests, 5 answered other than 2xx (and 1 to /health)\n2\t401\t/version\tUnauthorized\n1\t409\t/forms/chromium/convert/html\tChromium failed to load resources: resource Image: net::ERR_FILE_NOT_FOUND\n1\t400\t/forms/pdf/metadata\tReading 'encrypted.pdf' failed: the PDF is encrypted, and the 'password' form field is missing or wrong\n1\t400\t/forms/chromium/convert/html\tInvalid form data: form field 'stages' is invalid: stage 1: \"rotate\" cannot follow \"remediate\": only encrypt, optimize, sign, timestamp, render, extract-attachments and extract-text may\n",
+     "versions": "suite: ChangemakerStudios/GotenbergSharpApiClient 4.0.0 (928d97b87ac4b80301feaad7ad83067dcf7762ed)\n10.0.405\nsharp9 starts it as gotenberg/gotenberg:9.10.3\n",
+     "answers": "153 requests, 5 answered other than 2xx (and 1 to /health)\n2\t401\t/version\tUnauthorized\n1\t409\t/forms/chromium/convert/html\tChromium failed to load resources: resource Image: net::ERR_FILE_NOT_FOUND\n1\t400\t/forms/pdf/metadata\tReading 'encrypted.pdf' failed: the PDF is encrypted, and the 'password' form field is missing or wrong\n1\t400\t/forms/chromium/convert/html\tInvalid form data: form field 'stages' is invalid: stage 1: \"rotate\" cannot follow \"remediate\": only encrypt, optimize, sign, timestamp, render, extract-attachments and extract-text may\n",
      "tests": 65,
      "passed": 59,
      "failed": 0,
@@ -2961,9 +2952,9 @@
       "reports": "9.10.3",
       "version_label": ""
      },
-     "seconds": 7,
+     "seconds": 6,
      "exit": 0,
-     "versions": "suite: ChangemakerStudios/GotenbergSharpApiClient 4.0.0 (928d97b87ac4b80301feaad7ad83067dcf7762ed)\n10.0.404\nsharp9 starts it as gotenberg/gotenberg:9.10.3\n",
+     "versions": "suite: ChangemakerStudios/GotenbergSharpApiClient 4.0.0 (928d97b87ac4b80301feaad7ad83067dcf7762ed)\n10.0.405\nsharp9 starts it as gotenberg/gotenberg:9.10.3\n",
      "answers": "153 requests, 5 answered other than 2xx (and 1 to /health)\n2\t401\t/version\tUnauthorized\n1\t409\t/forms/chromium/convert/html\tChromium failed to load resources: resource Image: net::ERR_FILE_NOT_FOUND\n1\t400\t/forms/pdf/metadata\tReading 'encrypted.pdf' failed: the PDF is encrypted, and the 'password' form field is missing or wrong\n1\t400\t/forms/chromium/convert/html\tInvalid form data: form field 'stages' is invalid: stage 1: \"rotate\" cannot follow \"remediate\": only encrypt, optimize, sign, timestamp, render, extract-attachments and extract-text may\n",
      "tests": 65,
      "passed": 59,
@@ -3275,10 +3266,10 @@
       "reports": "8.40.0",
       "version_label": "8.40.0"
      },
-     "seconds": 5,
+     "seconds": 4,
      "exit": 0,
-     "versions": "suite: spatie/laravel-pdf 2.14.0 (9581e64f96092cc3a0857b76d9ee180d6abdce78)\nPHP 8.4.28 (cli) (built: Nov 24 2026 04:23:07) (NTS)\nPHP version 8.4.28 (/usr/local/bin/php)\n",
-     "answers": "26 requests, 0 answered other than 2xx (and 31 to /health)\n",
+     "versions": "suite: spatie/laravel-pdf 2.14.0 (9581e64f96092cc3a0857b76d9ee180d6abdce78)\nPHP 8.4.28 (cli) (built: Nov 24 2026 04:23:07) (NTS)\nComposer version 2.11.4 2026-12-09 16:36:26\n",
+     "answers": "26 requests, 0 answered other than 2xx (and 30 to /health)\n",
      "tests": 14,
      "passed": 14,
      "failed": 0,
@@ -3301,8 +3292,8 @@
      },
      "seconds": 1,
      "exit": 0,
-     "versions": "suite: spatie/laravel-pdf 2.14.0 (9581e64f96092cc3a0857b76d9ee180d6abdce78)\nPHP 8.4.28 (cli) (built: Nov 24 2026 04:23:07) (NTS)\nComposer version 2.11.3 2026-11-24 10:14:18\n",
-     "answers": "24 requests, 0 answered other than 2xx (and 30 to /health)\n",
+     "versions": "suite: spatie/laravel-pdf 2.14.0 (9581e64f96092cc3a0857b76d9ee180d6abdce78)\nPHP 8.4.28 (cli) (built: Nov 24 2026 04:23:07) (NTS)\nComposer version 2.11.4 2026-12-09 16:36:26\n",
+     "answers": "26 requests, 0 answered other than 2xx (and 30 to /health)\n",
      "tests": 14,
      "passed": 14,
      "failed": 0,
@@ -3409,9 +3400,9 @@
       "reports": "8.40.0",
       "version_label": "8.40.0"
      },
-     "seconds": 45,
+     "seconds": 57,
      "exit": 0,
-     "versions": "suite: paperless-ngx/paperless-ngx v3.5.1 (35b0439195bbdb87a6d519152e6782abe0720c3b)\nuv 0.13.13 (x86_64-unknown-linux-gnu)\n",
+     "versions": "suite: paperless-ngx/paperless-ngx v3.5.1 (35b0439195bbdb87a6d519152e6782abe0720c3b)\nuv 0.13.15 (x86_64-unknown-linux-gnu)\n",
      "answers": "8 requests, 0 answered other than 2xx (and 1 to /health)\n",
      "tests": 8,
      "passed": 8,
@@ -3433,9 +3424,9 @@
       "reports": "8.40.0",
       "version_label": ""
      },
-     "seconds": 44,
+     "seconds": 41,
      "exit": 1,
-     "versions": "suite: paperless-ngx/paperless-ngx v3.5.1 (35b0439195bbdb87a6d519152e6782abe0720c3b)\nuv 0.13.13 (x86_64-unknown-linux-gnu)\n",
+     "versions": "suite: paperless-ngx/paperless-ngx v3.5.1 (35b0439195bbdb87a6d519152e6782abe0720c3b)\nuv 0.13.15 (x86_64-unknown-linux-gnu)\n",
      "answers": "8 requests, 0 answered other than 2xx (and 1 to /health)\n",
      "tests": 8,
      "passed": 6,
@@ -3460,7 +3451,7 @@
      {
       "id": "src.paperless.tests.parsers.test_mail_parser_live.TestParserLive::test_generate_pdf_gotenberg_merging",
       "status": "failed",
-      "message": "AssertionError: assert 'first   PDF ...merged.\\n\\x0c' == 'first PDF to...merged.\\n\\x0c' | - first PDF to be merged. | + first   PDF   to   be   merged. | ?       ++    ++   ++  ++ | - second PDF to be merged. | + second PDF   to   be   merged. | ?            ++   ++  ++ | self = <paperless.tests.parsers.test_mail_parser_live.TestParserLive object at 0x7ff73d396780> | mocker = <pytest_mock.plugin.…",
+      "message": "AssertionError: assert 'first   PDF ...merged.\\n\\x0c' == 'first PDF to...merged.\\n\\x0c' | - first PDF to be merged. | + first   PDF   to   be   merged. | ?       ++    ++   ++  ++ | - second PDF to be merged. | + second PDF   to   be   merged. | ?            ++   ++  ++ | self = <paperless.tests.parsers.test_mail_parser_live.TestParserLive object at 0x7f771a09afd0> | mocker = <pytest_mock.plugin.…",
       "known": {
        "kind": "on purpose",
        "reason": "Paperless-ngx asks for two PDFs merged into one PDF/A file and compares its text with a copy it keeps. Gotenberg makes the PDF/A file by passing the merged PDF through LibreOffice, which lays the words out again, and the kept copy records that layout (“first   PDF   to   be   merged.”). Marqius Kern keeps the pages as they were sent, and their text reads “first PDF to be merged.”."
@@ -3538,7 +3529,7 @@
       "reports": "8.40.0",
       "version_label": "8.40.0"
      },
-     "seconds": 17,
+     "seconds": 25,
      "exit": 0,
      "versions": "suite: stumpylog/gotenberg-client 1.2.0 (5a9cfff79e9a4bab80a0f6b5f23f468414e52cf0)\nHatch, version 1.18.2\npyc starts it as docker.io/gotenberg/gotenberg:8.36.0\n",
      "answers": "109 requests, 0 answered other than 2xx (and 18 to /health)\n",
@@ -5540,7 +5531,7 @@
       "reports": "8.40.0",
       "version_label": "8.40.0"
      },
-     "seconds": 15,
+     "seconds": 14,
      "exit": 0,
      "versions": "suite: voidrunner3074/gotenberg-go-client v8.12.0 (350c3b2f49d920e91a90e0d0b1d4789700663def)\ngo version go1.24.2 linux/amd64\n",
      "answers": "66 requests, 0 answered other than 2xx (and 3 to /health)\n",
@@ -5802,7 +5793,7 @@
       "reports": "8.40.0",
       "version_label": "8.40.0"
      },
-     "seconds": 21,
+     "seconds": 16,
      "exit": 0,
      "versions": "suite: marrek13/kotenberg 1.3.5 (8e3dd282b8b142479218ba4dedeca42cb237bdac)\nopenjdk version \"17.0.21.1\" 2026-11-17\nkot starts it as gotenberg/gotenberg:8\n",
      "answers": "22 requests, 0 answered other than 2xx (and 0 to /health)\n",
@@ -5830,7 +5821,7 @@
       "reports": "8.40.0",
       "version_label": ""
      },
-     "seconds": 16,
+     "seconds": 12,
      "exit": 0,
      "versions": "suite: marrek13/kotenberg 1.3.5 (8e3dd282b8b142479218ba4dedeca42cb237bdac)\nopenjdk version \"17.0.21.1\" 2026-11-17\nkot starts it as gotenberg/gotenberg:8\n",
      "answers": "22 requests, 0 answered other than 2xx (and 0 to /health)\n",
@@ -6094,24 +6085,29 @@
    },
    "sides": {
     "gotenberg": {
-     "ran": false,
-     "why": "its setup 1",
-     "reports": [],
+     "ran": true,
+     "why": "",
+     "reports": [
+      "TEST-dev.gotenberg.ChromiumConvertHtmlTest.xml",
+      "TEST-dev.gotenberg.ChromiumConvertUrlTest.xml",
+      "TEST-dev.gotenberg.LibreOfficeConvertTest.xml",
+      "TEST-dev.gotenberg.ScreenshotTest.xml"
+     ],
      "image": {
       "given": "gotenberg/gotenberg@sha256:53073e798c8ef39ea2187e44cb67bab77894ea2509100b94c4fe3b461f7b2996",
-      "digest": "",
-      "id": "",
+      "digest": "gotenberg/gotenberg@sha256:53073e798c8ef39ea2187e44cb67bab77894ea2509100b94c4fe3b461f7b2996",
+      "id": "sha256:83eb5ef2e57e3cb15ffa7d6fe18f06a0a9474e3c898b9ec260036f4da35df7dd",
       "tested_as": "program-under-test:latest",
       "env": "",
-      "reports": "",
-      "version_label": ""
+      "reports": "8.40.0",
+      "version_label": "8.40.0"
      },
-     "seconds": null,
-     "exit": null,
-     "versions": "suite: ooraini/gotenberg-spring v0.4.0 (d924b7f25ab0b27a60eac45ca25a110775d5459f)\nopenjdk version \"25.0.5.1\" 2026-11-17 LTS\n",
-     "answers": "",
-     "tests": 0,
-     "passed": 0,
+     "seconds": 19,
+     "exit": 0,
+     "versions": "suite: ooraini/gotenberg-spring v0.4.0 (d924b7f25ab0b27a60eac45ca25a110775d5459f)\nopenjdk version \"25.0.5.1\" 2026-11-17 LTS\nspring starts it as gotenberg/gotenberg:8\n",
+     "answers": "9 requests, 0 answered other than 2xx (and 0 to /health)\n",
+     "tests": 9,
+     "passed": 9,
      "failed": 0,
      "skipped": 0
     },
@@ -6133,7 +6129,7 @@
       "reports": "8.40.0",
       "version_label": ""
      },
-     "seconds": 11,
+     "seconds": 13,
      "exit": 0,
      "versions": "suite: ooraini/gotenberg-spring v0.4.0 (d924b7f25ab0b27a60eac45ca25a110775d5459f)\nopenjdk version \"25.0.5.1\" 2026-11-17 LTS\nspring starts it as gotenberg/gotenberg:8\n",
      "answers": "9 requests, 0 answered other than 2xx (and 0 to /health)\n",
@@ -6143,42 +6139,49 @@
      "skipped": 0
     }
    },
-   "compare": null,
+   "compare": {
+    "tests": 9,
+    "gotenberg_passed": 9,
+    "kern_passed": 9,
+    "lost": [],
+    "gained": [],
+    "both_failed": []
+   },
    "tests": {
     "dev.gotenberg.ChromiumConvertHtmlTest::shouldConvertHtmlToPdf()": [
-     "",
+     "passed",
      "passed"
     ],
     "dev.gotenberg.ChromiumConvertHtmlTest::shouldConvertHtmlWithPrintBackground()": [
-     "",
+     "passed",
      "passed"
     ],
     "dev.gotenberg.ChromiumConvertUrlTest::shouldConvertUrlToPdf()": [
-     "",
+     "passed",
      "passed"
     ],
     "dev.gotenberg.ChromiumConvertUrlTest::shouldConvertUrlWithCustomMargins()": [
-     "",
+     "passed",
      "passed"
     ],
     "dev.gotenberg.ChromiumConvertUrlTest::shouldConvertUrlWithPdfA()": [
-     "",
+     "passed",
      "passed"
     ],
     "dev.gotenberg.ChromiumConvertUrlTest::shouldConvertUrlWithWaitDelay()": [
-     "",
+     "passed",
      "passed"
     ],
     "dev.gotenberg.LibreOfficeConvertTest::shouldMergeMultiplePdfs()": [
-     "",
+     "passed",
      "passed"
     ],
     "dev.gotenberg.ScreenshotTest::shouldTakeScreenshotAsPng()": [
-     "",
+     "passed",
      "passed"
     ],
     "dev.gotenberg.ScreenshotTest::shouldTakeScreenshotWithOmitBackground()": [
-     "",
+     "passed",
      "passed"
     ]
    }
@@ -6216,10 +6219,10 @@
       "reports": "8.40.0",
       "version_label": "8.40.0"
      },
-     "seconds": 35,
+     "seconds": 42,
      "exit": 0,
      "versions": "suite: phayes/gotenberg_pdf v0.6.0 (71cafdc93a34d805d4365aa276dabcf8d801b1f1)\ncargo 1.100.1 (3acc79c0c 2026-11-05)\n",
-     "answers": "408 requests, 12 answered other than 2xx (and 7 to /health)\n6\t400\t/forms/chromium/convert/html\tChromium does not handle the provided settings; please check for aberrant form values\n6\t500\t/forms/chromium/convert/html\tInternal Server Error\n",
+     "answers": "408 requests, 12 answered other than 2xx (and 6 to /health)\n6\t400\t/forms/chromium/convert/html\tChromium does not handle the provided settings; please check for aberrant form values\n6\t500\t/forms/chromium/convert/html\tInternal Server Error\n",
      "tests": 225,
      "passed": 225,
      "failed": 0,
@@ -6240,10 +6243,10 @@
       "reports": "8.40.0",
       "version_label": ""
      },
-     "seconds": 9,
+     "seconds": 7,
      "exit": 0,
      "versions": "suite: phayes/gotenberg_pdf v0.6.0 (71cafdc93a34d805d4365aa276dabcf8d801b1f1)\ncargo 1.100.1 (3acc79c0c 2026-11-05)\n",
-     "answers": "408 requests, 12 answered other than 2xx (and 6 to /health)\n6\t400\t/forms/chromium/convert/html\tChromium does not handle the provided settings; please check for aberrant form values\n6\t500\t/forms/chromium/convert/html\tcannot start the converter: nul byte found in provided data\n",
+     "answers": "404 requests, 12 answered other than 2xx (and 6 to /health)\n6\t400\t/forms/chromium/convert/html\tChromium does not handle the provided settings; please check for aberrant form values\n6\t500\t/forms/chromium/convert/html\tcannot start the converter: nul byte found in provided data\n",
      "tests": 225,
      "passed": 225,
      "failed": 0,
@@ -7194,7 +7197,7 @@
       "reports": "8.40.0",
       "version_label": "8.40.0"
      },
-     "seconds": 20,
+     "seconds": 18,
      "exit": 1,
      "versions": "suite: thoven87/gotenberg-kit 0.6.3-beta.1 (5e9aa4d15d8988f8f10034ab9dfe237ba7ec5863)\nSwift version 6.1.3 (swift-6.1.3-RELEASE)\n",
      "answers": "41 requests, 3 answered other than 2xx (and 3 to /health)\n2\t400\t/forms/libreoffice/convert\tUnable to download file from 'https://data.ny.gov/api/views/j6d2-s8m2/rows.csv?accessType=DOWNLOAD': got status: '403 Forbidden'\n1\t400\t/forms/pdfengines/embed\tUnable to download file from 'https://httpbin.org/status/404': got status: '404 Not Found'\n",
@@ -7218,10 +7221,10 @@
       "reports": "8.40.0",
       "version_label": ""
      },
-     "seconds": 24,
+     "seconds": 20,
      "exit": 1,
      "versions": "suite: thoven87/gotenberg-kit 0.6.3-beta.1 (5e9aa4d15d8988f8f10034ab9dfe237ba7ec5863)\nSwift version 6.1.3 (swift-6.1.3-RELEASE)\n",
-     "answers": "41 requests, 4 answered other than 2xx (and 3 to /health)\n2\t400\t/forms/libreoffice/convert\tUnable to download file from 'https://data.ny.gov/api/views/j6d2-s8m2/rows.csv?accessType=DOWNLOAD': got status: '403 Forbidden'\n1\t400\t/forms/pdfengines/embed\tUnable to download file from 'https://httpbin.org/status/404': got status: '404 Not Found'\n1\tNone\t/forms/chromium/screenshot/url\t\n",
+     "answers": "41 requests, 3 answered other than 2xx (and 3 to /health)\n2\t400\t/forms/libreoffice/convert\tUnable to download file from 'https://data.ny.gov/api/views/j6d2-s8m2/rows.csv?accessType=DOWNLOAD': got status: '403 Forbidden'\n1\t400\t/forms/pdfengines/embed\tUnable to download file from 'https://httpbin.org/status/404': got status: '404 Not Found'\n",
      "tests": 47,
      "passed": 45,
      "failed": 2,
@@ -7469,7 +7472,7 @@
       "reports": "8.40.0",
       "version_label": "8.40.0"
      },
-     "seconds": 11,
+     "seconds": 10,
      "exit": 0,
      "versions": "suite: solidtime-io/solidtime v0.23.0 (d0f5e7452f1aeb9ff842395b654e4588af29eac6)\nPHP 8.3.37 (cli) (built: Nov 24 2026 04:26:47) (NTS)\n",
      "answers": "16 requests, 0 answered other than 2xx (and 3 to /health)\n",
@@ -7493,7 +7496,7 @@
       "reports": "8.40.0",
       "version_label": ""
      },
-     "seconds": 12,
+     "seconds": 13,
      "exit": 0,
      "versions": "suite: solidtime-io/solidtime v0.23.0 (d0f5e7452f1aeb9ff842395b654e4588af29eac6)\nPHP 8.3.37 (cli) (built: Nov 24 2026 04:26:47) (NTS)\n",
      "answers": "16 requests, 0 answered other than 2xx (and 2 to /health)\n",
@@ -7607,7 +7610,7 @@
       "reports": "8.40.0",
       "version_label": "8.40.0"
      },
-     "seconds": 14,
+     "seconds": 18,
      "exit": 0,
      "versions": "suite: InvoiceShelf/InvoiceShelf 3.0.0-alpha.17 (2d1df06cc61508a8eb73037f3045507ce413739c)\nPHP 8.4.28 (cli) (built: Nov 24 2026 04:23:07) (NTS)\nopenjdk version \"21.0.13.1\" 2026-11-17 LTS\nveraPDF 1.30.2\n",
      "answers": "8 requests, 0 answered other than 2xx (and 5 to /health)\n",
@@ -7631,7 +7634,7 @@
       "reports": "8.40.0",
       "version_label": ""
      },
-     "seconds": 16,
+     "seconds": 12,
      "exit": 0,
      "versions": "suite: InvoiceShelf/InvoiceShelf 3.0.0-alpha.17 (2d1df06cc61508a8eb73037f3045507ce413739c)\nPHP 8.4.28 (cli) (built: Nov 24 2026 04:23:07) (NTS)\nopenjdk version \"21.0.13.1\" 2026-11-17 LTS\nveraPDF 1.30.2\n",
      "answers": "8 requests, 0 answered other than 2xx (and 4 to /health)\n",
@@ -7697,10 +7700,10 @@
       "reports": "8.40.0",
       "version_label": "8.40.0"
      },
-     "seconds": 6,
+     "seconds": 7,
      "exit": 0,
      "versions": "suite: deepset-ai/haystack-core-integrations main (8f3edb3f44da7f7334dc50afd75d8c9f809e0086)\nPython 3.11.18\n",
-     "answers": "4 requests, 2 answered other than 2xx (and 0 to /health)\n2\tNone\t/forms/chromium/convert/html\t\n",
+     "answers": "8 requests, 0 answered other than 2xx (and 0 to /health)\n",
      "tests": 4,
      "passed": 4,
      "failed": 0,

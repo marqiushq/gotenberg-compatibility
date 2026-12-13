@@ -1,6 +1,6 @@
 # Gotenberg 8.40.0's own integration tests: Gotenberg 8.40.0 and Marqius Kern 0.12.20
 
-Run of 6 December 2026 on GitHub's Ubuntu 24.04 machines: https://github.com/marqiushq/gotenberg-compatibility/actions/runs/47607944178
+Run of 13 December 2026 on GitHub's Ubuntu 24.04 machines: https://github.com/marqiushq/gotenberg-compatibility/actions/runs/49071538357
 
 The suite is Gotenberg's own ([test/integration at v8.40.0](https://github.com/gotenberg/gotenberg/tree/v8.40.0/test/integration)), run unchanged. Each program is tagged on its machine under the name the suite starts, `gotenberg/<repository>:<version>`. A scenario that fails is run again by the suite itself, up to three times; it counts as passed if a run passes.
 
@@ -16,7 +16,7 @@ The suite is Gotenberg's own ([test/integration at v8.40.0](https://github.com/g
 | Program | Scenarios | Passed | Failed | Passed on a retry | Undefined or pending | Machines without results |
 |---|--:|--:|--:|--:|--:|---|
 | Gotenberg | 552 | 552 | 0 | 0 | 0 | – |
-| Marqius Kern | 552 | 551 | 1 | 1 | 0 | – |
+| Marqius Kern | 552 | 551 | 1 | 0 | 0 | – |
 
 ## By feature file
 
@@ -57,19 +57,15 @@ The suite is Gotenberg's own ([test/integration at v8.40.0](https://github.com/g
 |---|---|---|
 | [chromium_convert_html.feature:1341](https://github.com/gotenberg/gotenberg/blob/v8.40.0/test/integration/features/chromium_convert_html.feature#L1341) POST /forms/chromium/convert/html (Optimize Images) | expected foo.pdf (62333 bytes) to be larger than 300 KB | On purpose: Marqius Kern stores each picture with its own compression. The scenario first checks that the PDF made without optimizeImages is larger than 300 KB; Marqius Kern's is already smaller than that, so the scenario stops at that first check. |
 
-## Passed on the suite's own retry
-
-- Marqius Kern: pdfengines_split.feature: POST /forms/pdfengines/split (Webhook)
-
 ## The machines
 
 | Program | Machine | Seconds |
 |---|---|--:|
-| Gotenberg | 1/4 | 102 |
-| Gotenberg | 2/4 | 77 |
-| Gotenberg | 3/4 | 136 |
-| Gotenberg | 4/4 | 70 |
-| Marqius Kern | 1/4 | 77 |
-| Marqius Kern | 2/4 | 54 |
-| Marqius Kern | 3/4 | 73 |
-| Marqius Kern | 4/4 | 49 |
+| Gotenberg | 1/4 | 86 |
+| Gotenberg | 2/4 | 97 |
+| Gotenberg | 3/4 | 103 |
+| Gotenberg | 4/4 | 92 |
+| Marqius Kern | 1/4 | 78 |
+| Marqius Kern | 2/4 | 70 |
+| Marqius Kern | 3/4 | 81 |
+| Marqius Kern | 4/4 | 62 |
