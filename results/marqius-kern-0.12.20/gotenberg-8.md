@@ -1,6 +1,6 @@
 # Gotenberg 8.40.0's own integration tests: Gotenberg 8.40.0 and Marqius Kern 0.12.20
 
-Run of 13 December 2026 on GitHub's Ubuntu 24.04 machines: https://github.com/marqiushq/gotenberg-compatibility/actions/runs/49071538357
+Run of 20 December 2026 on GitHub's Ubuntu 24.04 machines: https://github.com/marqiushq/gotenberg-compatibility/actions/runs/50578277457
 
 The suite is Gotenberg's own ([test/integration at v8.40.0](https://github.com/gotenberg/gotenberg/tree/v8.40.0/test/integration)), run unchanged. Each program is tagged on its machine under the name the suite starts, `gotenberg/<repository>:<version>`. A scenario that fails is run again by the suite itself, up to three times; it counts as passed if a run passes.
 
@@ -61,11 +61,11 @@ The suite is Gotenberg's own ([test/integration at v8.40.0](https://github.com/g
 
 | Program | Machine | Seconds |
 |---|---|--:|
-| Gotenberg | 1/4 | 86 |
-| Gotenberg | 2/4 | 97 |
-| Gotenberg | 3/4 | 103 |
-| Gotenberg | 4/4 | 92 |
-| Marqius Kern | 1/4 | 78 |
-| Marqius Kern | 2/4 | 70 |
-| Marqius Kern | 3/4 | 81 |
-| Marqius Kern | 4/4 | 62 |
+| Gotenberg | 1/4 | 85 |
+| Gotenberg | 2/4 | 87 |
+| Gotenberg | 3/4 | 92 |
+| Gotenberg | 4/4 | 95 |
+| Marqius Kern | 1/4 | 49 |
+| Marqius Kern | 2/4 | 54 |
+| Marqius Kern | 3/4 | 108 |
+| Marqius Kern | 4/4 | 45 |

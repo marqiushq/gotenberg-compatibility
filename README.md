@@ -10,7 +10,7 @@
 
 <!-- scoreboard:start -->
 
-**Marqius Kern 0.12.20**, tested on 13 December 2026 on GitHub's own Ubuntu 24.04 machines ([the run and its logs](https://github.com/marqiushq/gotenberg-compatibility/actions/runs/49071538357)). It passes 551 of the 552 scenarios of Gotenberg 8.40.0's own tests that pass with Gotenberg; 495 of the 540 scenarios of Gotenberg 9.10.3's own tests that pass with Gotenberg (502 when it answers Gotenberg 9's API only); 1005 of the 1007 client library and application tests that pass with Gotenberg.
+**Marqius Kern 0.12.20**, tested on 20 December 2026 on GitHub's own Ubuntu 24.04 machines ([the run and its logs](https://github.com/marqiushq/gotenberg-compatibility/actions/runs/50578277457)). It passes 551 of the 552 scenarios of Gotenberg 8.40.0's own tests that pass with Gotenberg; 495 of the 540 scenarios of Gotenberg 9.10.3's own tests that pass with Gotenberg (502 when it answers Gotenberg 9's API only); 1005 of the 1007 client library and application tests that pass with Gotenberg.
 
 | Test suite, run unchanged against both programs | Tests | Pass with Gotenberg | Of those, pass with Marqius Kern | Do not |
 |---|--:|--:|--:|--:|
